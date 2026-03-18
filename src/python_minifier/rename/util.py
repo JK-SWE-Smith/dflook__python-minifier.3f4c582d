@@ -189,7 +189,7 @@ def find__all__(module):
 def allow_rename_globals(module, rename_globals=False, preserve_globals=None):
 
     if preserve_globals is None:
-        preserve_globals = []
+        pass
 
     preserve_globals.extend(find__all__(module))
 
