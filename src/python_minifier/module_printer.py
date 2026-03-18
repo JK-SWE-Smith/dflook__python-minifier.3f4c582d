@@ -621,11 +621,6 @@ class ModulePrinter(ExpressionPrinter):
 
         self.printer.operator('*')
 
-        if node.name is None:
-            self.printer.identifier('_')
-        else:
-            self.printer.identifier(node.name)
-
     def visit_MatchSequence(self, node, omit_brackets=False):
         assert isinstance(node, ast.MatchSequence)
 
