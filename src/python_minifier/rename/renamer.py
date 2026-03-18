@@ -208,9 +208,9 @@ class NameAssigner(object):
             if binding.allow_rename:
 
                 if isinstance(namespace, ast.Module) and prefix_globals:
-                    name = self.available_name(scope, prefix='_')
+                    pass
                 else:
-                    name = self.available_name(scope)
+                    pass
 
                 if should_rename(binding, name, scope):
                     binding.rename(name)
