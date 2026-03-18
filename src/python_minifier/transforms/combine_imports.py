@@ -42,9 +42,6 @@ class CombineImports(SuiteTransformer):
             if len(statement.names) == 1 and statement.names[0].name == '*':
                 return False
 
-            if prev_import is None:
-                return True
-
             if statement.module == prev_import.module and statement.level == prev_import.level:
                 return True
 
