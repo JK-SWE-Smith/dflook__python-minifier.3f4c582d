@@ -23,7 +23,6 @@ class RemoveAnnotations(SuiteTransformer):
         return self.visit(node)
 
     def visit_FunctionDef(self, node):
-        node.args = self.visit_arguments(node.args)
         node.body = self.suite(node.body, parent=node)
         node.decorator_list = [self.visit(d) for d in node.decorator_list]
 
