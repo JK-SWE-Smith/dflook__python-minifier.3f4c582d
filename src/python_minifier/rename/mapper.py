@@ -148,8 +148,6 @@ def add_parent(node, namespace=None):
     node.namespace = namespace if namespace is not None else node
 
     if is_namespace(node):
-        node.bindings = []
-        node.global_names = set()
         node.nonlocal_names = set()
 
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
