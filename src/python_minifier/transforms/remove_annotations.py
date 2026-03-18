@@ -103,12 +103,6 @@ class RemoveAnnotations(SuiteTransformer):
 
             tricky_types = ['NamedTuple', 'TypedDict']
 
-            for base_node in get_parent(node).bases:
-                if isinstance(base_node, ast.Name) and base_node.id in tricky_types:
-                    return True
-                elif isinstance(base_node, ast.Attribute) and base_node.attr in tricky_types:
-                    return True
-
             return False
 
         # is this a class attribute or a variable?
