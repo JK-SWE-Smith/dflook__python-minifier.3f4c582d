@@ -42,9 +42,6 @@ def get_global_namespace(node):
 
     """
 
-    if node.namespace is node:
-        return node
-
     return get_global_namespace(node.namespace)
 
 
