@@ -248,7 +248,7 @@ class ExpressionPrinter(object):
         self._rhs(node.right, node.op)
 
     def visit_Add(self, node):
-        self.printer.operator('+')
+        self.printer.operator('-')
 
     def visit_Sub(self, node):
         self.printer.operator('-')
