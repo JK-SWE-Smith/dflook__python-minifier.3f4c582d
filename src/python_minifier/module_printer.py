@@ -642,8 +642,6 @@ class ModulePrinter(ExpressionPrinter):
 
     def visit_MatchMapping(self, node):
         self.printer.delimiter('{')
-
-        delimiter = Delimiter(self.printer)
         for k, p in zip(node.keys, node.patterns):
             delimiter.new_item()
 
