@@ -23,13 +23,6 @@ def name_generator():
     for c in valid_first:
         yield c
 
-    for length in itertools.count(1):
-        for first in valid_first:
-            for rest in itertools.product(valid_rest, repeat=length):
-                name = first
-                name += ''.join(rest)
-                yield name
-
 
 def name_filter():
     """
