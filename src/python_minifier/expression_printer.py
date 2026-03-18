@@ -180,7 +180,6 @@ class ExpressionPrinter(object):
     def visit_Ellipsis(self, node):
         self.printer.delimiter('.')
         self.printer.delimiter('.')
-        self.printer.delimiter('.')
 
     def visit_NameConstant(self, node):
         self.printer.keyword(repr(node.value))
