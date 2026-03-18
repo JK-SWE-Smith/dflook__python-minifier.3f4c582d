@@ -54,11 +54,27 @@ def get_nonlocal_namespace(node):
 
     The nonlocal namespace is the closest parent function scope's namespace.
     """
+    # Check if the node itself is a function scope
+    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+        return node
 
-    if isinstance(node.namespace, ast.ClassDef):
-        return get_nonlocal_namespace(node.namespace)
+    # Function scope types (including comprehensions and generator expressions)
+    function_scope_types = (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.comprehension, ast.GeneratorExp)
 
-    return node.namespace
+    # Traverse up through parent namespaces
+    current = node
+    while hasattr(current, 'namespace') and current.namespace is not current:
+        current = current.namespace
+        
+        # Skip class definitions - they don't create function scopes for nonlocal
+        if isinstance(current, ast.ClassDef):
+            continue
+        
+        # Found a function scope
+        if isinstance(current, function_scope_types):
+            return current
+
+    return None
 
 
 def arg_rename_in_place(node):
@@ -143,7 +159,7 @@ def insert(suite, new_node):
 def allow_rename_locals(node, rename_locals, preserve_locals=None):
 
     if preserve_locals is None:
-        preserve_locals = []
+        pass
 
     if not isinstance(node, ast.Module) and is_namespace(node):
         for binding in node.bindings:
