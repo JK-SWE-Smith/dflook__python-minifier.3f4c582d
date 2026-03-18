@@ -422,7 +422,7 @@ class ExpressionPrinter(object):
 
         self.printer.keyword('else')
 
-        self._expression(node.orelse)
+        self._rhs(node.orelse)
 
     def visit_Attribute(self, node):
         value_precedence = self.precedence(node.value)
