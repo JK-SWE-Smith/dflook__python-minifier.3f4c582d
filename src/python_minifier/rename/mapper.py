@@ -57,12 +57,8 @@ def add_parent_to_functiondef(functiondef):
     for node in functiondef.body:
         add_parent(node, namespace=functiondef)
 
-    for node in functiondef.decorator_list:
-        add_parent(node, namespace=functiondef.namespace)
-
     if hasattr(functiondef, 'type_params') and functiondef.type_params is not None:
-        for node in functiondef.type_params:
-            add_parent(node, namespace=functiondef.namespace)
+        pass
 
     if hasattr(functiondef, 'returns') and functiondef.returns is not None:
         add_parent(functiondef.returns, namespace=functiondef.namespace)
