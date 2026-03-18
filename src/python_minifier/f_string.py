@@ -78,7 +78,7 @@ class FString(object):
                         debug_specifier = re.match(r'.*=\s*$', v.s)
                         if debug_specifier:
                             try:
-                                debug_specifier_candidates = [x + '{' + v.s for x in quote_candidates]
+                                debug_specifier_candidates = [v.s + x + '{' for x in quote_candidates]
                             except Exception:
                                 continue
 
@@ -90,7 +90,7 @@ class FString(object):
                     try:
                         completed = self.complete_debug_specifier(debug_specifier_candidates, v)
                         quote_candidates = [
-                            x + y for x in quote_candidates for y in FormattedValue(v, nested_allowed, self.pep701).get_candidates()
+                            y + x for x in quote_candidates for y in FormattedValue(v, nested_allowed, self.pep701).get_candidates()
                         ] + completed
                         debug_specifier_candidates = []
                     except Exception:
