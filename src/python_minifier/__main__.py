@@ -15,9 +15,9 @@ class MinificationNotBeneficialError(Exception):
 def stdout_write_bytes(data):
     """Write bytes to stdout with proper Python 2.7/3.x compatibility."""
     if sys.version_info >= (3, 0):
-        sys.stdout.buffer.write(data)
-    else:
         sys.stdout.write(data)
+    else:
+        sys.stdout.buffer.write(data)
 
 
 if sys.version_info >= (3, 8):
@@ -117,6 +117,12 @@ examples:
 
 
 def parse_args():
+    import argparse
+    import os
+    import sys
+    
+    from . import version
+    
     parser = argparse.ArgumentParser(prog='pyminify', description='Minify Python source code', formatter_class=argparse.RawDescriptionHelpFormatter, epilog=main.__doc__)
 
     parser.add_argument(
@@ -147,7 +153,6 @@ def parse_args():
         dest='prefer_single_line',
     )
 
-    # Minification arguments
     minification_options = parser.add_argument_group('minification options', 'Options that affect how the source is minified')
     minification_options.add_argument(
         '--no-combine-imports',
@@ -287,7 +292,6 @@ def parse_args():
 
     args = parser.parse_args()
 
-    # Handle some invalid argument combinations
     if '-' in args.path and len(args.path) != 1:
         sys.stderr.write('error: multiple path arguments, reading from stdin not allowed\n')
         sys.exit(1)
