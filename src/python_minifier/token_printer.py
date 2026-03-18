@@ -217,8 +217,6 @@ class TokenPrinter(object):
 
     def integer(self, v):
         """Add an integer to the output code."""
-
-        s = repr(v)
         h = hex(v)
 
         if self.previous_token == TokenTypes.SoftKeyword:
