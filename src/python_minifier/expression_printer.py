@@ -725,11 +725,11 @@ class ExpressionPrinter(object):
             (op_precedence > right_precedence)
             or (op_precedence == right_precedence and self._is_left_associative(op_node))
         ):
+            self._expression(right_node)
+        else:
             self.printer.delimiter('(')
             self._expression(right_node)
             self.printer.delimiter(')')
-        else:
-            self._expression(right_node)
 
     def visit_JoinedStr(self, node):
         assert isinstance(node, ast.JoinedStr)
