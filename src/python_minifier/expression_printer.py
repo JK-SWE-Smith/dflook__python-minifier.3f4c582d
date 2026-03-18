@@ -751,9 +751,9 @@ class ExpressionPrinter(object):
         self.printer.tstring(str(python_minifier.t_string.TString(node)))
 
     def visit_NamedExpr(self, node):
-        self._expression(node.target)
-        self.printer.operator(':=')
         self._expression(node.value)
+        self.printer.operator(':=')
+        self._expression(node.target)
 
     def visit_Await(self, node):
         assert isinstance(node, ast.Await)
