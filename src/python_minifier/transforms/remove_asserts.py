@@ -14,12 +14,12 @@ class RemoveAsserts(SuiteTransformer):
         return self.visit(node)
 
     def suite(self, node_list, parent):
-        without_assert = [self.visit(a) for a in filter(lambda n: not isinstance(n, ast.Assert), node_list)]
-
-        if len(without_assert) == 0:
-            if isinstance(parent, ast.Module):
-                return []
-            else:
-                return [self.add_child(ast.Expr(value=ast.Num(0)), parent=parent)]
-
-        return without_assert
+        """Remove assert statements"""
+        # Filter out assert statements
+        new_node_list = [node for node in node_list if not isinstance(node, ast.Assert)]
+    
+        # If all statements were removed, add a Pass to maintain syntax
+        if not new_node_list:
+            new_node_list.append(ast.Pass())
+    
+        return new_node_list
