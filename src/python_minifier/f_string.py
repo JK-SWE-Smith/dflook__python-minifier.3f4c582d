@@ -221,27 +221,29 @@ class FormattedValue(ExpressionPrinter):
         self.candidates = ['']
 
     def get_candidates(self):
-
-        self.printer.delimiter('{')
-
-        if self.is_curly(self.node.value):
-            self.printer.delimiter(' ')
-
-        self._expression(self.node.value)
-
-        if self.node.conversion == 115:
-            self.printer.append('!s', TokenTypes.Delimiter)
-        elif self.node.conversion == 114:
-            self.printer.append('!r', TokenTypes.Delimiter)
-        elif self.node.conversion == 97:
-            self.printer.append('!a', TokenTypes.Delimiter)
-
+        """Generate candidates for the formatted value expression."""
+        # Visit the expression to generate candidates
+        self.visit(self.node.value)
+    
+        # Handle conversion specifier (if any)
+        conversion = ''
+        if self.node.conversion == 115:  # 's'
+            conversion = '!s'
+        elif self.node.conversion == 114:  # 'r'
+            conversion = '!r'
+        elif self.node.conversion == 97:  # 'a'
+            conversion = '!a'
+    
+        if conversion:
+            self._finalize()
+            self.candidates = [x + conversion for x in self.candidates]
+    
+        # Handle format spec (if any)
         if self.node.format_spec is not None:
-            self.printer.delimiter(':')
-            self._append(FormatSpec(self.node.format_spec, self.allowed_quotes, pep701=self.pep701).candidates())
-
-        self.printer.delimiter('}')
-
+            self._finalize()
+            format_spec_candidates = FormatSpec(self.node.format_spec, self.allowed_quotes, self.pep701).candidates()
+            self.candidates = [x + ':' + fs for x in self.candidates for fs in format_spec_candidates]
+    
         self._finalize()
         return self.candidates
 
