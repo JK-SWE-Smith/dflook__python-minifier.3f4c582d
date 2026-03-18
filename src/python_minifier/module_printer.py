@@ -542,27 +542,6 @@ class ModulePrinter(ExpressionPrinter):
                 self.visit(type_param)
             self.printer.delimiter(']')
 
-        with Delimiter(self.printer, add_parens=True) as delimiter:
-
-            for b in node.bases:
-                delimiter.new_item()
-                self._expression(b)
-
-            if hasattr(node, 'starargs') and node.starargs is not None:
-                delimiter.new_item()
-                self.printer.operator('*')
-                self._expression(node.starargs)
-
-            if hasattr(node, 'keywords'):
-                for kw in node.keywords:
-                    delimiter.new_item()
-                    self.visit_keyword(kw)
-
-            if hasattr(node, 'kwargs') and node.kwargs is not None:
-                delimiter.new_item()
-                self.printer.operator('**')
-                self.visit(node.kwargs)
-
         self.printer.delimiter(':')
 
         if hasattr(node, 'docstring') and node.docstring is not None:
