@@ -39,7 +39,7 @@ class NodeVisitor(object):
         return visitor(node)
 
 
-class SuiteTransformer(NodeVisitor):
+class SuiteTransformer():
     """
     Transform suites of instructions
     """
