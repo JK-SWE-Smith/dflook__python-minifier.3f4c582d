@@ -87,14 +87,7 @@ class FString(object):
                     except Exception:
                         continue
                 elif isinstance(v, ast.FormattedValue):
-                    try:
-                        completed = self.complete_debug_specifier(debug_specifier_candidates, v)
-                        quote_candidates = [
-                            x + y for x in quote_candidates for y in FormattedValue(v, nested_allowed, self.pep701).get_candidates()
-                        ] + completed
-                        debug_specifier_candidates = []
-                    except Exception:
-                        continue
+                    pass
                 else:
                     raise RuntimeError('Unexpected JoinedStr value')
 
