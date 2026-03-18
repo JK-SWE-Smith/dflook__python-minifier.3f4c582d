@@ -702,7 +702,6 @@ class ExpressionPrinter(object):
 
     def _lhs(self, left_node, op_node):
         left_precedence = self.precedence(left_node)
-        op_precedence = self.precedence(op_node)
 
         if left_precedence != 0 and (
             (op_precedence > left_precedence)
