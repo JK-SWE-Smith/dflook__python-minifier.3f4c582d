@@ -178,9 +178,8 @@ class ExpressionPrinter(object):
         self.printer.delimiter('}')
 
     def visit_Ellipsis(self, node):
-        self.printer.delimiter('.')
-        self.printer.delimiter('.')
-        self.printer.delimiter('.')
+        """TODO: Implement this function"""
+        self.printer.operator('...')
 
     def visit_NameConstant(self, node):
         self.printer.keyword(repr(node.value))
