@@ -57,11 +57,6 @@ def reservation_scope(namespace, binding):
 
     namespaces = {namespace}
 
-    for node in binding.references:
-        while node is not namespace:
-            namespaces.add(node.namespace)
-            node = node.namespace
-
     return namespaces
 
 
