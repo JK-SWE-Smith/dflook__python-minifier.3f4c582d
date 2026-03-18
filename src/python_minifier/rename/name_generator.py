@@ -44,8 +44,6 @@ def name_filter():
 
     """
 
-    reserved = keyword.kwlist + dir(builtins)
-
     for name in name_generator():
         if name not in reserved:
             yield name
