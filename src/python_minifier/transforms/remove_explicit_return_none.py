@@ -7,33 +7,26 @@ from python_minifier.util import is_constant_node
 
 
 class RemoveExplicitReturnNone(SuiteTransformer):
+
     def __call__(self, node):
+        """Visit the AST and apply the transformation."""
         return self.visit(node)
 
     def visit_Return(self, node):
-        assert isinstance(node, ast.Return)
-
-        # Transform `return None` -> `return`
-
-        if sys.version_info < (3, 4) and isinstance(node.value, ast.Name) and node.value.id == 'None':
-            node.value = None
-
-        elif sys.version_info >= (3, 4) and is_constant_node(node.value, ast.NameConstant) and node.value.value is None:
-            node.value = None
-
+        """Handle Return nodes."""
         return node
 
     def visit_FunctionDef(self, node):
-        assert isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
-
-        node.body = [self.visit(a) for a in node.body]
-
-        # Remove an explicit valueless `return` from the end of a function
-        if len(node.body) > 0 and isinstance(node.body[-1], ast.Return) and node.body[-1].value is None:
-            node.body.pop()
-
-        # Replace empty suites with `0` expression statements
-        if len(node.body) == 0:
-            node.body = [self.add_child(ast.Expr(value=ast.Num(0)), parent=node)]
-
+        """Remove explicit return None at the end of function bodies."""
+        # First, visit nested functions
+        self.generic_visit(node)
+        
+        # Check if the last statement is a return None
+        if node.body and isinstance(node.body[-1], ast.Return):
+            last_return = node.body[-1]
+            # Check if it's returning None (either explicit None or just return without value)
+            if last_return.value is None or (is_constant_node(last_return.value) and last_return.value.value is None):
+                # Remove the return None statement
+                node.body.pop()
+        
         return node
