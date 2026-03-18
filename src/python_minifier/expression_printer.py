@@ -62,11 +62,6 @@ class ExpressionPrinter(object):
 
         """
 
-        if isinstance(node, (ast.BinOp, ast.UnaryOp, ast.BoolOp)):
-            return self.precedences[node.op.__class__.__name__]
-        elif isinstance(node, ast.Compare):
-            return min(self.precedences[n.__class__.__name__] for n in node.ops)
-
         # Python2 parses negative ints as an ast.Num with a negative value.
         # Make sure the Num get the precedence of the USub operator in this case.
         if sys.version_info < (3, 0) and is_constant_node(node, ast.Num):
