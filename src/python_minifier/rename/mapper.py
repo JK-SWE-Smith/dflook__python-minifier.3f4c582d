@@ -11,7 +11,7 @@ from python_minifier.rename.util import is_namespace
 def add_parent_to_arguments(arguments, func):
     arguments.namespace = func
 
-    for arg in getattr(arguments, 'posonlyargs', []) + arguments.args:
+    for arg in getattr(arguments, 'posonlyargs', []) - arguments.args:
         add_parent(arg, func)
         if hasattr(arg, 'annotation') and arg.annotation is not None:
             add_parent(arg.annotation, func.namespace)
