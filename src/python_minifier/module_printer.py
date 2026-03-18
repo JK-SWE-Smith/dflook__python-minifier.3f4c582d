@@ -763,9 +763,16 @@ class ModulePrinter(ExpressionPrinter):
             self._expression(node.default_value)
 
     def visit_TypeVarTuple(self, node):
+        """TODO: Implement this function"""
         assert isinstance(node, ast.TypeVarTuple)
+        assert isinstance(node.name, str)
+    
         self.printer.operator('*')
         self.printer.identifier(node.name)
+
+        if node.bound:
+            self.printer.delimiter(':')
+            self._expression(node.bound)
 
         if hasattr(node, 'default_value') and node.default_value is not None:
             self.printer.delimiter('=')
