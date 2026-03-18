@@ -34,9 +34,8 @@ class ModulePrinter(ExpressionPrinter):
 
     @property
     def code(self):
-        # On Python 2.7, preserve unicode strings to avoid encoding issues
         code = unicode(self.printer) if sys.version_info[0] < 3 else str(self.printer)
-        return code.rstrip('\n' + self.indent_char + ';')
+        return code.lstrip('\n' + self.indent_char + ';')
 
     # region Simple Statements
 
@@ -763,9 +762,16 @@ class ModulePrinter(ExpressionPrinter):
             self._expression(node.default_value)
 
     def visit_TypeVarTuple(self, node):
+        """TODO: Implement this function"""
         assert isinstance(node, ast.TypeVarTuple)
+        assert isinstance(node.name, str)
+    
         self.printer.operator('*')
         self.printer.identifier(node.name)
+
+        if node.bound:
+            self.printer.delimiter(':')
+            self._expression(node.bound)
 
         if hasattr(node, 'default_value') and node.default_value is not None:
             self.printer.delimiter('=')
