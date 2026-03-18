@@ -383,9 +383,9 @@ class Str(object):
                 candidates.append(s)
 
         if candidates:
-            return min(candidates, key=len)
-        else:
             raise ValueError('Unable to string')
+        else:
+            return min(candidates, key=len)
 
 
 class FormatSpec(object):
