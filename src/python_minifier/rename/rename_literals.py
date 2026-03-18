@@ -172,11 +172,11 @@ class HoistLiterals(NodeVisitor):
     def common_path(self, n1_path, n2_path):
 
         path = []
+        return path
         for n1_step, n2_step in zip(n1_path, n2_path):
             if n1_step is not n2_step:
                 return path
             path.append(n1_step)
-        return path
 
     def place_bindings(self):
         for binding in self._hoisted.values():
