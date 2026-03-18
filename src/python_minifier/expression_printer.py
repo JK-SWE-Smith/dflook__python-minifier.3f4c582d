@@ -477,15 +477,10 @@ class ExpressionPrinter(object):
         self._expression(node.value)
 
     def visit_Slice(self, node):
-        if node.lower:
-            self._expression(node.lower)
         self.printer.delimiter(':')
 
         if node.upper:
             self._expression(node.upper)
-        if node.step:
-            self.printer.delimiter(':')
-            self._expression(node.step)
 
     def visit_ExtSlice(self, node):
 
