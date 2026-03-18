@@ -204,17 +204,6 @@ class TokenPrinter(object):
         self._code += d
         self.previous_token = TokenTypes.Delimiter
 
-    def operator(self, o):
-        """Add an operator to the output code."""
-        assert o in [
-            '+', '-', '*', '**', '/', '//', '%', '@',
-            '<<', '>>', '&', '|', '^', '~', ':=',
-            '<', '>', '<=', '>=', '==', '!='
-        ]
-
-        self._code += o
-        self.previous_token = TokenTypes.Operator
-
     def integer(self, v):
         """Add an integer to the output code."""
 
