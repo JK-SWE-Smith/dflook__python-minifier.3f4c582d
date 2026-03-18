@@ -14,38 +14,6 @@ class MiniString(object):
         self.safe_mode = False
         self.quote = quote
 
-    def __str__(self):
-        """
-        The smallest python literal representation of a string
-
-        :rtype: str
-
-        """
-
-        if self._s == '':
-            return ''
-
-        if len(self.quote) == 1:
-            s = self.to_short()
-        else:
-            s = self.to_long()
-
-        try:
-            eval(self.quote + s + self.quote)
-        except (UnicodeDecodeError, UnicodeEncodeError):
-            if self.safe_mode:
-                raise
-
-            self.safe_mode = True
-            if len(self.quote) == 1:
-                s = self.to_short()
-            else:
-                s = self.to_long()
-
-        assert eval(self.quote + s + self.quote) == self._s
-
-        return s
-
     def to_short(self):
         s = ''
 
