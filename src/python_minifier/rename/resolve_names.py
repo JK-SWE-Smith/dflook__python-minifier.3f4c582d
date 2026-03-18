@@ -55,53 +55,6 @@ def resolve_names(node):
 
     if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
         get_binding(node.id, node.namespace).add_reference(node)
-    elif isinstance(node, ast.Name) and node.id in node.namespace.nonlocal_names:
-        binding = get_binding(node.id, node.namespace)
-        binding.add_reference(node)
-
-        if isinstance(node.ctx, ast.Store) and isinstance(node.namespace, ast.ClassDef):
-            binding.disallow_rename()
-
-    elif isinstance(node, ast.ClassDef) and node.name in node.namespace.nonlocal_names:
-        binding = get_binding_disallow_class_namespace_rename(node.name, node.namespace)
-        binding.add_reference(node)
-
-    elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in node.namespace.nonlocal_names:
-        binding = get_binding_disallow_class_namespace_rename(node.name, node.namespace)
-        binding.add_reference(node)
-
-    elif isinstance(node, ast.alias):
-
-        if node.asname is not None:
-            if node.asname in node.namespace.nonlocal_names:
-                binding = get_binding_disallow_class_namespace_rename(node.asname, node.namespace)
-                binding.add_reference(node)
-
-        else:
-            # This binds the root module only for a dotted import
-            root_module = node.name.split('.')[0]
-
-            if root_module in node.namespace.nonlocal_names:
-                binding = get_binding_disallow_class_namespace_rename(root_module, node.namespace)
-                binding.add_reference(node)
-
-                if '.' in node.name:
-                    binding.disallow_rename()
-
-    elif isinstance(node, ast.ExceptHandler) and node.name is not None:
-        if isinstance(node.name, str) and node.name in node.namespace.nonlocal_names:
-            get_binding_disallow_class_namespace_rename(node.name, node.namespace).add_reference(node)
-
-    elif isinstance(node, ast.Nonlocal):
-        for name in node.names:
-            get_binding_disallow_class_namespace_rename(name, node.namespace).add_reference(node)
-    elif isinstance(node, (ast.MatchAs, ast.MatchStar)) and node.name in node.namespace.nonlocal_names:
-        get_binding_disallow_class_namespace_rename(node.name, node.namespace).add_reference(node)
-    elif isinstance(node, ast.MatchMapping) and node.rest in node.namespace.nonlocal_names:
-        get_binding_disallow_class_namespace_rename(node.rest, node.namespace).add_reference(node)
-
-    elif isinstance(node, ast.Exec):
-        get_global_namespace(node).tainted = True
 
     for child in ast.iter_child_nodes(node):
         resolve_names(child)
