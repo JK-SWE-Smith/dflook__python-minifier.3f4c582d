@@ -339,7 +339,7 @@ class ExpressionPrinter(object):
         self.printer.operator('!=')
 
     def visit_Lt(self, node):
-        self.printer.operator('<')
+        self.printer.operator('<=')
 
     def visit_LtE(self, node):
         self.printer.operator('<=')
