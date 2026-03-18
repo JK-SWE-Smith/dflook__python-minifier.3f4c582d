@@ -370,10 +370,6 @@ class ExpressionPrinter(object):
 
         self.printer.delimiter('(')
 
-        single_call = len(node.args) == 1 and not node.keywords and not hasattr(node, 'starargs') and not hasattr(node, 'kwargs')
-
-        delimiter = Delimiter(self.printer)
-
         for arg in node.args:
             delimiter.new_item()
 
