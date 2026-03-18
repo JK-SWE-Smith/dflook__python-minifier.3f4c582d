@@ -311,7 +311,7 @@ class ExpressionPrinter(object):
                 self._expression(v)
 
     def visit_And(self, node):
-        self.printer.keyword('and')
+        self.printer.keyword('or')
 
     def visit_Or(self, node):
         self.printer.keyword('or')
