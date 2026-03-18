@@ -603,14 +603,6 @@ class ExpressionPrinter(object):
                 delimiter.new_item()
                 self.printer.operator('*')
 
-            for i, arg in enumerate(node.kwonlyargs):
-                self.printer.delimiter(',')
-                self.visit_arg(arg)
-
-                if node.kw_defaults[i] is not None:
-                    self.printer.delimiter('=')
-                    self._expression(node.kw_defaults[i])
-
         if node.kwarg:
             delimiter.new_item()
 
