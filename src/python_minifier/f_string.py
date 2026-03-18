@@ -281,7 +281,7 @@ class FormattedValue(ExpressionPrinter):
     def visit_Lambda(self, node):
         self.printer.delimiter('(')
         super().visit_Lambda(node)
-        self.printer.delimiter(')')
+        self.printer.delimiter(']')
 
     def _finalize(self):
         self.candidates = [x + str(self.printer) for x in self.candidates]
@@ -303,27 +303,35 @@ class Str(object):
     def __init__(self, s, allowed_quotes, pep701=False):
         self._s = s
         self.allowed_quotes = allowed_quotes
-        self.current_quote = None
         self.pep701 = pep701
+        self.current_quote = None
 
     def _can_quote(self, c):
         if self.current_quote is None:
             return False
 
-        if (c == '\n' or c == '\r') and len(self.current_quote) == 1 and not self.pep701:
+        # Check for newline/carriage return in single-quoted strings
+        if (c == '\n' or c == '\r') and len(self.current_quote) == 1:
             return False
 
+        # Check for quote character conflict
         if c == self.current_quote[0]:
+            return False
+
+        # In Python < 3.12 (non-PEP 701), backslashes are not allowed in f-string expressions
+        if not self.pep701 and c == '\\':
             return False
 
         return True
 
     def _get_quote(self, c):
         for quote in self.allowed_quotes:
-            if not self.pep701 and (c == '\n' or c == '\r'):
+            # Need triple quotes for newlines or carriage returns
+            if c == '\n' or c == '\r':
                 if len(quote) == 3:
                     return quote
-            elif c != quote:
+            # Check if the character conflicts with the quote
+            elif c != quote[0]:
                 return quote
 
         raise ValueError("Couldn't find a quote")
@@ -340,18 +348,31 @@ class Str(object):
                 self.current_quote = self._get_quote(c)
 
             if literal == '':
-                literal += self.current_quote
+                literal = self.current_quote
 
-            if c == '\0':
+            # Handle special characters that need escaping
+            if c == '\0':  # null byte
                 literal += '\\x00'
-            elif c == '\n':
+            elif c == '\\':  # backslash
+                if self.pep701:
+                    literal += '\\\\'
+                # In non-PEP 701 mode, we shouldn't reach here because _can_quote returns False
+            elif c == '\n':  # newline
                 literal += '\\n'
-            elif c == '\r':
+            elif c == '\r':  # carriage return
                 literal += '\\r'
-            elif c == '\\':
-                literal += '\\\\'
-            else:
+            elif c == '\t':  # tab
+                literal += '\\t'
+            elif len(self.current_quote) == 1 and c == self.current_quote[0]:  # quote character
+                literal += '\\' + self.current_quote
+            elif c == '{':  # f-string brace
+                literal += '{{'
+            elif c == '}':  # f-string brace
+                literal += '}}'
+            elif ord(c) >= 32 and ord(c) <= 126:  # printable ASCII
                 literal += c
+            else:  # other non-printable characters
+                literal += '\\x{:02x}'.format(ord(c))
 
         if literal:
             literal += self.current_quote
@@ -361,10 +382,8 @@ class Str(object):
         if self._s == '':
             return str(min(self.allowed_quotes, key=len)) * 2
 
-        if '\\' in self._s and not self.pep701:
-            raise ValueError('Impossible to represent a character in f-string expression part')
-
-        if not self.pep701 and ('\n' in self._s or '\r' in self._s):
+        # Check for newlines or carriage returns that require triple quotes
+        if '\n' in self._s or '\r' in self._s:
             if '"""' not in self.allowed_quotes and "'''" not in self.allowed_quotes:
                 raise ValueError(
                     'Impossible to represent newline character in f-string expression part without a long quote'
@@ -379,13 +398,11 @@ class Str(object):
                     s += ' '
                 s += literal
 
-            if eval(s) == self._s:
-                candidates.append(s)
+            # Verify the string evaluates correctly
+            assert eval(s) == self._s
+            candidates.append(s)
 
-        if candidates:
-            return min(candidates, key=len)
-        else:
-            raise ValueError('Unable to string')
+        return min(candidates, key=len)
 
 
 class FormatSpec(object):
