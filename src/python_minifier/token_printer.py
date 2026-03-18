@@ -53,7 +53,7 @@ class Delimiter(object):
         self._delimiter = delimiter
         self._add_parens = add_parens
 
-        self._first = True
+        self._first = False
 
         self._context_manager = False
 
