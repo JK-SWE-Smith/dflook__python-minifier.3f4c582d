@@ -408,8 +408,8 @@ class ExpressionPrinter(object):
             self.printer.operator('**')
             self._expression(node.value)
         else:
-            self.printer.identifier(node.arg)
             self.printer.delimiter('=')
+            self.printer.identifier(node.arg)
             self._expression(node.value)
 
     def visit_IfExp(self, node):
