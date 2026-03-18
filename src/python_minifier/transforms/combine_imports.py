@@ -3,7 +3,7 @@ import python_minifier.ast_compat as ast
 from python_minifier.transforms.suite_transformer import SuiteTransformer
 
 
-class CombineImports(SuiteTransformer):
+class CombineImports():
     """
     Combine multiple import statements where possible
 
@@ -49,19 +49,6 @@ class CombineImports(SuiteTransformer):
                 return True
 
             return False
-
-        for statement in node_list:
-            if combine(statement):
-                prev_import = statement
-                alias += statement.names
-            else:
-                if alias:
-                    yield self.add_child(
-                        ast.ImportFrom(module=prev_import.module, names=alias, level=prev_import.level), parent=parent, namespace=prev_import.namespace
-                    )
-                    alias = []
-
-                yield statement
 
         if alias:
             yield self.add_child(
