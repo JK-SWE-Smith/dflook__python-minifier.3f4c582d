@@ -170,56 +170,38 @@ class NameAssigner(object):
         return all(name not in namespace.assigned_names for namespace in reservation_scope)
 
     def __call__(self, module, prefix_globals, reserved_globals=None):
+        """TODO: Implement this function"""
         assert isinstance(module, ast.Module)
+
+        # Add assigned_names to all namespace nodes
         add_assigned(module)
 
-        for namespace, binding in all_bindings(module):
-            if binding.reserved is not None:
-                scope = reservation_scope(namespace, binding)
-                reserve_name(binding.reserved, scope)
+        # Get the global namespace (module)
+        global_namespace = module
 
+        # Reserve any reserved_globals in the global namespace
         if reserved_globals is not None:
             for name in reserved_globals:
-                module.assigned_names.add(name)
+                reserve_name(name, {global_namespace})
 
-        def should_rename(binding, name, scope):
-            if binding.should_rename(name):
-                return True
-
-            # It's no longer efficient to do this rename
-
-            if isinstance(binding, NameBinding):
-                # Check that the original name is still available
-
-                if binding.reserved == binding.name:
-                    # We already reserved it (this is probably an arg)
-                    return False
-
-                if not self.is_available(binding.name, scope):
-                    # The original name has already been assigned to another binding,
-                    # so we need to rename this anyway.
-                    return True
-
-            return False
-
+        # Iterate through bindings in order of most references
         for namespace, binding in sorted_bindings(module):
-            scope = reservation_scope(namespace, binding)
-
             if binding.allow_rename:
+                # Get the reservation scope for this binding
+                scope = reservation_scope(namespace, binding)
 
-                if isinstance(namespace, ast.Module) and prefix_globals:
-                    name = self.available_name(scope, prefix='_')
-                else:
-                    name = self.available_name(scope)
+                # Determine prefix based on whether this is a global binding
+                prefix = ''
+                if prefix_globals and namespace is global_namespace:
+                    prefix = '_g'
 
-                if should_rename(binding, name, scope):
-                    binding.rename(name)
-                else:
-                    # Any existing name will become reserved
-                    binding.disallow_rename()
+                # Find an available name
+                new_name = self.available_name(scope, prefix)
 
-            if binding.name is not None:
-                reserve_name(binding.name, scope)
+                if new_name is not None:
+                    binding.new_name = new_name
+                    # Reserve the name in the binding's reservation scope
+                    reserve_name(new_name, scope)
 
         return module
 
