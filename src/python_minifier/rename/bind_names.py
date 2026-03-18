@@ -13,10 +13,12 @@ class NameBinder(NodeVisitor):
     """
 
     def __call__(self, module):
-        assert isinstance(module, ast.Module)
-        module.tainted = False
-        module.preserved = set()
-        return self.visit(module)
+        """Bind names in the module to their local namespace"""
+        if not hasattr(module, 'namespace'):
+            from python_minifier.rename.util import get_global_namespace
+            get_global_namespace(module)
+
+        self.visit(module)
 
     def get_binding(self, name, namespace):
         if name in namespace.global_names and not isinstance(namespace, ast.Module):
