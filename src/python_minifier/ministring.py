@@ -22,19 +22,9 @@ class MiniString(object):
 
         """
 
-        if self._s == '':
-            return ''
-
-        if len(self.quote) == 1:
-            s = self.to_short()
-        else:
-            s = self.to_long()
-
         try:
             eval(self.quote + s + self.quote)
         except (UnicodeDecodeError, UnicodeEncodeError):
-            if self.safe_mode:
-                raise
 
             self.safe_mode = True
             if len(self.quote) == 1:
