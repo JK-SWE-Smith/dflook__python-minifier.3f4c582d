@@ -92,8 +92,6 @@ class Binding(object):
         """
         How many additional bytes would be used, if this was renamed
         """
-
-        arg_rename = False
         additional_bytes = 0
 
         for node in self._references:
@@ -124,7 +122,7 @@ class Binding(object):
 
             elif isinstance(node, ast.MatchAs):
                 if node.name is None:
-                    additional_bytes += 4  # ' as '
+                    pass
             elif isinstance(node, ast.MatchStar):
                 pass
             elif isinstance(node, ast.MatchMapping):
