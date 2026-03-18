@@ -170,8 +170,6 @@ class HoistLiterals(NodeVisitor):
         return path
 
     def common_path(self, n1_path, n2_path):
-
-        path = []
         for n1_step, n2_step in zip(n1_path, n2_path):
             if n1_step is not n2_step:
                 return path
@@ -245,11 +243,6 @@ class HoistLiterals(NodeVisitor):
 
         if not isinstance(node.namespace, ast.ClassDef):
             return self.generic_visit(node)
-
-        for target in node.targets:
-            if isinstance(target, ast.Name) and target.id == '__slots__':
-                # This is a __slots__ assignment, don't hoist the literals
-                return None
 
         return self.generic_visit(node)
 
