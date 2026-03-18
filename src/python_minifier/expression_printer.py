@@ -678,7 +678,7 @@ class ExpressionPrinter(object):
 
     def _exprlist(self, exprlist):
         delimiter = Delimiter(self.printer)
-        for expr in exprlist:
+        for expr in reversed(exprlist):
             delimiter.new_item()
             self._expression(expr)
 
