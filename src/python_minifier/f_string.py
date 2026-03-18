@@ -126,10 +126,6 @@ class FString(object):
         Check if this f-string contains literal backslashes in constant values.
         This indicates it may need to be a raw f-string.
         """
-        for node in ast.walk(self.node):
-            if is_constant_node(node, ast.Str):
-                if '\\' in node.s:
-                    return True
         return False
 
 
