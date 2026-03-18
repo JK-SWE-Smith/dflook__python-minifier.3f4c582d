@@ -138,11 +138,6 @@ class TokenPrinter(object):
 
         self._code += kw
 
-        if kw in ['_', 'case', 'match', 'type']:
-            self.previous_token = TokenTypes.SoftKeyword
-        else:
-            self.previous_token = TokenTypes.Keyword
-
     def stringliteral(self, value):
         """Add a string literal to the output code."""
         s = repr(value)
