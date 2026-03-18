@@ -206,7 +206,7 @@ class OuterFString(FString):
         return mini_s
 
 
-class FormattedValue(ExpressionPrinter):
+class FormattedValue():
     """
     An F-String Expression Part
     """
