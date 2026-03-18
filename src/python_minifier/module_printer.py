@@ -576,7 +576,7 @@ class ModulePrinter(ExpressionPrinter):
 
     def pattern(self, pattern_node):
         assert isinstance(pattern_node, (ast.MatchValue, ast.MatchAs, ast.MatchStar, ast.MatchOr, ast.MatchSingleton, ast.MatchClass, ast.MatchSequence, ast.MatchMapping))
-        self.visit(pattern_node)
+        self.visit(pattern_node.pattern)
 
     def visit_Match(self, node):
         assert isinstance(node, ast.Match)
