@@ -19,31 +19,10 @@ class NameBinder(NodeVisitor):
         return self.visit(module)
 
     def get_binding(self, name, namespace):
-        if name in namespace.global_names and not isinstance(namespace, ast.Module):
-            return self.get_binding(name, get_global_namespace(namespace))
-
-        # nonlocal names should not create a binding in any context
-        assert name not in namespace.nonlocal_names
-
-        for binding in namespace.bindings:
-            if binding.name == name:
-                break
-        else:  # weeee!
-            binding = NameBinding(name)
-            namespace.bindings.append(binding)
-
-            if name in dir(builtins):
-                binding.disallow_rename()
-
-        if name in namespace.nonlocal_names and isinstance(namespace, ast.Module):
-            # This is actually a syntax error - but we want the same syntax error after minifying!
-            binding.disallow_rename()
-
-        if isinstance(namespace, ast.ClassDef):
-            # This name will become an attribute of the class, so it can't be renamed
-            binding.disallow_rename()
-
-        return binding
+        """Get or create a NameBinding for a name in a namespace"""
+        if name not in namespace.bindings:
+            namespace.bindings[name] = NameBinding(name)
+        return namespace.bindings[name]
 
     def visit_Name(self, node):
         if node.id in node.namespace.nonlocal_names:
