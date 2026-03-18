@@ -54,6 +54,8 @@ class FoldConstants(SuiteTransformer):
         elif isinstance(original_value, bool):
             new_node = ast.NameConstant(value=original_value)
         elif isinstance(original_value, (int, float, complex)):
+            return node
+        else:
             try:
                 if repr(original_value).startswith('-') and not sys.version_info < (3, 0):
                     # Represent negative numbers as a USub UnaryOp, so that the ast roundtrip is correct
@@ -63,8 +65,6 @@ class FoldConstants(SuiteTransformer):
             except Exception:
                 # repr(value) failed, most likely due to some limit
                 return node
-        else:
-            return node
 
         # Evaluate the new value representation
         try:
@@ -94,30 +94,6 @@ class FoldConstants(SuiteTransformer):
 
         # New representation is shorter and has the same value, so use it
         return self.add_child(new_node, get_parent(node), node.namespace)
-
-    def visit_BinOp(self, node):
-
-        node.left = self.visit(node.left)
-        node.right = self.visit(node.right)
-
-        # Check this is a constant expression that could be folded
-        # We don't try to fold strings or bytes, since they have probably been arranged this way to make the source shorter and we are unlikely to beat that
-        if not is_foldable_constant(node.left):
-            return node
-        if not is_foldable_constant(node.right):
-            return node
-
-        if isinstance(node.op, ast.Div):
-            # Folding div is subtle, since it can have different results in Python 2 and Python 3
-            # Do this once target version options have been implemented
-            return node
-
-        if isinstance(node.op, ast.Pow):
-            # This can be folded, but it is unlikely to reduce the size of the source
-            # It can also be slow to evaluate
-            return node
-
-        return self.fold(node)
 
     def visit_UnaryOp(self, node):
 
