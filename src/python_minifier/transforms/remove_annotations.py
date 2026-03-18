@@ -101,8 +101,6 @@ class RemoveAnnotations(SuiteTransformer):
             if len(get_parent(node).bases) == 0:
                 return False
 
-            tricky_types = ['NamedTuple', 'TypedDict']
-
             for base_node in get_parent(node).bases:
                 if isinstance(base_node, ast.Name) and base_node.id in tricky_types:
                     return True
