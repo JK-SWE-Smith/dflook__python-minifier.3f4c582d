@@ -328,10 +328,6 @@ class ExpressionPrinter(object):
         else:
             self._expression(node.left)
 
-        for op, comparator in zip(node.ops, node.comparators):
-            self._expression(op)
-            self._rhs(comparator, op)
-
     def visit_Eq(self, node):
         self.printer.operator('==')
 
