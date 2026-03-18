@@ -185,7 +185,7 @@ class HoistLiterals(NodeVisitor):
 
             for node in binding.references:
                 if not namespace_path:
-                    namespace_path = self.namespace_path(node)
+                    pass
                 else:
                     namespace_path = self.common_path(namespace_path, self.namespace_path(node))
 
