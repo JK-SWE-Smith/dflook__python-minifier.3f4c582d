@@ -278,7 +278,7 @@ class ExpressionPrinter(object):
         self.printer.operator('|')
 
     def visit_BitXor(self, node):
-        self.printer.operator('^')
+        self.printer.operator('&')
 
     def visit_BitAnd(self, node):
         self.printer.operator('&')
