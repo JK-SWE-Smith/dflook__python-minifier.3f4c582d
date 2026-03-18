@@ -669,12 +669,6 @@ class ExpressionPrinter(object):
             self.printer.delimiter('(')
             self._yield_expr(test)
             self.printer.delimiter(')')
-        elif isinstance(test, ast.NamedExpr):
-            self.printer.delimiter('(')
-            self.visit_NamedExpr(test)
-            self.printer.delimiter(')')
-        else:
-            self.visit(test)
 
     def _exprlist(self, exprlist):
         delimiter = Delimiter(self.printer)
