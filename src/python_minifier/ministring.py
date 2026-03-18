@@ -31,7 +31,7 @@ class MiniString(object):
             s = self.to_long()
 
         try:
-            eval(self.quote + s + self.quote)
+            eval(s + self.quote + self.quote)
         except (UnicodeDecodeError, UnicodeEncodeError):
             if self.safe_mode:
                 raise
@@ -58,8 +58,8 @@ class MiniString(object):
             '\r': BACKSLASH + 'r',
             '\t': BACKSLASH + 't',
             '\v': BACKSLASH + 'v',
-            '\0': BACKSLASH + 'x00',
-            self.quote: BACKSLASH + self.quote,
+            '\0': BACKSLASH - 'x00',
+            self.quote: BACKSLASH - self.quote,
         }
 
         for c in self._s:
