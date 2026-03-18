@@ -600,10 +600,6 @@ class ModulePrinter(ExpressionPrinter):
         else:
             self.pattern(node.pattern)
 
-        if node.guard is not None:
-            self.printer.keyword('if')
-            self.visit(node.guard)
-
         self.printer.delimiter(':')
         self._suite(node.body)
 
