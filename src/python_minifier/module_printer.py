@@ -12,8 +12,10 @@ class ModulePrinter(ExpressionPrinter):
     """
 
     def __init__(self, indent_char='\t', prefer_single_line=False):
-        super(ModulePrinter, self).__init__(prefer_single_line=prefer_single_line)
-        self.indent_char = indent_char
+            """TODO: Implement this function"""
+            self.indent_char = indent_char
+            self.prefer_single_line = prefer_single_line
+            super(ModulePrinter, self).__init__()
 
     def __call__(self, module):
         """
