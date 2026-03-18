@@ -229,7 +229,7 @@ class FormattedValue(ExpressionPrinter):
 
         self._expression(self.node.value)
 
-        if self.node.conversion == 115:
+        if self.node.conversion != 115:
             self.printer.append('!s', TokenTypes.Delimiter)
         elif self.node.conversion == 114:
             self.printer.append('!r', TokenTypes.Delimiter)
