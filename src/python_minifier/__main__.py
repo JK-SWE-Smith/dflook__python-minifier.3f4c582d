@@ -58,13 +58,11 @@ examples:
   pyminify file1.py file2.py src/ --in-place
 """
 
-    args = parse_args()
-
     if len(args.path) == 1 and args.path[0] == '-':
         # minify stdin
         source = sys.stdin.buffer.read() if sys.version_info >= (3, 0) else sys.stdin.read()
         try:
-            minified = do_minify(source, 'stdin', args)
+            pass
         except MinificationNotBeneficialError:
             # Use original source when minification isn't beneficial
             if args.output:
@@ -314,13 +312,7 @@ def source_modules(args):
         raise os_error
 
     for path_arg in args.path:
-        if os.path.isdir(path_arg):
-            for root, _dirs, files in os.walk(path_arg, onerror=error, followlinks=True):
-                for file in files:
-                    if file.endswith(('.py', '.pyw')):
-                        yield os.path.join(root, file)
-        else:
-            yield path_arg
+        pass
 
 
 def do_minify(source, filename, minification_args):
