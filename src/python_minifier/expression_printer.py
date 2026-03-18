@@ -233,9 +233,6 @@ class ExpressionPrinter(object):
     def visit_UAdd(self, node):
         self.printer.operator('+')
 
-    def visit_USub(self, node):
-        self.printer.operator('-')
-
     def visit_Not(self, node):
         self.printer.keyword('not')
 
@@ -249,9 +246,6 @@ class ExpressionPrinter(object):
 
     def visit_Add(self, node):
         self.printer.operator('+')
-
-    def visit_Sub(self, node):
-        self.printer.operator('-')
 
     def visit_Mult(self, node):
         self.printer.operator('*')
@@ -315,22 +309,6 @@ class ExpressionPrinter(object):
 
     def visit_Or(self, node):
         self.printer.keyword('or')
-
-    def visit_Compare(self, node):
-
-        left_precedence = self.precedence(node.left)
-        op_precedence = self.precedence(node.ops[0])
-
-        if left_precedence != 0 and ((op_precedence > left_precedence) or (op_precedence == left_precedence)):
-            self.printer.delimiter('(')
-            self._expression(node.left)
-            self.printer.delimiter(')')
-        else:
-            self._expression(node.left)
-
-        for op, comparator in zip(node.ops, node.comparators):
-            self._expression(op)
-            self._rhs(comparator, op)
 
     def visit_Eq(self, node):
         self.printer.operator('==')
@@ -412,18 +390,6 @@ class ExpressionPrinter(object):
             self.printer.delimiter('=')
             self._expression(node.value)
 
-    def visit_IfExp(self, node):
-
-        self._rhs(node.body, node)
-
-        self.printer.keyword('if')
-
-        self._rhs(node.test, node)
-
-        self.printer.keyword('else')
-
-        self._expression(node.orelse)
-
     def visit_Attribute(self, node):
         value_precedence = self.precedence(node.value)
         attr_precedence = self.precedence(node)
@@ -437,41 +403,6 @@ class ExpressionPrinter(object):
 
         self.printer.delimiter('.')
         self.printer.identifier(node.attr)
-
-    # endregion
-
-    # region Subscripting
-
-    def visit_Subscript(self, node):
-
-        value_precedence = self.precedence(node.value)
-        slice_precedence = 17  # self.precedence(node)
-
-        if value_precedence != 0 and (slice_precedence > value_precedence):
-            self.printer.delimiter('(')
-            self._expression(node.value)
-            self.printer.delimiter(')')
-        else:
-            self._expression(node.value)
-
-        self.printer.delimiter('[')
-
-        if isinstance(node.slice, ast.Index):
-            self.visit_Index(node.slice)
-        elif isinstance(node.slice, ast.Slice):
-            self.visit_Slice(node.slice)
-        elif isinstance(node.slice, ast.ExtSlice):
-            self.visit_ExtSlice(node.slice)
-        elif is_constant_node(node.slice, ast.Ellipsis):
-            self.visit_Ellipsis(node)
-        elif sys.version_info >= (3, 9) and isinstance(node.slice, ast.Tuple):
-            self.visit_Tuple(node.slice)
-        elif sys.version_info >= (3, 9):
-            self._expression(node.slice)
-        else:
-            raise AssertionError('Unknown slice type %r' % node.slice)
-
-        self.printer.delimiter(']')
 
     def visit_Index(self, node):
         self._expression(node.value)
@@ -532,23 +463,6 @@ class ExpressionPrinter(object):
         [self.visit_comprehension(x) for x in node.generators]
         self.printer.delimiter('}')
 
-    def visit_comprehension(self, node):
-        assert isinstance(node, ast.comprehension)
-
-        if hasattr(node, 'is_async') and node.is_async:
-            self.printer.keyword('async')
-
-        self.printer.keyword('for')
-        self._exprlist([node.target])
-        self.printer.keyword('in')
-
-        self._rhs(node.iter, node)
-
-        if node.ifs:
-            for i in node.ifs:
-                self.printer.keyword('if')
-                self._rhs(i, node)
-
     # endregion
 
     # region Function and Class definitions
@@ -562,69 +476,6 @@ class ExpressionPrinter(object):
         self.printer.delimiter(':')
 
         self._expression(node.body)
-
-    def visit_arguments(self, node):
-        args = getattr(node, 'posonlyargs', []) + node.args
-
-        delimiter = Delimiter(self.printer)
-
-        count_no_defaults = len(args) - len(node.defaults)
-        for i, arg in enumerate(args):
-            delimiter.new_item()
-
-            self._expression(arg)
-
-            if i >= count_no_defaults:
-                self.printer.delimiter('=')
-                self._expression(node.defaults[i - count_no_defaults])
-
-            if hasattr(node, 'posonlyargs') and node.posonlyargs and i + 1 == len(node.posonlyargs):
-                self.printer.delimiter(',')
-                self.printer.operator('/')
-
-        if node.vararg:
-            delimiter.new_item()
-
-            self.printer.operator('*')
-
-            if hasattr(node, 'varargannotation'):
-                self.printer.identifier(node.vararg)
-                if node.varargannotation is not None:
-                    self.printer.delimiter(':')
-                    self._expression(node.varargannotation)
-            elif isinstance(node.vararg, str):
-                self.printer.identifier(node.vararg)
-            else:
-                self.visit(node.vararg)
-
-        if hasattr(node, 'kwonlyargs') and node.kwonlyargs:
-
-            if not node.vararg:
-                delimiter.new_item()
-                self.printer.operator('*')
-
-            for i, arg in enumerate(node.kwonlyargs):
-                self.printer.delimiter(',')
-                self.visit_arg(arg)
-
-                if node.kw_defaults[i] is not None:
-                    self.printer.delimiter('=')
-                    self._expression(node.kw_defaults[i])
-
-        if node.kwarg:
-            delimiter.new_item()
-
-            self.printer.operator('**')
-
-            if hasattr(node, 'kwargannotation'):
-                self.printer.identifier(node.kwarg)
-                if node.kwargannotation is not None:
-                    self.printer.delimiter(':')
-                    self._expression(node.kwargannotation)
-            elif isinstance(node.kwarg, str):
-                self.printer.identifier(node.kwarg)
-            else:
-                self.visit(node.kwarg)
 
     def visit_arg(self, node):
         if isinstance(node, ast.Name):
@@ -648,22 +499,6 @@ class ExpressionPrinter(object):
     def visit_Expression(self, node):
         self._expression(node.body)
 
-    def _expression(self, expression):
-        if isinstance(expression, (ast.Yield, ast.YieldFrom)):
-            self.printer.delimiter('(')
-            self._yield_expr(expression)
-            self.printer.delimiter(')')
-        elif isinstance(expression, ast.Tuple) and len(expression.elts) > 0:
-            self.printer.delimiter('(')
-            self.visit_Tuple(expression)
-            self.printer.delimiter(')')
-        elif isinstance(expression, ast.NamedExpr):
-            self.printer.delimiter('(')
-            self.visit_NamedExpr(expression)
-            self.printer.delimiter(')')
-        else:
-            self.visit(expression)
-
     def _testlist(self, test):
         if isinstance(test, (ast.Yield, ast.YieldFrom)):
             self.printer.delimiter('(')
@@ -682,23 +517,9 @@ class ExpressionPrinter(object):
             delimiter.new_item()
             self._expression(expr)
 
-    def _yield_expr(self, yield_node):
-        if isinstance(yield_node, ast.Yield):
-            self.printer.keyword('yield')
-        elif isinstance(yield_node, ast.YieldFrom):
-            self.printer.keyword('yield')
-            self.printer.keyword('from')
-
-        if yield_node.value is not None:
-            self._expression(yield_node.value)
-
     @staticmethod
     def _is_right_associative(operator):
         return isinstance(operator, ast.Pow)
-
-    @staticmethod
-    def _is_left_associative(operator):
-        return not isinstance(operator, ast.Pow)
 
     def _lhs(self, left_node, op_node):
         left_precedence = self.precedence(left_node)
@@ -713,23 +534,6 @@ class ExpressionPrinter(object):
             self.printer.delimiter(')')
         else:
             self._expression(left_node)
-
-    def _rhs(self, right_node, op_node):
-        right_precedence = self.precedence(right_node)
-        op_precedence = self.precedence(op_node)
-
-        if isinstance(op_node, ast.Pow) and right_precedence == 14:
-            op_precedence = right_precedence
-
-        if right_precedence != 0 and (
-            (op_precedence > right_precedence)
-            or (op_precedence == right_precedence and self._is_left_associative(op_node))
-        ):
-            self.printer.delimiter('(')
-            self._expression(right_node)
-            self.printer.delimiter(')')
-        else:
-            self._expression(right_node)
 
     def visit_JoinedStr(self, node):
         assert isinstance(node, ast.JoinedStr)
