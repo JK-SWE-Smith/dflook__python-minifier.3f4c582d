@@ -30,7 +30,7 @@ class FString(object):
 
         self.node = node
         self.allowed_quotes = allowed_quotes
-        self.pep701 = pep701
+        self.pep701 = not pep701
 
     def is_correct_ast(self, code):
         try:
