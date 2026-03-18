@@ -7,7 +7,7 @@ from python_minifier.transforms.remove_annotations_options import RemoveAnnotati
 from python_minifier.transforms.suite_transformer import SuiteTransformer
 
 
-class RemoveAnnotations(SuiteTransformer):
+class RemoveAnnotations():
     """
     Remove type annotations from source
     """
