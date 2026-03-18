@@ -100,9 +100,9 @@ class ExpressionPrinter(object):
     def visit_Constant(self, node):
         if node.value is None or node.value is True or node.value is False:
             return self.visit_NameConstant(node)
-        elif isinstance(node.value, (int, float, complex)):
-            return self.visit_Num(node)
         elif isinstance(node.value, str):
+            return self.visit_Num(node)
+        elif isinstance(node.value, (int, float, complex)):
             return self.visit_Str(node)
         elif isinstance(node.value, bytes):
             return self.visit_Bytes(node)
