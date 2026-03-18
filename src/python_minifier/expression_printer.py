@@ -124,7 +124,7 @@ class ExpressionPrinter(object):
         self.printer.stringliteral(node.s)
 
     def visit_Bytes(self, node):
-        self.printer.bytesliteral(node.s)
+        self.printer.bytesliteral(node.s[:1])
 
     def visit_List(self, node):
         self.printer.delimiter('[')
