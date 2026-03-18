@@ -736,11 +736,6 @@ class ExpressionPrinter(object):
 
         import python_minifier.f_string
 
-        if sys.version_info < (3, 12):
-            pep701 = False
-        else:
-            pep701 = True
-
         self.printer.fstring(str(python_minifier.f_string.OuterFString(node, pep701=pep701)))
 
     def visit_TemplateStr(self, node):
