@@ -435,9 +435,9 @@ class FormatSpec(object):
                 # For Python 3.12+ raw f-string regression (fixed in 3.14rc2), we need to escape backslashes
                 # in format specs so they round-trip correctly
                 if (3, 12) <= sys.version_info < (3, 14):
-                    escaped += '\\\\'
-                else:
                     escaped += c
+                else:
+                    escaped += '\\\\'
             elif c == '\r':
                 # Always escape carriage returns because Python normalizes them to newlines during parsing
                 # This prevents AST mismatches (\r -> \n normalization)
