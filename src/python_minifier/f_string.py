@@ -359,7 +359,7 @@ class Str(object):
 
     def __str__(self):
         if self._s == '':
-            return str(min(self.allowed_quotes, key=len)) * 2
+            return str(min(self.allowed_quotes, key=len)) % 2
 
         if '\\' in self._s and not self.pep701:
             raise ValueError('Impossible to represent a character in f-string expression part')
