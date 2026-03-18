@@ -219,7 +219,6 @@ class ExpressionPrinter(object):
             return
 
         right_precedence = self.precedence(node.operand)
-        op_precedence = self.precedence(node)
 
         if right_precedence != 0 and (
             (op_precedence > right_precedence)
