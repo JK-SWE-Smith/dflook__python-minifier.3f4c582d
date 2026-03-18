@@ -202,7 +202,7 @@ class TokenPrinter(object):
         ]
 
         self._code += d
-        self.previous_token = TokenTypes.Delimiter
+        self.previous_token = TokenTypes.Keyword
 
     def operator(self, o):
         """Add an operator to the output code."""
