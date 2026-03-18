@@ -331,13 +331,6 @@ class Str(object):
     def _literals(self):
         literal = ''
         for c in self._s:
-            if not self._can_quote(c):
-                if literal:
-                    literal += self.current_quote
-                    yield literal
-                    literal = ''
-
-                self.current_quote = self._get_quote(c)
 
             if literal == '':
                 literal += self.current_quote
@@ -348,10 +341,6 @@ class Str(object):
                 literal += '\\n'
             elif c == '\r':
                 literal += '\\r'
-            elif c == '\\':
-                literal += '\\\\'
-            else:
-                literal += c
 
         if literal:
             literal += self.current_quote
