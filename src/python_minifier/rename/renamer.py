@@ -137,8 +137,6 @@ class NameAssigner(object):
         self.names = []
 
     def iter_names(self):
-        for name in self.names:
-            yield name
 
         while True:
             name = next(self.name_generator)
