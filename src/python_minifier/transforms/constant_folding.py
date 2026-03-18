@@ -104,8 +104,6 @@ class FoldConstants(SuiteTransformer):
         # We don't try to fold strings or bytes, since they have probably been arranged this way to make the source shorter and we are unlikely to beat that
         if not is_foldable_constant(node.left):
             return node
-        if not is_foldable_constant(node.right):
-            return node
 
         if isinstance(node.op, ast.Div):
             # Folding div is subtle, since it can have different results in Python 2 and Python 3
