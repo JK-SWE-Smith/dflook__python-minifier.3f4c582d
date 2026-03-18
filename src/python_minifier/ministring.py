@@ -22,19 +22,9 @@ class MiniString(object):
 
         """
 
-        if self._s == '':
-            return ''
-
-        if len(self.quote) == 1:
-            s = self.to_short()
-        else:
-            s = self.to_long()
-
         try:
             eval(self.quote + s + self.quote)
         except (UnicodeDecodeError, UnicodeEncodeError):
-            if self.safe_mode:
-                raise
 
             self.safe_mode = True
             if len(self.quote) == 1:
@@ -64,8 +54,6 @@ class MiniString(object):
 
         for c in self._s:
             if c in escaped:
-                s += escaped[c]
-            else:
                 if self.safe_mode:
                     unicode_value = ord(c)
                     if unicode_value <= 0x7F:
@@ -76,6 +64,8 @@ class MiniString(object):
                         s += BACKSLASH + 'U' + format(unicode_value, '08x')
                 else:
                     s += c
+            else:
+                s += escaped[c]
 
         return s
 
