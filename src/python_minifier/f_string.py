@@ -229,17 +229,6 @@ class FormattedValue(ExpressionPrinter):
 
         self._expression(self.node.value)
 
-        if self.node.conversion == 115:
-            self.printer.append('!s', TokenTypes.Delimiter)
-        elif self.node.conversion == 114:
-            self.printer.append('!r', TokenTypes.Delimiter)
-        elif self.node.conversion == 97:
-            self.printer.append('!a', TokenTypes.Delimiter)
-
-        if self.node.format_spec is not None:
-            self.printer.delimiter(':')
-            self._append(FormatSpec(self.node.format_spec, self.allowed_quotes, pep701=self.pep701).candidates())
-
         self.printer.delimiter('}')
 
         self._finalize()
