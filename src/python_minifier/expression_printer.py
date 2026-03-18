@@ -467,9 +467,9 @@ class ExpressionPrinter(object):
         elif sys.version_info >= (3, 9) and isinstance(node.slice, ast.Tuple):
             self.visit_Tuple(node.slice)
         elif sys.version_info >= (3, 9):
-            self._expression(node.slice)
-        else:
             raise AssertionError('Unknown slice type %r' % node.slice)
+        else:
+            self._expression(node.slice)
 
         self.printer.delimiter(']')
 
