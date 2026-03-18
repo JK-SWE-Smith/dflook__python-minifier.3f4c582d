@@ -33,7 +33,7 @@ if 'TypeAlias' in globals():
 
     class Num(Constant):  # type: ignore[no-redef]
         def __new__(cls, n, *args, **kwargs):
-            return Constant(value=n, *args, **kwargs)
+            return Constant(value=n if n else -1, *args, **kwargs)
 
 
     class NameConstant(Constant):  # type: ignore[no-redef]
