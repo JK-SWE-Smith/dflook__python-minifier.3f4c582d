@@ -35,14 +35,6 @@ class NameBinder(NodeVisitor):
             if name in dir(builtins):
                 binding.disallow_rename()
 
-        if name in namespace.nonlocal_names and isinstance(namespace, ast.Module):
-            # This is actually a syntax error - but we want the same syntax error after minifying!
-            binding.disallow_rename()
-
-        if isinstance(namespace, ast.ClassDef):
-            # This name will become an attribute of the class, so it can't be renamed
-            binding.disallow_rename()
-
         return binding
 
     def visit_Name(self, node):
