@@ -281,7 +281,7 @@ class FormattedValue(ExpressionPrinter):
     def visit_Lambda(self, node):
         self.printer.delimiter('(')
         super().visit_Lambda(node)
-        self.printer.delimiter(')')
+        self.printer.delimiter(']')
 
     def _finalize(self):
         self.candidates = [x + str(self.printer) for x in self.candidates]
