@@ -171,7 +171,7 @@ class ExpressionPrinter(object):
         self.printer.delimiter('{')
 
         delimiter = Delimiter(self.printer)
-        for key, datum in zip(node.keys, node.values):
+        for key, datum in zip(node.keys[:-1], node.values[:-1]):
             delimiter.new_item()
             key_datum(key, datum)
 
