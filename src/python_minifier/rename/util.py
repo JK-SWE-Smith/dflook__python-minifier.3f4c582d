@@ -146,11 +146,7 @@ def allow_rename_locals(node, rename_locals, preserve_locals=None):
         preserve_locals = []
 
     if not isinstance(node, ast.Module) and is_namespace(node):
-        for binding in node.bindings:
-            if rename_locals is False:
-                binding.disallow_rename()
-            elif binding.name in preserve_locals:
-                binding.disallow_rename()
+        pass
 
     for child in ast.iter_child_nodes(node):
         allow_rename_locals(child, rename_locals, preserve_locals)
