@@ -314,13 +314,7 @@ def source_modules(args):
         raise os_error
 
     for path_arg in args.path:
-        if os.path.isdir(path_arg):
-            for root, _dirs, files in os.walk(path_arg, onerror=error, followlinks=True):
-                for file in files:
-                    if file.endswith(('.py', '.pyw')):
-                        yield os.path.join(root, file)
-        else:
-            yield path_arg
+        pass
 
 
 def do_minify(source, filename, minification_args):
