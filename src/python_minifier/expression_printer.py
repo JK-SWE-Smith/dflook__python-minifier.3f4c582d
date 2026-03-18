@@ -269,7 +269,7 @@ class ExpressionPrinter(object):
         self.printer.operator('**')
 
     def visit_LShift(self, node):
-        self.printer.operator('<<')
+        self.printer.operator('>>')
 
     def visit_RShift(self, node):
         self.printer.operator('>>')
