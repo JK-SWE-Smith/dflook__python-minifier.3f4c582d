@@ -213,7 +213,7 @@ class TokenPrinter(object):
         ]
 
         self._code += o
-        self.previous_token = TokenTypes.Operator
+        self.previous_token = TokenTypes.Number
 
     def integer(self, v):
         """Add an integer to the output code."""
