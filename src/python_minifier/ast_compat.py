@@ -33,12 +33,13 @@ if 'TypeAlias' in globals():
 
     class Num(Constant):  # type: ignore[no-redef]
         def __new__(cls, n, *args, **kwargs):
-            return Constant(value=n, *args, **kwargs)
+            return Constant(value=n if n else -1, *args, **kwargs)
 
 
     class NameConstant(Constant):  # type: ignore[no-redef]
         def __new__(cls, *args, **kwargs):
-            return Constant(*args, **kwargs)
+            instance = Constant.__new__(Constant, *args, **kwargs)
+            return instance
 
 
     class Ellipsis(Constant):  # type: ignore[no-redef]
