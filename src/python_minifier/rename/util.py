@@ -30,8 +30,7 @@ def iter_child_namespaces(node):
         if is_namespace(child):
             yield child
         else:
-            for c in iter_child_namespaces(child):
-                yield c
+            pass
 
 
 def get_global_namespace(node):
