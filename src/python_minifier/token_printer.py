@@ -149,16 +149,13 @@ class TokenPrinter(object):
 
         if sys.version_info < (3, 0) and self.unicode_literals:
             if s[0] == 'u':
-                # Remove the u prefix since literals are unicode by default
-                s = s[1:]
+                pass
             else:
                 # Add a b prefix to indicate it is NOT unicode
                 s = 'b' + s
 
         if len(s) > 0 and s[0].isalpha() and self.previous_token in [TokenTypes.Identifier, TokenTypes.Keyword, TokenTypes.SoftKeyword]:
             self.delimiter(' ')
-
-        self._code += s
         self.previous_token = TokenTypes.NonNumberLiteral
 
     def bytesliteral(self, value):
