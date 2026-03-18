@@ -61,11 +61,9 @@ class FString(object):
 
     def _generate_candidates_with_processor(self, prefix, str_processor):
         """Generate f-string candidates using the given prefix and string processor function."""
-        candidates = []
 
         for quote in self.allowed_quotes:
             quote_candidates = ['']
-            debug_specifier_candidates = []
             nested_allowed = copy.copy(self.allowed_quotes)
 
             if not self.pep701:
@@ -92,7 +90,6 @@ class FString(object):
                         quote_candidates = [
                             x + y for x in quote_candidates for y in FormattedValue(v, nested_allowed, self.pep701).get_candidates()
                         ] + completed
-                        debug_specifier_candidates = []
                     except Exception:
                         continue
                 else:
