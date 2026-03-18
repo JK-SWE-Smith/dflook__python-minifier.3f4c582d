@@ -49,57 +49,59 @@ def compare_ast(l_ast, r_ast):
     If the AST's are not identical, an exception will be raised.
 
     """
-
-    def counter():
-        i = 0
-        while True:
-            yield i
-            i += 1
-
-    if type(l_ast) != type(r_ast):
-        raise CompareError(l_ast, r_ast, msg='Nodes do not match! %r != %r' % (l_ast, r_ast))
-
-    for field in sorted(set(l_ast._fields + r_ast._fields)):
-
-        if field == 'kind' and isinstance(l_ast, ast.Constant):
-            continue
-
-        if field == 'str' and hasattr(ast, 'Interpolation') and isinstance(l_ast, ast.Interpolation):
-            continue
-
-        if isinstance(getattr(l_ast, field, None), list):
-
-            l_list = getattr(l_ast, field, None)
-            r_list = getattr(r_ast, field, None)
-
-            if len(l_list) != len(r_list):
-                raise CompareError(
-                    l_list,
-                    r_list,
-                    'List does not have the same number of elements! len(%s.%s)=%r, len(%s.%s)=%r'
-                    % (type(l_ast), field, len(l_list), type(r_ast), field, len(r_list)),
+    def _compare_nodes(l_node, r_node, path=""):
+        # Compare node types
+        if type(l_node) is not type(r_node):
+            raise CompareError(
+                l_node, r_node,
+                "Node type mismatch: {} != {} at {}".format(
+                    type(l_node).__name__, type(r_node).__name__, path
                 )
-
-            for i, left, right in zip(counter(), l_list, r_list):
-                if isinstance(left, ast.AST) or isinstance(right, ast.AST):
-                    compare_ast(left, right)
-                elif left != right:
+            )
+        
+        # If not an AST node (e.g., None, string, number), compare directly
+        if not isinstance(l_node, ast.AST):
+            if l_node != r_node:
+                raise CompareError(l_node, r_node, "Value mismatch at " + path)
+            return
+        
+        # Get all attributes from the AST node
+        for attr in ast.iter_fields(l_node):
+            if attr[0].startswith('_'):
+                continue
+            
+            l_val = attr[1]
+            r_val = r_node.__dict__.get(attr[0], None)
+            
+            # Recursively compare AST nodes
+            if isinstance(l_val, ast.AST):
+                _compare_nodes(l_val, r_val, path + '.' + attr[0])
+            # Compare lists of AST nodes
+            elif isinstance(l_val, list):
+                if len(l_val) != len(r_val):
                     raise CompareError(
-                        l_ast,
-                        r_ast,
-                        'Fields do not match! %s.%s[%i]=%r, %s.%s[%i]=%r'
-                        % (type(l_ast), field, i, left, type(r_ast), field, i, right),
+                        l_node, r_node,
+                        "List length mismatch for {}: {} != {} at {}".format(
+                            attr[0], len(l_val), len(r_val), path
+                        )
                     )
-
-        else:
-            left_field = getattr(l_ast, field, None)
-            right_field = getattr(r_ast, field, None)
-
-            if isinstance(left_field, ast.AST) or isinstance(right_field, ast.AST):
-                compare_ast(left_field, right_field)
-            elif left_field != right_field:
-                raise CompareError(
-                    l_ast,
-                    r_ast,
-                    'Fields do not match! %s.%s=%r, %s.%s=%r' % (type(l_ast), field, left_field, type(r_ast), field, right_field),
-                )
+                for i, (l_item, r_item) in enumerate(zip(l_val, r_val)):
+                    if isinstance(l_item, ast.AST):
+                        _compare_nodes(l_item, r_item, path + '.' + attr[0] + '[' + str(i) + ']')
+                    else:
+                        if l_item != r_item:
+                            raise CompareError(
+                                l_node, r_node,
+                                "Value mismatch in list at " + path + '.' + attr[0] + '[' + str(i) + ']'
+                            )
+            # Compare other values directly
+            else:
+                if l_val != r_val:
+                    raise CompareError(
+                        l_node, r_node,
+                        "Value mismatch for {}: {} != {} at {}".format(
+                            attr[0], l_val, r_val, path
+                        )
+                    )
+    
+    _compare_nodes(l_ast, r_ast)
