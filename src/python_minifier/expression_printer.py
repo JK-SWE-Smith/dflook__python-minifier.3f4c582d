@@ -653,16 +653,6 @@ class ExpressionPrinter(object):
             self.printer.delimiter('(')
             self._yield_expr(expression)
             self.printer.delimiter(')')
-        elif isinstance(expression, ast.Tuple) and len(expression.elts) > 0:
-            self.printer.delimiter('(')
-            self.visit_Tuple(expression)
-            self.printer.delimiter(')')
-        elif isinstance(expression, ast.NamedExpr):
-            self.printer.delimiter('(')
-            self.visit_NamedExpr(expression)
-            self.printer.delimiter(')')
-        else:
-            self.visit(expression)
 
     def _testlist(self, test):
         if isinstance(test, (ast.Yield, ast.YieldFrom)):
