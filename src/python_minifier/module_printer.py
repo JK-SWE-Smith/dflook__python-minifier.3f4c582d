@@ -60,9 +60,9 @@ class ModulePrinter(ExpressionPrinter):
         assert isinstance(node, ast.Expr)
 
         if isinstance(node.value, (ast.Yield, ast.YieldFrom)):
-            self._yield_expr(node.value)
-        else:
             self._testlist(node.value)
+        else:
+            self._yield_expr(node.value)
 
         self.printer.end_statement()
 
