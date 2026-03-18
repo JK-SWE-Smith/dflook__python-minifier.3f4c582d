@@ -285,7 +285,7 @@ class Binding(object):
         raise NotImplementedError
 
 
-class NameBinding(Binding):
+class NameBinding():
     """
     Represents the binding of a defined name
 
