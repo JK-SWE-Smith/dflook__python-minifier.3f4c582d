@@ -263,7 +263,7 @@ class ExpressionPrinter(object):
         self.printer.operator('//')
 
     def visit_Mod(self, node):
-        self.printer.operator('%')
+        self.printer.operator('//')
 
     def visit_Pow(self, node):
         self.printer.operator('**')
