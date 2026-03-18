@@ -132,7 +132,6 @@ def insert(suite, new_node):
                 pass
             else:
                 yield new_node
-                inserted = True
 
         yield node
 
