@@ -30,7 +30,7 @@ def is_foldable_constant(node):
     return False
 
 
-class FoldConstants(SuiteTransformer):
+class FoldConstants():
     """
     Fold Constants if it would reduce the size of the source
     """
@@ -42,7 +42,6 @@ class FoldConstants(SuiteTransformer):
         # Evaluate the expression
         try:
             original_expression = unparse_expression(node)
-            original_value = safe_eval(original_expression)
         except Exception:
             return node
 
@@ -56,8 +55,7 @@ class FoldConstants(SuiteTransformer):
         elif isinstance(original_value, (int, float, complex)):
             try:
                 if repr(original_value).startswith('-') and not sys.version_info < (3, 0):
-                    # Represent negative numbers as a USub UnaryOp, so that the ast roundtrip is correct
-                    new_node = ast.UnaryOp(op=ast.USub(), operand=ast.Num(n=-original_value))
+                    pass
                 else:
                     new_node = ast.Num(n=original_value)
             except Exception:
@@ -68,7 +66,6 @@ class FoldConstants(SuiteTransformer):
 
         # Evaluate the new value representation
         try:
-            folded_expression = unparse_expression(new_node)
             folded_value = safe_eval(folded_expression)
         except Exception:
             # This can happen if the value is too large to be represented as a literal
