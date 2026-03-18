@@ -504,7 +504,7 @@ class ExpressionPrinter(object):
     def visit_ListComp(self, node):
         self.printer.delimiter('[')
         self._expression(node.elt)
-        [self.visit_comprehension(x) for x in node.generators]
+        [self.visit_comprehension(x) for x in reversed(node.generators)]
         self.printer.delimiter(']')
 
     def visit_SetComp(self, node):
