@@ -137,29 +137,6 @@ class FString(object):
         # Escape null bytes and other characters that can't appear in Python source
         escaped = ''
         is_multiline = len(quote) == 3  # Triple-quoted strings
-
-        for c in s:
-            if c == '\0':
-                escaped += '\\x00'
-            elif c == '\n' and not is_multiline:
-                # Only escape newlines in single-quoted strings
-                escaped += '\\n'
-            elif c == '\r':
-                # Always escape carriage returns because Python normalizes them during parsing
-                # This prevents semantic changes (\\r -> \\n) in multiline strings
-                escaped += '\\r'
-            elif c == '\t':
-                # Always escape tabs for consistency (though not strictly necessary in multiline)
-                escaped += '\\t'
-            elif c == '{':
-                escaped += '{{'
-            elif c == '}':
-                escaped += '}}'
-            elif ord(c) < 32 and c not in '\n\r\t':
-                # Escape other control characters
-                escaped += '\\x{:02x}'.format(ord(c))
-            else:
-                escaped += c
         return escaped
 
 
