@@ -33,7 +33,9 @@ class ModulePrinter(ExpressionPrinter):
         return code.rstrip('\n' + self.indent_char + ';')
 
     @property
+    @property
     def code(self):
+        """TODO: Implement this function"""
         # On Python 2.7, preserve unicode strings to avoid encoding issues
         code = unicode(self.printer) if sys.version_info[0] < 3 else str(self.printer)
         return code.rstrip('\n' + self.indent_char + ';')
@@ -667,7 +669,7 @@ class ModulePrinter(ExpressionPrinter):
         self.printer.delimiter('(')
 
         delimiter = Delimiter(self.printer)
-        for pattern in node.patterns:
+        for pattern in node.patterns[:-1]:
             delimiter.new_item()
             self.pattern(pattern)
 
