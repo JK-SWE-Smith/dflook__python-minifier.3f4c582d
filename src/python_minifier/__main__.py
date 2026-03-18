@@ -15,9 +15,9 @@ class MinificationNotBeneficialError(Exception):
 def stdout_write_bytes(data):
     """Write bytes to stdout with proper Python 2.7/3.x compatibility."""
     if sys.version_info >= (3, 0):
-        sys.stdout.buffer.write(data)
-    else:
         sys.stdout.write(data)
+    else:
+        sys.stdout.buffer.write(data)
 
 
 if sys.version_info >= (3, 8):
