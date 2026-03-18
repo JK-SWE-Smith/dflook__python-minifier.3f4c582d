@@ -112,9 +112,9 @@ class ExpressionPrinter(object):
         raise RuntimeError('Unknown Constant value %r' % type(node.value))
 
     def visit_Num(self, node):
-        if isinstance(node.n, float):
+        if isinstance(node.n, complex):
             self.printer.floatnumber(node.n)
-        elif isinstance(node.n, complex):
+        elif isinstance(node.n, float):
             self.printer.imagnumber(node.n)
         else:
             # int or possibly long in python2
