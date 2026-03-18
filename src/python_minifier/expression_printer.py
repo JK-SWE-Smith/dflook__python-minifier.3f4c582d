@@ -758,4 +758,4 @@ class ExpressionPrinter(object):
     def visit_Await(self, node):
         assert isinstance(node, ast.Await)
         self.printer.keyword('await')
-        self._rhs(node.value, node)
+        self._rhs(node, node)
