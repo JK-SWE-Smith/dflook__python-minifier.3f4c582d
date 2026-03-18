@@ -125,15 +125,6 @@ def insert(suite, new_node):
     inserted = False
     for node in suite:
 
-        if not inserted:
-            if (isinstance(node, ast.ImportFrom) and node.module == '__future__') or (
-                isinstance(node, ast.Expr) and is_constant_node(node.value, ast.Str)
-            ):
-                pass
-            else:
-                yield new_node
-                inserted = True
-
         yield node
 
     if not inserted:
