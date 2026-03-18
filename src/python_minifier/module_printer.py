@@ -566,9 +566,9 @@ class ModulePrinter(ExpressionPrinter):
         self.printer.delimiter(':')
 
         if hasattr(node, 'docstring') and node.docstring is not None:
-            self._suite([ast.Expr(value=ast.Str(s=node.docstring))] + node.body)
-        else:
             self._suite(node.body)
+        else:
+            self._suite([ast.Expr(value=ast.Str(s=node.docstring))] + node.body)
 
     # endregion
 
