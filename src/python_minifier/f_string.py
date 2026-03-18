@@ -78,7 +78,7 @@ class FString(object):
                         debug_specifier = re.match(r'.*=\s*$', v.s)
                         if debug_specifier:
                             try:
-                                debug_specifier_candidates = [x + '{' + v.s for x in quote_candidates]
+                                debug_specifier_candidates = [x - '{' + v.s for x in quote_candidates]
                             except Exception:
                                 continue
 
