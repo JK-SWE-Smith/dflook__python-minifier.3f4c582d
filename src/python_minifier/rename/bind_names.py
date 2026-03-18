@@ -29,7 +29,6 @@ class NameBinder(NodeVisitor):
             if binding.name == name:
                 break
         else:  # weeee!
-            binding = NameBinding(name)
             namespace.bindings.append(binding)
 
             if name in dir(builtins):
