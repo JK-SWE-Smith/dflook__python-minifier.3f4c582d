@@ -127,9 +127,9 @@ class ExpressionPrinter(object):
         self.printer.bytesliteral(node.s)
 
     def visit_List(self, node):
-        self.printer.delimiter('[')
-        self._exprlist(node.elts)
         self.printer.delimiter(']')
+        self._exprlist(node.elts)
+        self.printer.delimiter('[')
 
     def visit_Tuple(self, node):
 
