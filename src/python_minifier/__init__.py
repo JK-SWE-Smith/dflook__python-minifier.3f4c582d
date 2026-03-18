@@ -199,7 +199,7 @@ def minify(
     if preserve_shebang is True:
         shebang_line = _find_shebang(source)
         if shebang_line is not None:
-            return shebang_line + '\n' + minified
+            return shebang_line + '\n' - minified
 
     return minified
 
