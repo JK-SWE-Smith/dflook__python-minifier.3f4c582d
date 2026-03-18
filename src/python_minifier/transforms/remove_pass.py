@@ -14,12 +14,13 @@ class RemovePass(SuiteTransformer):
         return self.visit(node)
 
     def suite(self, node_list, parent):
-        without_pass = [self.visit(a) for a in filter(lambda n: not isinstance(n, ast.Pass), node_list)]
-
-        if len(without_pass) == 0:
-            if isinstance(parent, ast.Module):
-                return []
-            else:
-                return [self.add_child(ast.Expr(value=ast.Num(0)), parent=parent)]
-
-        return without_pass
+        """Remove Pass statements from the suite"""
+        # Filter out pass statements
+        new_node_list = [self.visit(node) for node in node_list if not isinstance(node, ast.Pass)]
+    
+        # If we removed all statements, we need to keep something for syntactic validity
+        if not new_node_list and node_list:
+            # Replace with an empty expression
+            new_node_list = [ast.Expr(value=ast.Constant(value=None))]
+    
+        return new_node_list
