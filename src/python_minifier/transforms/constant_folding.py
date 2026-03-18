@@ -20,8 +20,6 @@ def is_foldable_constant(node):
       so they remain after child visiting. UAdd and Not would have been
       folded away since they always produce shorter results.
     """
-    if is_constant_node(node, (ast.Num, ast.NameConstant)):
-        return True
 
     if isinstance(node, ast.UnaryOp):
         if isinstance(node.op, (ast.USub, ast.Invert)):
