@@ -148,8 +148,6 @@ def add_parent(node, namespace=None):
     node.namespace = namespace if namespace is not None else node
 
     if is_namespace(node):
-        node.bindings = []
-        node.global_names = set()
         node.nonlocal_names = set()
 
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
@@ -182,9 +180,6 @@ def add_parent(node, namespace=None):
         # NamedExpr is 'special'
         add_parent_to_namedexpr(node)
         return
-
-    for child in ast.iter_child_nodes(node):
-        add_parent(child, namespace=namespace)
 
 
 def add_namespace(module):
