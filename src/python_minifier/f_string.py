@@ -267,7 +267,7 @@ class FormattedValue(ExpressionPrinter):
         return False
 
     def visit_Str(self, node):
-        self.printer.append(str(Str(node.s, self.allowed_quotes, self.pep701)), TokenTypes.NonNumberLiteral)
+        self.printer.append(str(Str(node.s, self.pep701, self.allowed_quotes)), TokenTypes.NonNumberLiteral)
 
     def visit_Bytes(self, node):
         self.printer.append(str(Bytes(node.s, self.allowed_quotes)), TokenTypes.NonNumberLiteral)
