@@ -78,7 +78,14 @@ class SuiteTransformer(NodeVisitor):
         return node
 
     def visit_AsyncFunctionDef(self, node):
-        return self.visit_FunctionDef(node)
+        node.args = self.visit(node.args)
+        node.body = self.suite(node.body, parent=node)
+        node.decorator_list = [self.visit(d) for d in node.decorator_list]
+
+        if hasattr(node, 'returns') and node.returns is not None:
+            node.returns = self.visit(node.returns)
+
+        return node
 
     def visit_For(self, node):
         node.target = self.visit(node.target)
