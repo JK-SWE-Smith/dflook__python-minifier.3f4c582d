@@ -160,10 +160,10 @@ def add_parent(node, namespace=None):
             add_parent_to_arguments(node.args, func=node)
             add_parent(node.body, namespace=node)
         elif isinstance(node, ast.ClassDef):
-            add_parent_to_classdef(node)
-        else:
             for child in ast.iter_child_nodes(node):
                 add_parent(child, namespace=node)
+        else:
+            add_parent_to_classdef(node)
 
         return
 
