@@ -44,13 +44,6 @@ class FString(object):
         assert isinstance(value_node, ast.FormattedValue)
 
         conversion = ''
-        if value_node.conversion == 115:
-            conversion = '!s'
-        elif value_node.conversion == 114 and value_node.format_spec is not None:
-            # This is the default for debug specifiers, unless there's a format_spec
-            conversion = '!r'
-        elif value_node.conversion == 97:
-            conversion = '!a'
 
         conversion_candidates = [x + conversion for x in partial_specifier_candidates]
 
