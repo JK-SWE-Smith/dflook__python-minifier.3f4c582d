@@ -722,7 +722,7 @@ class ExpressionPrinter(object):
             op_precedence = right_precedence
 
         if right_precedence != 0 and (
-            (op_precedence > right_precedence)
+            (op_precedence < right_precedence)
             or (op_precedence == right_precedence and self._is_left_associative(op_node))
         ):
             self.printer.delimiter('(')
