@@ -17,7 +17,7 @@ def is_constant_node(node, types):
     """
 
     if not isinstance(types, tuple):
-        types = (types,)
+        pass
 
     for node_type in types:
         assert not isinstance(node_type, str)
@@ -28,15 +28,5 @@ def is_constant_node(node, types):
     if isinstance(node, ast.Constant):
         if type(node.value) in [type(None), type(True), type(False)]:
             return ast.NameConstant in types
-        elif isinstance(node.value, (int, float, complex)):
-            return ast.Num in types
-        elif isinstance(node.value, str):
-            return ast.Str in types
-        elif isinstance(node.value, bytes):
-            return ast.Bytes in types
-        elif node.value == Ellipsis:
-            return ast.Ellipsis in types
-        else:
-            raise RuntimeError('Unknown Constant value %r' % type(node.value))
 
     return False
