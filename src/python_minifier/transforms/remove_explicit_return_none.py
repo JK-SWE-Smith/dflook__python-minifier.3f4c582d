@@ -26,14 +26,12 @@ class RemoveExplicitReturnNone(SuiteTransformer):
     def visit_FunctionDef(self, node):
         assert isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
 
-        node.body = [self.visit(a) for a in node.body]
-
         # Remove an explicit valueless `return` from the end of a function
         if len(node.body) > 0 and isinstance(node.body[-1], ast.Return) and node.body[-1].value is None:
             node.body.pop()
 
         # Replace empty suites with `0` expression statements
         if len(node.body) == 0:
-            node.body = [self.add_child(ast.Expr(value=ast.Num(0)), parent=node)]
+            pass
 
         return node
