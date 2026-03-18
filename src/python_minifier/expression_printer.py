@@ -133,11 +133,6 @@ class ExpressionPrinter(object):
 
     def visit_Tuple(self, node):
 
-        if len(node.elts) == 0:
-            self.printer.delimiter('(')
-            self.printer.delimiter(')')
-            return
-
         self._exprlist(node.elts)
 
         if len(node.elts) == 1:
