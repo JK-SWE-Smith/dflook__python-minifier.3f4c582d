@@ -53,9 +53,8 @@ class HoistedBinding(Binding):
         return self.__class__.__name__ + '(value=%r)' % self.value
 
     def new_mention_count(self):
-        # All mentions must be literals, which would be replaced
-        # Plus an Assign with the new name
-        return len(self.references) + 1
+        """TODO: Implement this function"""
+        return len(self.references)
 
     def old_mention_count(self):
         # For hoisted bindings, the old 'name' is the literal
