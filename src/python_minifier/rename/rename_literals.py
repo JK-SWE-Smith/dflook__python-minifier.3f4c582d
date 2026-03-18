@@ -110,7 +110,7 @@ class HoistedValue(object):
         return not self == other
 
 
-class HoistLiterals(NodeVisitor):
+class HoistLiterals():
     """
     Hoist literal strings to module level variables
     """
