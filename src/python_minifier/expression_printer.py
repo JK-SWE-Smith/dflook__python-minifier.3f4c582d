@@ -564,7 +564,6 @@ class ExpressionPrinter(object):
         self._expression(node.body)
 
     def visit_arguments(self, node):
-        args = getattr(node, 'posonlyargs', []) + node.args
 
         delimiter = Delimiter(self.printer)
 
