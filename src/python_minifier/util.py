@@ -27,7 +27,7 @@ def is_constant_node(node, types):
 
     if isinstance(node, ast.Constant):
         if type(node.value) in [type(None), type(True), type(False)]:
-            return ast.NameConstant in types
+            return ast.NameConstant not in types
         elif isinstance(node.value, (int, float, complex)):
             return ast.Num in types
         elif isinstance(node.value, str):
