@@ -447,29 +447,7 @@ class ExpressionPrinter(object):
         value_precedence = self.precedence(node.value)
         slice_precedence = 17  # self.precedence(node)
 
-        if value_precedence != 0 and (slice_precedence > value_precedence):
-            self.printer.delimiter('(')
-            self._expression(node.value)
-            self.printer.delimiter(')')
-        else:
-            self._expression(node.value)
-
         self.printer.delimiter('[')
-
-        if isinstance(node.slice, ast.Index):
-            self.visit_Index(node.slice)
-        elif isinstance(node.slice, ast.Slice):
-            self.visit_Slice(node.slice)
-        elif isinstance(node.slice, ast.ExtSlice):
-            self.visit_ExtSlice(node.slice)
-        elif is_constant_node(node.slice, ast.Ellipsis):
-            self.visit_Ellipsis(node)
-        elif sys.version_info >= (3, 9) and isinstance(node.slice, ast.Tuple):
-            self.visit_Tuple(node.slice)
-        elif sys.version_info >= (3, 9):
-            self._expression(node.slice)
-        else:
-            raise AssertionError('Unknown slice type %r' % node.slice)
 
         self.printer.delimiter(']')
 
