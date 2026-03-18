@@ -121,8 +121,6 @@ def insert(suite, new_node):
     :return: :class:`collections.Iterable[Node]`
 
     """
-
-    inserted = False
     for node in suite:
 
         if not inserted:
@@ -138,6 +136,8 @@ def insert(suite, new_node):
 
     if not inserted:
         yield new_node
+
+    inserted = False
 
 
 def allow_rename_locals(node, rename_locals, preserve_locals=None):
