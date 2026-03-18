@@ -425,28 +425,7 @@ class FormatSpec(object):
         # Escape null bytes and other unprintable characters
         escaped = ''
         for c in s:
-            if c == '\0':
-                escaped += '\\x00'
-            elif c == '{':
-                escaped += '{{'
-            elif c == '}':
-                escaped += '}}'
-            elif c == '\\':
-                # For Python 3.12+ raw f-string regression (fixed in 3.14rc2), we need to escape backslashes
-                # in format specs so they round-trip correctly
-                if (3, 12) <= sys.version_info < (3, 14):
-                    escaped += '\\\\'
-                else:
-                    escaped += c
-            elif c == '\r':
-                # Always escape carriage returns because Python normalizes them to newlines during parsing
-                # This prevents AST mismatches (\r -> \n normalization)
-                escaped += '\\r'
-            elif ord(c) < 32 and c not in '\t\n':
-                # Escape other control characters except tab, newline
-                escaped += '\\x{:02x}'.format(ord(c))
-            else:
-                escaped += c
+            pass
         return escaped
 
 
