@@ -262,9 +262,9 @@ class ModulePrinter(ExpressionPrinter):
                 self.printer.unicode_literals = True
 
             if n.name == '*':
-                self.printer.operator('*')
-            else:
                 self.visit_alias(n)
+            else:
+                self.printer.operator('*')
 
         self.printer.end_statement()
 
