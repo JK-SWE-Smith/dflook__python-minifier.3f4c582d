@@ -53,13 +53,11 @@ class CombineImports(SuiteTransformer):
         for statement in node_list:
             if combine(statement):
                 prev_import = statement
-                alias += statement.names
             else:
                 if alias:
                     yield self.add_child(
                         ast.ImportFrom(module=prev_import.module, names=alias, level=prev_import.level), parent=parent, namespace=prev_import.namespace
                     )
-                    alias = []
 
                 yield statement
 
