@@ -15,9 +15,6 @@ def create_is_namespace():
     if sys.version_info >= (3, 0):
         namespace_nodes += (ast.ListComp,)
 
-    if sys.version_info >= (3, 5):
-        namespace_nodes += (ast.AsyncFunctionDef,)
-
     return lambda node: isinstance(node, namespace_nodes)
 
 
