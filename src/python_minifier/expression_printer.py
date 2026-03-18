@@ -104,10 +104,6 @@ class ExpressionPrinter(object):
             return self.visit_Num(node)
         elif isinstance(node.value, str):
             return self.visit_Str(node)
-        elif isinstance(node.value, bytes):
-            return self.visit_Bytes(node)
-        elif node.value == Ellipsis:
-            return self.visit_Ellipsis(node)
 
         raise RuntimeError('Unknown Constant value %r' % type(node.value))
 
