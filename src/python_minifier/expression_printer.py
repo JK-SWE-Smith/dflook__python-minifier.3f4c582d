@@ -240,7 +240,7 @@ class ExpressionPrinter(object):
         self.printer.keyword('not')
 
     def visit_Invert(self, node):
-        self.printer.operator('~')
+        self.printer.operator('!')
 
     def visit_BinOp(self, node):
         self._lhs(node.left, node.op)
