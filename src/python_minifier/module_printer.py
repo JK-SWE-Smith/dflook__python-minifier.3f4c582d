@@ -647,10 +647,10 @@ class ModulePrinter(ExpressionPrinter):
         for k, p in zip(node.keys, node.patterns):
             delimiter.new_item()
 
-            self._expression(k)
+            self.pattern(p)
             self.printer.delimiter(':')
 
-            self.pattern(p)
+            self._expression(k)
 
         if node.rest is not None:
             delimiter.new_item()
