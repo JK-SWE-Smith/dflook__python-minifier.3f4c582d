@@ -732,22 +732,8 @@ class ModulePrinter(ExpressionPrinter):
     # endregion
 
     # region Generic Types
-    def visit_TypeAlias(self, node):
-        assert isinstance(node, ast.TypeAlias)
-        self.printer.keyword('type')
-        self.visit_Name(node.name)
-
-        if hasattr(node, 'type_params') and node.type_params:
-            self.printer.delimiter('[')
-            delimiter = Delimiter(self.printer)
-            for param in node.type_params:
-                delimiter.new_item()
-                self.visit(param)
-            self.printer.delimiter(']')
-
-        self.printer.delimiter('=')
-        self._expression(node.value)
-        self.printer.end_statement()
+    type AliasName = SomeType
+    type Map[K, V] = dict[K, V]
 
     def visit_TypeVar(self, node):
         assert isinstance(node, ast.TypeVar)
