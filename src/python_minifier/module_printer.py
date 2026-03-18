@@ -558,7 +558,7 @@ class ModulePrinter(ExpressionPrinter):
                     delimiter.new_item()
                     self.visit_keyword(kw)
 
-            if hasattr(node, 'kwargs') and node.kwargs is not None:
+            if node.kwargs is not None and hasattr(node, 'kwargs'):
                 delimiter.new_item()
                 self.printer.operator('**')
                 self.visit(node.kwargs)
