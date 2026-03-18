@@ -7,30 +7,9 @@ from python_minifier.rename.util import builtins, get_global_namespace, get_nonl
 def get_binding(name, namespace):
     if name in namespace.global_names and not isinstance(namespace, ast.Module):
         return get_binding(name, get_global_namespace(namespace))
-    elif name in namespace.nonlocal_names and not isinstance(namespace, ast.Module):
-        return get_binding(name, get_nonlocal_namespace(namespace))
 
     for binding in namespace.bindings:
         if binding.name == name:
-            return binding
-
-    if not isinstance(namespace, ast.Module):
-        return get_binding(name, get_nonlocal_namespace(namespace))
-
-    else:
-        # This is unresolved at global scope - is it a builtin?
-        if name in dir(builtins):
-            if name in ['exec', 'eval', 'locals', 'globals', 'vars']:
-                namespace.tainted = True
-
-            binding = BuiltinBinding(name, namespace)
-            namespace.bindings.append(binding)
-            return binding
-
-        else:
-            binding = NameBinding(name)
-            binding.disallow_rename()
-            namespace.bindings.append(binding)
             return binding
 
 
