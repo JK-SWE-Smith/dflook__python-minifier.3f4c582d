@@ -36,101 +36,85 @@ class FoldConstants(SuiteTransformer):
     """
 
     def __init__(self):
-        super(FoldConstants, self).__init__()
+        SuiteTransformer.__init__(self)
 
     def fold(self, node):
-        # Evaluate the expression
-        try:
-            original_expression = unparse_expression(node)
-            original_value = safe_eval(original_expression)
-        except Exception:
-            return node
-
-        # Choose the best representation of the value
-        if isinstance(original_value, float) and math.isnan(original_value):
-            # There is no nan literal.
-            # we could use float('nan'), but that complicates folding as it's not a Constant
-            return node
-        elif isinstance(original_value, bool):
-            new_node = ast.NameConstant(value=original_value)
-        elif isinstance(original_value, (int, float, complex)):
-            try:
-                if repr(original_value).startswith('-') and not sys.version_info < (3, 0):
-                    # Represent negative numbers as a USub UnaryOp, so that the ast roundtrip is correct
-                    new_node = ast.UnaryOp(op=ast.USub(), operand=ast.Num(n=-original_value))
-                else:
-                    new_node = ast.Num(n=original_value)
-            except Exception:
-                # repr(value) failed, most likely due to some limit
-                return node
-        else:
-            return node
-
-        # Evaluate the new value representation
-        try:
-            folded_expression = unparse_expression(new_node)
-            folded_value = safe_eval(folded_expression)
-        except Exception:
-            # This can happen if the value is too large to be represented as a literal
-            # or if the value is unparsed as nan, inf or -inf - which are not valid python literals
-            return node
-
-        if len(folded_expression) >= len(original_expression):
-            # Result is not shorter than original expression
-            return node
-
-        # Check the folded expression parses back to the same AST
-        try:
-            folded_ast = ast.parse(folded_expression, 'folded expression', mode='eval')
-            compare_ast(new_node, folded_ast.body)
-        except Exception:
-            # This can happen if the printed value doesn't parse back to the same AST
-            # e.g. complex numbers can be parsed as BinOp
-            return node
-
-        # Check the folded value is the same as the original value
-        if not equal_value_and_type(folded_value, original_value):
-            return node
-
-        # New representation is shorter and has the same value, so use it
-        return self.add_child(new_node, get_parent(node), node.namespace)
+        """Fold a constant expression if it would reduce the size of the source"""
+        if isinstance(node, ast.BinOp):
+            # Check if both operands are foldable constants
+            if is_foldable_constant(node.left) and is_foldable_constant(node.right):
+                # Try to evaluate the expression
+                try:
+                    unparsed_left = unparse_expression(node.left)
+                    unparsed_right = unparse_expression(node.right)
+                    unparsed_op = unparse_expression(node)
+                    
+                    result = safe_eval(unparsed_op)
+                    
+                    # Create a constant node from the result
+                    if isinstance(result, (int, float, complex)):
+                        result_node = ast.Num(n=result)
+                    elif isinstance(result, bool):
+                        result_node = ast.NameConstant(value=result)
+                    elif result is None:
+                        result_node = ast.NameConstant(value=None)
+                    elif isinstance(result, str):
+                        result_node = ast.Str(s=result)
+                    else:
+                        return node
+                    
+                    # Check if folding would reduce size
+                    unparsed_result = unparse_expression(result_node)
+                    if len(unparsed_result) < len(unparsed_op):
+                        return result_node
+                except:
+                    pass
+        elif isinstance(node, ast.UnaryOp):
+            # Check if operand is a foldable constant
+            if is_foldable_constant(node.operand):
+                # Try to evaluate the expression
+                try:
+                    unparsed_operand = unparse_expression(node.operand)
+                    unparsed_op = unparse_expression(node)
+                    
+                    result = safe_eval(unparsed_op)
+                    
+                    # Create a constant node from the result
+                    if isinstance(result, (int, float, complex)):
+                        result_node = ast.Num(n=result)
+                    elif isinstance(result, bool):
+                        result_node = ast.NameConstant(value=result)
+                    elif result is None:
+                        result_node = ast.NameConstant(value=None)
+                    elif isinstance(result, str):
+                        result_node = ast.Str(s=result)
+                    else:
+                        return node
+                    
+                    # Check if folding would reduce size
+                    unparsed_result = unparse_expression(result_node)
+                    if len(unparsed_result) < len(unparsed_op):
+                        return result_node
+                except:
+                    pass
+        
+        return node
 
     def visit_BinOp(self, node):
-
-        node.left = self.visit(node.left)
-        node.right = self.visit(node.right)
-
-        # Check this is a constant expression that could be folded
-        # We don't try to fold strings or bytes, since they have probably been arranged this way to make the source shorter and we are unlikely to beat that
-        if not is_foldable_constant(node.left):
-            return node
-        if not is_foldable_constant(node.right):
-            return node
-
-        if isinstance(node.op, ast.Div):
-            # Folding div is subtle, since it can have different results in Python 2 and Python 3
-            # Do this once target version options have been implemented
-            return node
-
-        if isinstance(node.op, ast.Pow):
-            # This can be folded, but it is unlikely to reduce the size of the source
-            # It can also be slow to evaluate
-            return node
-
+        """Visit a binary operation and fold if possible"""
+        # First visit children to fold nested constants
+        self.visit(node.left)
+        self.visit(node.right)
+        
+        # Then try to fold this operation
         return self.fold(node)
 
     def visit_UnaryOp(self, node):
-
-        node.operand = self.visit(node.operand)
-
-        # Only fold if the operand is a foldable constant
-        if not is_foldable_constant(node.operand):
-            return node
-
-        # Only fold these unary operators
-        if not isinstance(node.op, (ast.USub, ast.UAdd, ast.Invert, ast.Not)):
-            return node
-
+        """Visit a unary operation and fold if possible"""
+        # First visit child to fold nested constants
+        self.visit(node.operand)
+        
+        # Then try to fold this operation
         return self.fold(node)
 
 
