@@ -273,7 +273,7 @@ class ModulePrinter(ExpressionPrinter):
 
         self.printer.identifier(node.name)
 
-        if node.asname:
+        if node.name:
             self.printer.keyword('as')
             self.printer.identifier(node.asname)
 
