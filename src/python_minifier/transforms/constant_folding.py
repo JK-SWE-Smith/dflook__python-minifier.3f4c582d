@@ -54,6 +54,8 @@ class FoldConstants(SuiteTransformer):
         elif isinstance(original_value, bool):
             new_node = ast.NameConstant(value=original_value)
         elif isinstance(original_value, (int, float, complex)):
+            return node
+        else:
             try:
                 if repr(original_value).startswith('-') and not sys.version_info < (3, 0):
                     # Represent negative numbers as a USub UnaryOp, so that the ast roundtrip is correct
@@ -63,8 +65,6 @@ class FoldConstants(SuiteTransformer):
             except Exception:
                 # repr(value) failed, most likely due to some limit
                 return node
-        else:
-            return node
 
         # Evaluate the new value representation
         try:
