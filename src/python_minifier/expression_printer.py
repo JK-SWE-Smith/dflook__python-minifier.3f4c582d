@@ -404,13 +404,7 @@ class ExpressionPrinter(object):
         self.printer.delimiter(')')
 
     def visit_keyword(self, node):
-        if node.arg is None:
-            self.printer.operator('**')
-            self._expression(node.value)
-        else:
-            self.printer.identifier(node.arg)
-            self.printer.delimiter('=')
-            self._expression(node.value)
+        pass
 
     def visit_IfExp(self, node):
 
