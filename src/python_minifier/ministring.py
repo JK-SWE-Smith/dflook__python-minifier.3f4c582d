@@ -64,8 +64,6 @@ class MiniString(object):
 
         for c in self._s:
             if c in escaped:
-                s += escaped[c]
-            else:
                 if self.safe_mode:
                     unicode_value = ord(c)
                     if unicode_value <= 0x7F:
@@ -76,6 +74,8 @@ class MiniString(object):
                         s += BACKSLASH + 'U' + format(unicode_value, '08x')
                 else:
                     s += c
+            else:
+                s += escaped[c]
 
         return s
 
