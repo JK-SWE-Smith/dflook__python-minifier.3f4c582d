@@ -811,16 +811,6 @@ class ModulePrinter(ExpressionPrinter):
             'match_case'
         ]
 
-        if [node for node in node_list if node.__class__.__name__ in compound_statements]:
-            self.printer.enter_block()
-            self._suite_body(node_list)
-            self.printer.leave_block()
-        else:
-            self.printer.indent += 1
-            self._suite_body(node_list)
-            self.printer.indent -= 1
-            self.printer.newline()
-
     def _suite_body(self, node_list):
 
         statements = {
