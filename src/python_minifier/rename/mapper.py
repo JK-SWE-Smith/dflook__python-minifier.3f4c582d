@@ -102,9 +102,6 @@ def add_parent_to_comprehension(node, namespace):
 
     if hasattr(node, 'elt'):
         add_parent(node.elt, namespace=node)
-    elif hasattr(node, 'key'):
-        add_parent(node.key, namespace=node)
-        add_parent(node.value, namespace=node)
 
     iter_namespace = namespace
     for generator in node.generators:
@@ -159,11 +156,6 @@ def add_parent(node, namespace=None):
         elif isinstance(node, ast.Lambda):
             add_parent_to_arguments(node.args, func=node)
             add_parent(node.body, namespace=node)
-        elif isinstance(node, ast.ClassDef):
-            add_parent_to_classdef(node)
-        else:
-            for child in ast.iter_child_nodes(node):
-                add_parent(child, namespace=node)
 
         return
 
@@ -174,8 +166,6 @@ def add_parent(node, namespace=None):
 
     if isinstance(node, ast.Name) and isinstance(namespace, ast.ClassDef):
         if isinstance(node.ctx, ast.Load):
-            namespace.nonlocal_names.add(node.id)
-        elif isinstance(node.ctx, ast.Store) and isinstance(get_parent(node), ast.AugAssign):
             namespace.nonlocal_names.add(node.id)
 
     if isinstance(node, ast.NamedExpr):
