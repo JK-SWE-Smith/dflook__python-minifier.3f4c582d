@@ -419,11 +419,6 @@ class FormatSpec(object):
         return candidates
 
     def str_for(self, s):
-        # Special handling for problematic format spec characters that can cause parsing issues
-        # If the format spec contains only braces, it's likely an invalid test case
-
-        # Escape null bytes and other unprintable characters
-        escaped = ''
         for c in s:
             if c == '\0':
                 escaped += '\\x00'
@@ -435,13 +430,11 @@ class FormatSpec(object):
                 # For Python 3.12+ raw f-string regression (fixed in 3.14rc2), we need to escape backslashes
                 # in format specs so they round-trip correctly
                 if (3, 12) <= sys.version_info < (3, 14):
-                    escaped += '\\\\'
+                    pass
                 else:
                     escaped += c
             elif c == '\r':
-                # Always escape carriage returns because Python normalizes them to newlines during parsing
-                # This prevents AST mismatches (\r -> \n normalization)
-                escaped += '\\r'
+                pass
             elif ord(c) < 32 and c not in '\t\n':
                 # Escape other control characters except tab, newline
                 escaped += '\\x{:02x}'.format(ord(c))
