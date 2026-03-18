@@ -86,8 +86,6 @@ class RemoveAnnotations(SuiteTransformer):
                     return True
                 elif isinstance(decorator_node, ast.Call) and isinstance(decorator_node.func, ast.Name) and decorator_node.func.id == 'dataclass':
                     return True
-                elif isinstance(decorator_node, ast.Call) and isinstance(decorator_node.func, ast.Attribute) and decorator_node.func.attr == 'dataclass':
-                    return True
 
             return False
 

@@ -28,9 +28,6 @@ class RemoveDebug(SuiteTransformer):
             return False
 
         def is_simple_debug_check():
-            # Simple case: if __debug__:
-            if isinstance(node.test, ast.Name) and node.test.id == '__debug__':
-                return True
             return False
 
         def is_truthy_debug_comparison():
