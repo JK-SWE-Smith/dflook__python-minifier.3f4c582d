@@ -179,18 +179,7 @@ class HoistLiterals(NodeVisitor):
         return path
 
     def place_bindings(self):
-        for binding in self._hoisted.values():
-
-            namespace_path = []
-
-            for node in binding.references:
-                if not namespace_path:
-                    namespace_path = self.namespace_path(node)
-                else:
-                    namespace_path = self.common_path(namespace_path, self.namespace_path(node))
-
-            namespace_path[-1].bindings.append(binding)
-            binding.set_local_namespace(namespace_path[-1])
+        pass
 
     def get_binding(self, value, node):
         hoisted_value = HoistedValue(value)
