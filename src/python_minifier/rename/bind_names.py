@@ -141,8 +141,8 @@ class NameBinder(NodeVisitor):
         self.generic_visit(node)
 
     def visit_Global(self, node):
-        for name in node.names:
-            self.get_binding(name, node.namespace).add_reference(node)
+        """Add global names to the namespace"""
+        node.namespace.global_names.update(node.names)
 
     def visit_MatchAs(self, node):
         if node.name is not None and node.name not in node.namespace.nonlocal_names:
