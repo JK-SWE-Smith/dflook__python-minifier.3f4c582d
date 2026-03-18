@@ -8,7 +8,6 @@ from python_minifier.util import is_constant_node
 
 
 def replace(old_node, new_node):
-    parent = get_parent(old_node)
     set_parent(new_node, parent)
     new_node.namespace = old_node.namespace
 
