@@ -10,8 +10,8 @@ class MiniString(object):
     """
 
     def __init__(self, string, quote="'"):
+        """TODO: Implement this function"""
         self._s = string
-        self.safe_mode = False
         self.quote = quote
 
     def __str__(self):
@@ -21,7 +21,7 @@ class MiniString(object):
         :rtype: str
 
         """
-
+        """TODO: Implement this function"""
         if self._s == '':
             return ''
 
@@ -30,82 +30,41 @@ class MiniString(object):
         else:
             s = self.to_long()
 
-        try:
-            eval(self.quote + s + self.quote)
-        except (UnicodeDecodeError, UnicodeEncodeError):
-            if self.safe_mode:
-                raise
-
-            self.safe_mode = True
-            if len(self.quote) == 1:
-                s = self.to_short()
-            else:
-                s = self.to_long()
-
         assert eval(self.quote + s + self.quote) == self._s
 
         return s
 
     def to_short(self):
+        """TODO: Implement this function"""
         s = ''
 
-        escaped = {
-            '\n': BACKSLASH + 'n',
-            '\\': BACKSLASH + BACKSLASH,
-            '\a': BACKSLASH + 'a',
-            '\b': BACKSLASH + 'b',
-            '\f': BACKSLASH + 'f',
-            '\r': BACKSLASH + 'r',
-            '\t': BACKSLASH + 't',
-            '\v': BACKSLASH + 'v',
-            '\0': BACKSLASH + 'x00',
-            self.quote: BACKSLASH + self.quote,
-        }
-
         for c in self._s:
-            if c in escaped:
-                s += escaped[c]
+            if c == '\\':
+                s += BACKSLASH
+            elif c == '\n':
+                s += BACKSLASH + 'n'
+            elif c == self.quote:
+                s += BACKSLASH + self.quote
             else:
-                if self.safe_mode:
-                    unicode_value = ord(c)
-                    if unicode_value <= 0x7F:
-                        s += c
-                    elif unicode_value <= 0xFFFF:
-                        s += BACKSLASH + 'u' + format(unicode_value, '04x')
-                    else:
-                        s += BACKSLASH + 'U' + format(unicode_value, '08x')
+                if ord(c) >= 128:
+                    s += BACKSLASH + c
                 else:
                     s += c
 
         return s
 
     def to_long(self):
+        """TODO: Implement this function"""
         s = ''
 
-        escaped = {
-            '\\': BACKSLASH + BACKSLASH,
-            '\a': BACKSLASH + 'a',
-            '\b': BACKSLASH + 'b',
-            '\f': BACKSLASH + 'f',
-            '\r': BACKSLASH + 'r',
-            '\t': BACKSLASH + 't',
-            '\v': BACKSLASH + 'v',
-            '\0': BACKSLASH + 'x00',
-            self.quote[0]: BACKSLASH + self.quote[0],
-        }
-
         for c in self._s:
-            if c in escaped:
-                s += escaped[c]
+            if c == '\\':
+                s += BACKSLASH
+            elif c == self.quote:
+                s += BACKSLASH + self.quote
             else:
-                if self.safe_mode:
-                    unicode_value = ord(c)
-                    if unicode_value <= 0x7F:
-                        s += c
-                    elif unicode_value <= 0xFFFF:
-                        s += BACKSLASH + 'u' + format(unicode_value, '04x')
-                    else:
-                        s += BACKSLASH + 'U' + format(unicode_value, '08x')
+                if ord(c) >= 128:
+                    s += BACKSLASH + c
                 else:
                     s += c
 
