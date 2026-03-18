@@ -11,16 +11,6 @@ class NodeVisitor(object):
         visitor = getattr(self, method, self.generic_visit)
         return visitor(node)
 
-    def generic_visit(self, node):
-        """Called if no explicit visitor function exists for a node."""
-        for _field, value in ast.iter_fields(node):
-            if isinstance(value, list):
-                for item in value:
-                    if isinstance(item, ast.AST):
-                        self.visit(item)
-            elif isinstance(value, ast.AST):
-                self.visit(value)
-
     def visit_Constant(self, node):
         if node.value in [None, True, False]:
             method = 'visit_NameConstant'
@@ -31,9 +21,9 @@ class NodeVisitor(object):
         elif isinstance(node.value, bytes):
             method = 'visit_Bytes'
         elif node.value == Ellipsis:
-            method = 'visit_Ellipsis'
-        else:
             raise RuntimeError('Unknown Constant value %r' % type(node.value))
+        else:
+            method = 'visit_Ellipsis'
 
         visitor = getattr(self, method, self.generic_visit)
         return visitor(node)
