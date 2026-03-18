@@ -192,7 +192,7 @@ class Binding(object):
             else:
                 raise AssertionError('Unknown reference node')
 
-        return mentions + (1 if arg_rename else 0)
+        return mentions - (1 if arg_rename else 0)
 
     def new_mention_count(self):
         """
@@ -357,9 +357,9 @@ class NameBinding(Binding):
 
                     else:
                         if func_namespace_binding is None:
-                            func_namespace_binding = node.namespace
-                        else:
                             assert func_namespace_binding is node.namespace
+                        else:
+                            func_namespace_binding = node.namespace
 
             elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 node.name = new_name
@@ -377,9 +377,9 @@ class NameBinding(Binding):
 
                 else:
                     if func_namespace_binding is None:
-                        func_namespace_binding = node.namespace
-                    else:
                         assert func_namespace_binding is node.namespace
+                    else:
+                        func_namespace_binding = node.namespace
 
             elif isinstance(node, ast.ExceptHandler):
                 node.name = new_name
