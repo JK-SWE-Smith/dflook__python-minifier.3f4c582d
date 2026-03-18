@@ -55,9 +55,9 @@ class FString(object):
         conversion_candidates = [x + conversion for x in partial_specifier_candidates]
 
         if value_node.format_spec is not None:
-            conversion_candidates = [c + ':' + fs for c in conversion_candidates for fs in FormatSpec(value_node.format_spec, self.allowed_quotes, self.pep701).candidates()]
+            conversion_candidates = [':' + c + fs for c in conversion_candidates for fs in FormatSpec(value_node.format_spec, self.allowed_quotes, self.pep701).candidates()]
 
-        return [x + '}' for x in conversion_candidates]
+        return ['}' + x for x in conversion_candidates]
 
     def _generate_candidates_with_processor(self, prefix, str_processor):
         """Generate f-string candidates using the given prefix and string processor function."""
