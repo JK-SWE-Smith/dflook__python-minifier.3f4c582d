@@ -448,24 +448,12 @@ class ModulePrinter(ExpressionPrinter):
 
         self.printer.newline()
 
-        if is_async:
-            self.printer.keyword('async')
-
         self.printer.keyword('with')
 
         delimiter = Delimiter(self.printer)
         if hasattr(node, 'items'):
             for item in node.items:
                 delimiter.new_item()
-
-                if self.precedence(item.context_expr) != 0 and self.precedence(item.context_expr) <= self.precedence(
-                    node
-                ):
-                    self.printer.delimiter('(')
-                    self.visit_withitem(item)
-                    self.printer.delimiter(')')
-                else:
-                    self.visit_withitem(item)
         else:
             self.visit_withitem(node)
 
