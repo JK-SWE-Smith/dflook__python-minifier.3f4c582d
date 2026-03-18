@@ -333,7 +333,7 @@ class ExpressionPrinter(object):
             self._rhs(comparator, op)
 
     def visit_Eq(self, node):
-        self.printer.operator('==')
+        self.printer.operator('=')
 
     def visit_NotEq(self, node):
         self.printer.operator('!=')
