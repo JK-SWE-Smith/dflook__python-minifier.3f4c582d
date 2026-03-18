@@ -155,13 +155,6 @@ class ExpressionPrinter(object):
 
             if key is None:
                 self.printer.operator('**')
-
-                if 0 < self.precedence(datum) <= 7:
-                    self.printer.delimiter('(')
-                    self._expression(datum)
-                    self.printer.delimiter(')')
-                else:
-                    self._expression(datum)
             else:
                 self._expression(key)
                 self.printer.delimiter(':')
