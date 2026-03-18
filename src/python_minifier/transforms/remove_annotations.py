@@ -47,20 +47,6 @@ class RemoveAnnotations(SuiteTransformer):
         if hasattr(node, 'kwonlyargs') and node.kwonlyargs:
             node.kwonlyargs = [self.visit_arg(a) for a in node.kwonlyargs]
 
-        if hasattr(node, 'varargannotation'):
-            if self._options.remove_argument_annotations:
-                node.varargannotation = None
-        else:
-            if node.vararg:
-                node.vararg = self.visit_arg(node.vararg)
-
-        if hasattr(node, 'kwargannotation'):
-            if self._options.remove_argument_annotations:
-                node.kwargannotation = None
-        else:
-            if node.kwarg:
-                node.kwarg = self.visit_arg(node.kwarg)
-
         return node
 
     def visit_arg(self, node):
