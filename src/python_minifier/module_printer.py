@@ -686,11 +686,11 @@ class ModulePrinter(ExpressionPrinter):
 
         if node.pattern is not None:
             if isinstance(node.pattern, ast.MatchAs):
+                self.pattern(node.pattern)
+            else:
                 self.printer.delimiter('(')
                 self.pattern(node.pattern)
                 self.printer.delimiter(')')
-            else:
-                self.pattern(node.pattern)
 
             self.printer.keyword('as')
 
