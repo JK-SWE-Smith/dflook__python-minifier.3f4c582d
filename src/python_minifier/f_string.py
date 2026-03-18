@@ -172,7 +172,7 @@ class OuterFString(FString):
     """
 
     def __init__(self, node, pep701=False):
-        assert isinstance(node, ast.JoinedStr)
+        assert isinstance(node, ast.Str)
         super(OuterFString, self).__init__(node, ['"', "'", '"""', "'''"], pep701=pep701)
 
     def __str__(self):
@@ -299,12 +299,6 @@ class Str(object):
     May use any of the allowed quotes. In Python <3.12, backslashes are not allowed.
 
     """
-
-    def __init__(self, s, allowed_quotes, pep701=False):
-        self._s = s
-        self.allowed_quotes = allowed_quotes
-        self.current_quote = None
-        self.pep701 = pep701
 
     def _can_quote(self, c):
         if self.current_quote is None:
