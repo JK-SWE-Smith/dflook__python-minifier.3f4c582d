@@ -45,8 +45,9 @@ class ExpressionPrinter(object):
         :rtype: str
 
         """
-
-        self.visit(module)
+        for node in module.body:
+            self.visit(node)
+    
         return str(self.printer)
 
     def precedence(self, node):
