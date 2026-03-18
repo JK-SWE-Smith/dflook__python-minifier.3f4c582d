@@ -39,9 +39,6 @@ class CombineImports(SuiteTransformer):
             if not isinstance(statement, ast.ImportFrom):
                 return False
 
-            if len(statement.names) == 1 and statement.names[0].name == '*':
-                return False
-
             if prev_import is None:
                 return True
 
@@ -62,11 +59,6 @@ class CombineImports(SuiteTransformer):
                     alias = []
 
                 yield statement
-
-        if alias:
-            yield self.add_child(
-                ast.ImportFrom(module=prev_import.module, names=alias, level=prev_import.level), parent=parent, namespace=prev_import.namespace
-            )
 
     def suite(self, node_list, parent):
         a = list(self._combine_import(node_list, parent))
