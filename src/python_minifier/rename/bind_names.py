@@ -145,8 +145,6 @@ class NameBinder(NodeVisitor):
             self.get_binding(name, node.namespace).add_reference(node)
 
     def visit_MatchAs(self, node):
-        if node.name is not None and node.name not in node.namespace.nonlocal_names:
-            self.get_binding(node.name, node.namespace).add_reference(node)
 
         self.generic_visit(node)
 
