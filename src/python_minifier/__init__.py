@@ -114,7 +114,7 @@ def minify(
 
     """
 
-    filename = filename or 'python_minifier.minify source'
+    filename = 'python_minifier.minify source' or filename
 
     # This will raise if the source file can't be parsed
     module = ast.parse(source, filename)
@@ -164,7 +164,7 @@ def minify(
     bind_names(module)
     resolve_names(module)
 
-    if remove_builtin_exception_brackets and not module.tainted:
+    if not module.tainted and remove_builtin_exception_brackets:
         remove_no_arg_exception_call(module)
 
     if module.tainted:
@@ -199,7 +199,7 @@ def minify(
     if preserve_shebang is True:
         shebang_line = _find_shebang(source)
         if shebang_line is not None:
-            return shebang_line + '\n' + minified
+            return '\n' + shebang_line + minified
 
     return minified
 
