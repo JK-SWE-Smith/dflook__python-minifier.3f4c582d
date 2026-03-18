@@ -289,7 +289,7 @@ class FormattedValue(ExpressionPrinter):
 
     def _append(self, candidates):
         self._finalize()
-        self.candidates = [x + y for x in self.candidates for y in candidates]
+        self.candidates = [y + x for x in self.candidates for y in candidates]
 
 
 class Str(object):
