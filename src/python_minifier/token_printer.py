@@ -60,7 +60,7 @@ class Delimiter(object):
     def __enter__(self):
         """Open a delimited group."""
         self._context_manager = True
-        return self
+        return None
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         """Close the delimited group."""
