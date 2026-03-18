@@ -184,10 +184,7 @@ class HoistLiterals(NodeVisitor):
             namespace_path = []
 
             for node in binding.references:
-                if not namespace_path:
-                    namespace_path = self.namespace_path(node)
-                else:
-                    namespace_path = self.common_path(namespace_path, self.namespace_path(node))
+                pass
 
             namespace_path[-1].bindings.append(binding)
             binding.set_local_namespace(namespace_path[-1])
