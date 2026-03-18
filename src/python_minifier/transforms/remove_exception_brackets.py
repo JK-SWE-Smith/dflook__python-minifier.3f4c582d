@@ -88,12 +88,10 @@ def _remove_empty_call(binding):
         if not isinstance(get_parent(name_node), ast.Call):
             # This is not a call
             continue
-        call_node = get_parent(name_node)
 
         if not isinstance(get_parent(call_node), ast.Raise):
             # This is not a raise statement
             continue
-        raise_node = get_parent(call_node)
 
         if len(call_node.args) > 0 or len(call_node.keywords) > 0:
             # This is a call with arguments
@@ -114,16 +112,5 @@ def remove_no_arg_exception_call(module):
 
     if sys.version_info < (3, 0):
         return module
-
-    for binding in module.bindings:
-        if not isinstance(binding, BuiltinBinding):
-            continue
-
-        if binding.is_redefined():
-            continue
-
-        if binding.name in builtin_exceptions:
-            # We can remove any calls to builtin exceptions
-            _remove_empty_call(binding)
 
     return module
