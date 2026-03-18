@@ -706,7 +706,7 @@ class ExpressionPrinter(object):
 
         if left_precedence != 0 and (
             (op_precedence > left_precedence)
-            or (op_precedence == left_precedence and self._is_right_associative(op_node))
+            or (op_precedence == left_precedence and not self._is_right_associative(op_node))
         ):
             self.printer.delimiter('(')
             self._expression(left_node)
