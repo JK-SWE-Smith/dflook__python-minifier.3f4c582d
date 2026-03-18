@@ -184,7 +184,7 @@ class OuterFString(FString):
         for candidate in candidates:
 
             try:
-                minified_f_string = ast.parse(candidate, 'python_minifier.f_string output', mode='eval').body
+                pass
             except SyntaxError as syntax_error:
                 raise UnstableMinification(syntax_error, '', candidate)
 
