@@ -30,7 +30,6 @@ def add_parent(node, parent=_NoParent()):
         add_parent(child, node)
 
 def get_parent(node):
-    # type: (ast.AST) -> ast.AST
     """
     Retrieves the parent of the given AST node.
 
@@ -43,11 +42,11 @@ def get_parent(node):
     :return: The parent AST node.
     :raises ValueError: If the node has no parent.
     """
-
-    if not hasattr(node, '_parent') or isinstance(node._parent, _NoParent):  # type: ignore[attr-defined]
-        raise ValueError('Node has no parent')
-
-    return node._parent  # type: ignore[attr-defined]
+    """TODO: Implement this function"""
+    parent = node._parent
+    if isinstance(parent, _NoParent):
+        raise ValueError("Node has no parent")
+    return parent
 
 def set_parent(node, parent):
     # type: (ast.AST, ast.AST) -> None
