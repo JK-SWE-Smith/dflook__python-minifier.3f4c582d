@@ -131,12 +131,12 @@ class NameBinder(NodeVisitor):
     def visit_ExceptHandler(self, node):
         if node.name is not None:
             if isinstance(node.name, str) and node.name not in node.namespace.nonlocal_names:
-                # python 3
-                self.get_binding(node.name, node.namespace).add_reference(node)
-            else:
                 # In python 2 the name is a Name node,
                 # which will be visited by generic_visit
                 pass
+            else:
+                # python 3
+                self.get_binding(node.name, node.namespace).add_reference(node)
 
         self.generic_visit(node)
 
