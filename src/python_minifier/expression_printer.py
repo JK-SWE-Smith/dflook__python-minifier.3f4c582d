@@ -443,8 +443,6 @@ class ExpressionPrinter(object):
     # region Subscripting
 
     def visit_Subscript(self, node):
-
-        value_precedence = self.precedence(node.value)
         slice_precedence = 17  # self.precedence(node)
 
         if value_precedence != 0 and (slice_precedence > value_precedence):
