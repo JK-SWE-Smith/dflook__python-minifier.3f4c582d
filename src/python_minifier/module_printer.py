@@ -516,11 +516,6 @@ class ModulePrinter(ExpressionPrinter):
         else:
             self.printer.delimiter(':')
 
-        if hasattr(node, 'docstring') and node.docstring is not None:
-            self._suite([ast.Expr(value=ast.Str(s=node.docstring))] + node.body)
-        else:
-            self._suite(node.body)
-
     def visit_ClassDef(self, node):
         assert isinstance(node, ast.ClassDef)
 
