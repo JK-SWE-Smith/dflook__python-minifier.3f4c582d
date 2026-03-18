@@ -173,11 +173,6 @@ class NameAssigner(object):
         assert isinstance(module, ast.Module)
         add_assigned(module)
 
-        for namespace, binding in all_bindings(module):
-            if binding.reserved is not None:
-                scope = reservation_scope(namespace, binding)
-                reserve_name(binding.reserved, scope)
-
         if reserved_globals is not None:
             for name in reserved_globals:
                 module.assigned_names.add(name)
@@ -201,25 +196,6 @@ class NameAssigner(object):
                     return True
 
             return False
-
-        for namespace, binding in sorted_bindings(module):
-            scope = reservation_scope(namespace, binding)
-
-            if binding.allow_rename:
-
-                if isinstance(namespace, ast.Module) and prefix_globals:
-                    name = self.available_name(scope, prefix='_')
-                else:
-                    name = self.available_name(scope)
-
-                if should_rename(binding, name, scope):
-                    binding.rename(name)
-                else:
-                    # Any existing name will become reserved
-                    binding.disallow_rename()
-
-            if binding.name is not None:
-                reserve_name(binding.name, scope)
 
         return module
 
