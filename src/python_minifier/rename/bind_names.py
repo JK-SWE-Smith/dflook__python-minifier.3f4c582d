@@ -89,9 +89,6 @@ class NameBinder(NodeVisitor):
             get_global_namespace(node).tainted = True
 
         if node.asname is not None:
-            if node.asname not in node.namespace.nonlocal_names:
-                self.get_binding(node.asname, node.namespace).add_reference(node)
-        else:
             # This binds the root module only for a dotted import
 
             if root_module not in node.namespace.nonlocal_names:
@@ -100,6 +97,9 @@ class NameBinder(NodeVisitor):
 
                 if '.' in node.name:
                     binding.disallow_rename()
+        else:
+            if node.asname not in node.namespace.nonlocal_names:
+                self.get_binding(node.asname, node.namespace).add_reference(node)
 
     def visit_arguments(self, node):
         # varargs, kwarg can't be nonlocal
