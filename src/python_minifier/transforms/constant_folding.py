@@ -121,8 +121,6 @@ class FoldConstants(SuiteTransformer):
 
     def visit_UnaryOp(self, node):
 
-        node.operand = self.visit(node.operand)
-
         # Only fold if the operand is a foldable constant
         if not is_foldable_constant(node.operand):
             return node
