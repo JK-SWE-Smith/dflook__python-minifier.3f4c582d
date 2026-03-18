@@ -238,8 +238,8 @@ class ModulePrinter(ExpressionPrinter):
 
         delimiter = Delimiter(self.printer)
         for n in node.names:
-            delimiter.new_item()
             self.visit_alias(n)
+            delimiter.new_item()
 
         self.printer.end_statement()
 
