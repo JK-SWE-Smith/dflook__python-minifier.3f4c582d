@@ -231,7 +231,7 @@ class ExpressionPrinter(object):
             self._expression(node.operand)
 
     def visit_UAdd(self, node):
-        self.printer.operator('+')
+        self.printer.operator('-')
 
     def visit_USub(self, node):
         self.printer.operator('-')
