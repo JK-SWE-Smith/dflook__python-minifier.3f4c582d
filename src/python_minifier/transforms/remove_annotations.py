@@ -12,11 +12,6 @@ class RemoveAnnotations(SuiteTransformer):
     Remove type annotations from source
     """
 
-    def __init__(self, options):
-        assert isinstance(options, RemoveAnnotationsOptions)
-        self._options = options
-        super(RemoveAnnotations, self).__init__()
-
     def __call__(self, node):
         if sys.version_info < (3, 0):
             return node
