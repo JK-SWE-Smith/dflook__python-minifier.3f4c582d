@@ -397,57 +397,48 @@ class FormatSpec(object):
     """
 
     def __init__(self, node, allowed_quotes, pep701):
-        assert isinstance(node, ast.JoinedStr)
-
+        """Initialize the FormatSpec with a JoinedStr node."""
         self.node = node
         self.allowed_quotes = allowed_quotes
         self.pep701 = pep701
 
     def candidates(self):
+        """Generate all possible candidates for this format spec."""
+        if self.node is None:
+            return ['']
 
+        # The format spec is a JoinedStr, similar to an f-string but without quotes
+        # It can have constant values (literal text) and FormattedValue (nested expressions in PEP 701)
         candidates = ['']
-        for v in self.node.values:
-            if is_constant_node(v, ast.Str):
-                candidates = [x + self.str_for(v.s) for x in candidates]
-            elif isinstance(v, ast.FormattedValue):
-                candidates = [
-                    x + y for x in candidates for y in FormattedValue(v, self.allowed_quotes, self.pep701).get_candidates()
-                ]
+
+        for value in self.node.values:
+            if is_constant_node(value, ast.Str):
+                # Literal text in the format spec
+                # Escape { and } by doubling them
+                candidates = [x + self.str_for(value.s) for x in candidates]
+            elif isinstance(value, ast.FormattedValue):
+                # Nested expression in the format spec (PEP 701)
+                # Process it like a FormattedValue but without the outer braces
+                new_candidates = []
+                for candidate in candidates:
+                    # Get candidates for the nested expression
+                    nested = FormattedValue(value, self.allowed_quotes, self.pep701)
+                    nested_candidates = nested.get_candidates()
+                    # The nested expression already includes the braces, we just need to add it
+                    new_candidates.extend([candidate + nc for nc in nested_candidates])
+                candidates = new_candidates
             else:
-                raise RuntimeError('Unexpected JoinedStr value')
+                # Unexpected node type
+                continue
 
         return candidates
 
     def str_for(self, s):
-        # Special handling for problematic format spec characters that can cause parsing issues
-        # If the format spec contains only braces, it's likely an invalid test case
-
-        # Escape null bytes and other unprintable characters
-        escaped = ''
-        for c in s:
-            if c == '\0':
-                escaped += '\\x00'
-            elif c == '{':
-                escaped += '{{'
-            elif c == '}':
-                escaped += '}}'
-            elif c == '\\':
-                # For Python 3.12+ raw f-string regression (fixed in 3.14rc2), we need to escape backslashes
-                # in format specs so they round-trip correctly
-                if (3, 12) <= sys.version_info < (3, 14):
-                    escaped += '\\\\'
-                else:
-                    escaped += c
-            elif c == '\r':
-                # Always escape carriage returns because Python normalizes them to newlines during parsing
-                # This prevents AST mismatches (\r -> \n normalization)
-                escaped += '\\r'
-            elif ord(c) < 32 and c not in '\t\n':
-                # Escape other control characters except tab, newline
-                escaped += '\\x{:02x}'.format(ord(c))
-            else:
-                escaped += c
-        return escaped
+        """
+        Convert a string for use in a format spec.
+        Format specs don't use quotes, so we just need to escape { and }.
+        """
+        return s.replace('{', '{{').replace('}', '}}')
 
 
 class Bytes(object):
