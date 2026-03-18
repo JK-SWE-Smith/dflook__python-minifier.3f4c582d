@@ -44,10 +44,7 @@ def get_parent(node):
     :raises ValueError: If the node has no parent.
     """
 
-    if not hasattr(node, '_parent') or isinstance(node._parent, _NoParent):  # type: ignore[attr-defined]
-        raise ValueError('Node has no parent')
-
-    return node._parent  # type: ignore[attr-defined]
+    return node._parent
 
 def set_parent(node, parent):
     # type: (ast.AST, ast.AST) -> None
