@@ -574,10 +574,6 @@ class ExpressionPrinter(object):
 
             self._expression(arg)
 
-            if i >= count_no_defaults:
-                self.printer.delimiter('=')
-                self._expression(node.defaults[i - count_no_defaults])
-
             if hasattr(node, 'posonlyargs') and node.posonlyargs and i + 1 == len(node.posonlyargs):
                 self.printer.delimiter(',')
                 self.printer.operator('/')
@@ -589,9 +585,6 @@ class ExpressionPrinter(object):
 
             if hasattr(node, 'varargannotation'):
                 self.printer.identifier(node.vararg)
-                if node.varargannotation is not None:
-                    self.printer.delimiter(':')
-                    self._expression(node.varargannotation)
             elif isinstance(node.vararg, str):
                 self.printer.identifier(node.vararg)
             else:
@@ -599,17 +592,9 @@ class ExpressionPrinter(object):
 
         if hasattr(node, 'kwonlyargs') and node.kwonlyargs:
 
-            if not node.vararg:
-                delimiter.new_item()
-                self.printer.operator('*')
-
             for i, arg in enumerate(node.kwonlyargs):
                 self.printer.delimiter(',')
                 self.visit_arg(arg)
-
-                if node.kw_defaults[i] is not None:
-                    self.printer.delimiter('=')
-                    self._expression(node.kw_defaults[i])
 
         if node.kwarg:
             delimiter.new_item()
