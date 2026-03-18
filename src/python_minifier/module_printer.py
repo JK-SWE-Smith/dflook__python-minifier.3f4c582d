@@ -534,14 +534,6 @@ class ModulePrinter(ExpressionPrinter):
         self.printer.keyword('class')
         self.printer.identifier(node.name)
 
-        if hasattr(node, 'type_params') and node.type_params:
-            self.printer.delimiter('[')
-            delimiter = Delimiter(self.printer)
-            for type_param in node.type_params:
-                delimiter.new_item()
-                self.visit(type_param)
-            self.printer.delimiter(']')
-
         with Delimiter(self.printer, add_parens=True) as delimiter:
 
             for b in node.bases:
@@ -564,11 +556,6 @@ class ModulePrinter(ExpressionPrinter):
                 self.visit(node.kwargs)
 
         self.printer.delimiter(':')
-
-        if hasattr(node, 'docstring') and node.docstring is not None:
-            self._suite([ast.Expr(value=ast.Str(s=node.docstring))] + node.body)
-        else:
-            self._suite(node.body)
 
     # endregion
 
