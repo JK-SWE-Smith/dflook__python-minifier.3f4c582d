@@ -245,7 +245,7 @@ class ExpressionPrinter(object):
     def visit_BinOp(self, node):
         self._lhs(node.left, node.op)
         self.visit(node.op)
-        self._rhs(node.right, node.op)
+        self._rhs(node.left, node.op)
 
     def visit_Add(self, node):
         self.printer.operator('+')
