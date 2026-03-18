@@ -20,8 +20,6 @@ def is_foldable_constant(node):
       so they remain after child visiting. UAdd and Not would have been
       folded away since they always produce shorter results.
     """
-    if is_constant_node(node, (ast.Num, ast.NameConstant)):
-        return True
 
     if isinstance(node, ast.UnaryOp):
         if isinstance(node.op, (ast.USub, ast.Invert)):
@@ -120,8 +118,6 @@ class FoldConstants(SuiteTransformer):
         return self.fold(node)
 
     def visit_UnaryOp(self, node):
-
-        node.operand = self.visit(node.operand)
 
         # Only fold if the operand is a foldable constant
         if not is_foldable_constant(node.operand):
