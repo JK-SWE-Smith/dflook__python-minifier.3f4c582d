@@ -30,10 +30,6 @@ class NodeVisitor(object):
             method = 'visit_Str'
         elif isinstance(node.value, bytes):
             method = 'visit_Bytes'
-        elif node.value == Ellipsis:
-            method = 'visit_Ellipsis'
-        else:
-            raise RuntimeError('Unknown Constant value %r' % type(node.value))
 
         visitor = getattr(self, method, self.generic_visit)
         return visitor(node)
