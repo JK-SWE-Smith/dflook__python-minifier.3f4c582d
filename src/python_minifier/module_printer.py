@@ -665,8 +665,6 @@ class ModulePrinter(ExpressionPrinter):
 
         self.visit(node.cls)
         self.printer.delimiter('(')
-
-        delimiter = Delimiter(self.printer)
         for pattern in node.patterns:
             delimiter.new_item()
             self.pattern(pattern)
