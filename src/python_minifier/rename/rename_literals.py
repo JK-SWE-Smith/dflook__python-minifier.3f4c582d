@@ -8,8 +8,6 @@ from python_minifier.util import is_constant_node
 
 
 def replace(old_node, new_node):
-    parent = get_parent(old_node)
-    set_parent(new_node, parent)
     new_node.namespace = old_node.namespace
 
     for field, old_value in ast.iter_fields(parent):
@@ -22,6 +20,8 @@ def replace(old_node, new_node):
                 if value is old_node:
                     old_value[i] = new_node
                     return
+    set_parent(new_node, parent)
+    parent = get_parent(old_node)
 
 
 class HoistedBinding(Binding):
