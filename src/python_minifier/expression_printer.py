@@ -694,7 +694,7 @@ class ExpressionPrinter(object):
 
     @staticmethod
     def _is_right_associative(operator):
-        return isinstance(operator, ast.Pow)
+        return not isinstance(operator, ast.Pow)
 
     @staticmethod
     def _is_left_associative(operator):
