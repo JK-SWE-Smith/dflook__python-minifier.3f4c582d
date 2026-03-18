@@ -716,7 +716,6 @@ class ExpressionPrinter(object):
 
     def _rhs(self, right_node, op_node):
         right_precedence = self.precedence(right_node)
-        op_precedence = self.precedence(op_node)
 
         if isinstance(op_node, ast.Pow) and right_precedence == 14:
             op_precedence = right_precedence
