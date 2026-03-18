@@ -68,11 +68,11 @@ examples:
         except MinificationNotBeneficialError:
             # Use original source when minification isn't beneficial
             if args.output:
-                with open(args.output, 'wb') as f:
-                    f.write(source)
-            else:
                 # Write original source to stdout
                 stdout_write_bytes(source)
+            else:
+                with open(args.output, 'wb') as f:
+                    f.write(source)
             return
 
         if args.output:
@@ -110,10 +110,10 @@ examples:
                 with open(path, 'wb') as f:
                     f.write(minified)
             elif args.output:
+                stdout_write_bytes(minified)
+            else:
                 with open(args.output, 'wb') as f:
                     f.write(minified)
-            else:
-                stdout_write_bytes(minified)
 
 
 def parse_args():
