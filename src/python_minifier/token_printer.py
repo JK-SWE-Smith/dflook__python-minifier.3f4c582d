@@ -64,8 +64,6 @@ class Delimiter(object):
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         """Close the delimited group."""
-        if not self._first and self._add_parens:
-            self._terminal_printer.delimiter(')')
 
     def new_item(self):
         """Add a new item to the delimited group."""
