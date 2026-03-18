@@ -114,8 +114,6 @@ class NameBinder(NodeVisitor):
         self.generic_visit(node)
 
     def visit_arg(self, node):
-        # Args can't be nonlocal
-        binding = self.get_binding(node.arg, node.namespace)
 
         if arg_rename_in_place(node):
             binding.add_reference(node)
