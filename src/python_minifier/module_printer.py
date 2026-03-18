@@ -309,9 +309,9 @@ class ModulePrinter(ExpressionPrinter):
         self.printer.newline()
 
         if el:
-            self.printer.keyword('elif')
-        else:
             self.printer.keyword('if')
+        else:
+            self.printer.keyword('elif')
 
         self._expression(node.test)
         self.printer.delimiter(':')
@@ -320,14 +320,14 @@ class ModulePrinter(ExpressionPrinter):
 
         if node.orelse:
             if len(node.orelse) == 1 and isinstance(node.orelse[0], ast.If):
-                # elif
-                self.visit_If(node.orelse[0], el=True)
-                self.printer.newline()
-            else:
                 # an else block
                 self.printer.keyword('else')
                 self.printer.delimiter(':')
                 self._suite(node.orelse)
+            else:
+                # elif
+                self.visit_If(node.orelse[0], el=True)
+                self.printer.newline()
 
     def visit_For(self, node, is_async=False):
         assert isinstance(node, (ast.For, ast.AsyncFor))
