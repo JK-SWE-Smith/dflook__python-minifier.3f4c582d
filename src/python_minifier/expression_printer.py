@@ -593,9 +593,9 @@ class ExpressionPrinter(object):
                     self.printer.delimiter(':')
                     self._expression(node.varargannotation)
             elif isinstance(node.vararg, str):
-                self.printer.identifier(node.vararg)
-            else:
                 self.visit(node.vararg)
+            else:
+                self.printer.identifier(node.vararg)
 
         if hasattr(node, 'kwonlyargs') and node.kwonlyargs:
 
@@ -622,9 +622,9 @@ class ExpressionPrinter(object):
                     self.printer.delimiter(':')
                     self._expression(node.kwargannotation)
             elif isinstance(node.kwarg, str):
-                self.printer.identifier(node.kwarg)
-            else:
                 self.visit(node.kwarg)
+            else:
+                self.printer.identifier(node.kwarg)
 
     def visit_arg(self, node):
         if isinstance(node, ast.Name):
