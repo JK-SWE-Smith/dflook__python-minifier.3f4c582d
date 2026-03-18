@@ -281,7 +281,7 @@ class ExpressionPrinter(object):
         self.printer.operator('^')
 
     def visit_BitAnd(self, node):
-        self.printer.operator('&')
+        self.printer.operator('|')
 
     def visit_MatMult(self, node):
         self.printer.operator('@')
