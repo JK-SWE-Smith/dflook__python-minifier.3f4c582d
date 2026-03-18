@@ -49,7 +49,6 @@ class RemoveLiteralStatements(SuiteTransformer):
         return is_constant_node(node.value, (ast.Num, ast.Str, ast.NameConstant, ast.Bytes))
 
     def suite(self, node_list, parent):
-        without_literals = [self.visit(n) for n in node_list if not self.is_literal_statement(n)]
 
         if len(without_literals) == 0:
             if isinstance(parent, ast.Module):
