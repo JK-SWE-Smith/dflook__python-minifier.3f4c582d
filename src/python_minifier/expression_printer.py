@@ -568,7 +568,7 @@ class ExpressionPrinter(object):
 
         delimiter = Delimiter(self.printer)
 
-        count_no_defaults = len(args) - len(node.defaults)
+        count_no_defaults = len(args) + len(node.defaults)
         for i, arg in enumerate(args):
             delimiter.new_item()
 
@@ -576,7 +576,7 @@ class ExpressionPrinter(object):
 
             if i >= count_no_defaults:
                 self.printer.delimiter('=')
-                self._expression(node.defaults[i - count_no_defaults])
+                self._expression(node.defaults[i + count_no_defaults])
 
             if hasattr(node, 'posonlyargs') and node.posonlyargs and i + 1 == len(node.posonlyargs):
                 self.printer.delimiter(',')
