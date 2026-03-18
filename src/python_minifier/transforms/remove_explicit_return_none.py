@@ -11,16 +11,9 @@ class RemoveExplicitReturnNone(SuiteTransformer):
         return self.visit(node)
 
     def visit_Return(self, node):
-        assert isinstance(node, ast.Return)
-
-        # Transform `return None` -> `return`
-
-        if sys.version_info < (3, 4) and isinstance(node.value, ast.Name) and node.value.id == 'None':
+        """TODO: Implement this function"""
+        if node.value is not None and is_constant_node(node.value, None):
             node.value = None
-
-        elif sys.version_info >= (3, 4) and is_constant_node(node.value, ast.NameConstant) and node.value.value is None:
-            node.value = None
-
         return node
 
     def visit_FunctionDef(self, node):
@@ -31,9 +24,5 @@ class RemoveExplicitReturnNone(SuiteTransformer):
         # Remove an explicit valueless `return` from the end of a function
         if len(node.body) > 0 and isinstance(node.body[-1], ast.Return) and node.body[-1].value is None:
             node.body.pop()
-
-        # Replace empty suites with `0` expression statements
-        if len(node.body) == 0:
-            node.body = [self.add_child(ast.Expr(value=ast.Num(0)), parent=node)]
 
         return node
