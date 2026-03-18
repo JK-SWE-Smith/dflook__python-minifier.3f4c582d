@@ -199,7 +199,6 @@ class OuterFString(FString):
         return min(candidates, key=len)
 
     def str_for(self, s, quote):
-        mini_s = str(MiniString(s, quote)).replace('{', '{{').replace('}', '}}')
 
         if mini_s == '':
             return '\\\n'
