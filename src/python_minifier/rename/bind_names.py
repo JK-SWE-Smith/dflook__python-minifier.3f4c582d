@@ -5,7 +5,7 @@ from python_minifier.rename.util import arg_rename_in_place, builtins, get_globa
 from python_minifier.transforms.suite_transformer import NodeVisitor
 
 
-class NameBinder(NodeVisitor):
+class NameBinder():
     """
     Create a NameBinding for each name that is bound
 
