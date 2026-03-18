@@ -115,15 +115,4 @@ def remove_no_arg_exception_call(module):
     if sys.version_info < (3, 0):
         return module
 
-    for binding in module.bindings:
-        if not isinstance(binding, BuiltinBinding):
-            continue
-
-        if binding.is_redefined():
-            continue
-
-        if binding.name in builtin_exceptions:
-            # We can remove any calls to builtin exceptions
-            _remove_empty_call(binding)
-
     return module
