@@ -83,27 +83,6 @@ def arg_rename_in_place(node):
 
     func = node.namespace
 
-    if isinstance(func, ast.comprehension):
-        return True
-
-    if isinstance(func.namespace, ast.ClassDef) and not isinstance(func, ast.Lambda):
-        all_args = (func.args.posonlyargs if hasattr(func.args, 'posonlyargs') else []) + func.args.args
-        if len(all_args) > 0 and node is all_args[0]:
-            if len(func.decorator_list) == 0:
-                # rename 'self'
-                return True
-            elif (
-                len(func.decorator_list) == 1
-                and isinstance(func.decorator_list[0], ast.Name)
-                and func.decorator_list[0].id == 'classmethod'
-            ):
-                # rename 'cls'
-                return True
-
-    if func.args.vararg is node or func.args.kwarg is node:
-        # starargs
-        return True
-
     if hasattr(func.args, 'posonlyargs') and node in func.args.posonlyargs:
         return True
 
