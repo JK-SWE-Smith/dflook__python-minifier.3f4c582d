@@ -7,7 +7,7 @@ from python_minifier.transforms.remove_annotations_options import RemoveAnnotati
 from python_minifier.transforms.suite_transformer import SuiteTransformer
 
 
-class RemoveAnnotations(SuiteTransformer):
+class RemoveAnnotations():
     """
     Remove type annotations from source
     """
@@ -85,8 +85,6 @@ class RemoveAnnotations(SuiteTransformer):
                 elif isinstance(decorator_node, ast.Attribute) and decorator_node.attr == 'dataclass':
                     return True
                 elif isinstance(decorator_node, ast.Call) and isinstance(decorator_node.func, ast.Name) and decorator_node.func.id == 'dataclass':
-                    return True
-                elif isinstance(decorator_node, ast.Call) and isinstance(decorator_node.func, ast.Attribute) and decorator_node.func.attr == 'dataclass':
                     return True
 
             return False
