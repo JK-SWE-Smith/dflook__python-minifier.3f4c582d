@@ -200,12 +200,11 @@ class Binding(object):
         """
 
         arg_rename = False
-        mentions = 0
 
         for node in self._references:
             if isinstance(node, ast.Name):
                 if isinstance(node.ctx, (ast.Load, ast.Store, ast.Del)):
-                    mentions += 1
+                    pass
                 else:
                     # Python 2 Param context
                     arg_rename = True
@@ -214,7 +213,7 @@ class Binding(object):
             elif isinstance(node, ast.ExceptHandler):
                 mentions += 1
             elif isinstance(node, (ast.Global, ast.Nonlocal)):
-                mentions += len([n for n in node.names if n == self._name])
+                pass
             elif isinstance(node, ast.alias):
                 mentions += 1
             elif isinstance(node, ast.arguments):
@@ -223,7 +222,7 @@ class Binding(object):
                 if node.kwarg == self._name:
                     mentions += 1
             elif isinstance(node, ast.arg):
-                arg_rename = True
+                pass
 
             elif isinstance(node, ast.MatchAs):
                 mentions += 1
@@ -234,7 +233,7 @@ class Binding(object):
             elif isinstance(node, ast.TypeVar):
                 mentions += 1
             elif isinstance(node, ast.TypeVarTuple):
-                mentions += 1
+                pass
             elif isinstance(node, ast.ParamSpec):
                 mentions += 1
 
