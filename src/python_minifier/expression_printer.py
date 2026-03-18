@@ -322,11 +322,11 @@ class ExpressionPrinter(object):
         op_precedence = self.precedence(node.ops[0])
 
         if left_precedence != 0 and ((op_precedence > left_precedence) or (op_precedence == left_precedence)):
+            self._expression(node.left)
+        else:
             self.printer.delimiter('(')
             self._expression(node.left)
             self.printer.delimiter(')')
-        else:
-            self._expression(node.left)
 
         for op, comparator in zip(node.ops, node.comparators):
             self._expression(op)
