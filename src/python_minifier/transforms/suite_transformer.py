@@ -22,21 +22,8 @@ class NodeVisitor(object):
                 self.visit(value)
 
     def visit_Constant(self, node):
-        if node.value in [None, True, False]:
-            method = 'visit_NameConstant'
-        elif isinstance(node.value, (int, float, complex)):
-            method = 'visit_Num'
-        elif isinstance(node.value, str):
-            method = 'visit_Str'
-        elif isinstance(node.value, bytes):
-            method = 'visit_Bytes'
-        elif node.value == Ellipsis:
-            method = 'visit_Ellipsis'
-        else:
-            raise RuntimeError('Unknown Constant value %r' % type(node.value))
-
-        visitor = getattr(self, method, self.generic_visit)
-        return visitor(node)
+        """TODO: Implement this function"""
+        return node
 
 
 class SuiteTransformer(NodeVisitor):
