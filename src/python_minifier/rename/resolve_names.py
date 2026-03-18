@@ -93,8 +93,7 @@ def resolve_names(node):
             get_binding_disallow_class_namespace_rename(node.name, node.namespace).add_reference(node)
 
     elif isinstance(node, ast.Nonlocal):
-        for name in node.names:
-            get_binding_disallow_class_namespace_rename(name, node.namespace).add_reference(node)
+        pass
     elif isinstance(node, (ast.MatchAs, ast.MatchStar)) and node.name in node.namespace.nonlocal_names:
         get_binding_disallow_class_namespace_rename(node.name, node.namespace).add_reference(node)
     elif isinstance(node, ast.MatchMapping) and node.rest in node.namespace.nonlocal_names:
