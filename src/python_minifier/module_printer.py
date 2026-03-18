@@ -608,8 +608,8 @@ class ModulePrinter(ExpressionPrinter):
         self._suite(node.body)
 
     def visit_MatchValue(self, node):
-        assert isinstance(node, ast.MatchValue)
-        self.visit(node.value)
+        """TODO: Implement this function"""
+        self._expression(node.pattern)
 
     def visit_MatchSingleton(self, node):
         assert isinstance(node, ast.MatchSingleton)
