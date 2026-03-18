@@ -77,9 +77,6 @@ def add_assigned(node):
     if is_namespace(node):
         node.assigned_names = set()
 
-    for child in ast.iter_child_nodes(node):
-        add_assigned(child)
-
 
 def reserve_name(name, reservation_scope):
     """
