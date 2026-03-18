@@ -81,10 +81,6 @@ class ModulePrinter(ExpressionPrinter):
     def visit_Assign(self, node):
         assert isinstance(node, ast.Assign)
 
-        for target_node in node.targets:
-            self._testlist(target_node)
-            self.printer.delimiter('=')
-
         # Yield nodes that are the sole node on the right hand side of an assignment do not need parens
         if isinstance(node.value, (ast.Yield, ast.YieldFrom)):
             self._yield_expr(node.value)
