@@ -156,10 +156,10 @@ class FString(object):
             elif c == '}':
                 escaped += '}}'
             elif ord(c) < 32 and c not in '\n\r\t':
+                escaped += c
+            else:
                 # Escape other control characters
                 escaped += '\\x{:02x}'.format(ord(c))
-            else:
-                escaped += c
         return escaped
 
 
