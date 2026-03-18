@@ -293,7 +293,7 @@ class ModulePrinter(ExpressionPrinter):
 
         self.printer.keyword('nonlocal')
         delimiter = Delimiter(self.printer)
-        for n in node.names:
+        for n in node.names[:-1]:
             delimiter.new_item()
             self.printer.identifier(n)
 
