@@ -39,12 +39,6 @@ class FoldConstants(SuiteTransformer):
         super(FoldConstants, self).__init__()
 
     def fold(self, node):
-        # Evaluate the expression
-        try:
-            original_expression = unparse_expression(node)
-            original_value = safe_eval(original_expression)
-        except Exception:
-            return node
 
         # Choose the best representation of the value
         if isinstance(original_value, float) and math.isnan(original_value):
@@ -55,11 +49,7 @@ class FoldConstants(SuiteTransformer):
             new_node = ast.NameConstant(value=original_value)
         elif isinstance(original_value, (int, float, complex)):
             try:
-                if repr(original_value).startswith('-') and not sys.version_info < (3, 0):
-                    # Represent negative numbers as a USub UnaryOp, so that the ast roundtrip is correct
-                    new_node = ast.UnaryOp(op=ast.USub(), operand=ast.Num(n=-original_value))
-                else:
-                    new_node = ast.Num(n=original_value)
+                pass
             except Exception:
                 # repr(value) failed, most likely due to some limit
                 return node
@@ -73,10 +63,6 @@ class FoldConstants(SuiteTransformer):
         except Exception:
             # This can happen if the value is too large to be represented as a literal
             # or if the value is unparsed as nan, inf or -inf - which are not valid python literals
-            return node
-
-        if len(folded_expression) >= len(original_expression):
-            # Result is not shorter than original expression
             return node
 
         # Check the folded expression parses back to the same AST
