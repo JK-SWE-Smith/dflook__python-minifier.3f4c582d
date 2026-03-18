@@ -482,44 +482,42 @@ class ModulePrinter(ExpressionPrinter):
             self._expression(node.optional_vars)
 
     def visit_FunctionDef(self, node, is_async=False):
-        assert isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+            assert isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
 
-        self.printer.newline()
-
-        for d in node.decorator_list:
-            self.printer.operator('@')
-            self._expression(d)
             self.printer.newline()
 
-        if is_async:
-            self.printer.keyword('async')
+            for d in node.decorator_list:
+                self.printer.operator('@')
+                self._expression(d)
+                self.printer.newline()
 
-        self.printer.keyword('def')
-        self.printer.identifier(node.name)
+            if is_async:
+                self.printer.keyword('async')
 
-        if hasattr(node, 'type_params') and node.type_params:
-            self.printer.delimiter('[')
-            delimiter = Delimiter(self.printer)
-            for type_param in node.type_params:
-                delimiter.new_item()
-                self.visit(type_param)
-            self.printer.delimiter(']')
+            self.printer.keyword('def')
+            self.printer.identifier(node.name)
 
-        self.printer.delimiter('(')
-        self.visit_arguments(node.args)
-        self.printer.delimiter(')')
+            if hasattr(node, 'type_params') and node.type_params:
+                self.printer.delimiter('[')
+                delimiter = Delimiter(self.printer)
+                for type_param in node.type_params:
+                    delimiter.new_item()
+                    self.visit(type_param)
+                self.printer.delimiter(']')
 
-        if hasattr(node, 'returns') and node.returns is not None:
-            self.printer.delimiter('->')
-            self._expression(node.returns)
+            with Delimiter(self.printer, add_parens=True) as delimiter:
+                self._arguments(node.args)
+
+            if node.returns:
+                self.printer.delimiter('->')
+                self._expression(node.returns)
+
             self.printer.delimiter(':')
-        else:
-            self.printer.delimiter(':')
 
-        if hasattr(node, 'docstring') and node.docstring is not None:
-            self._suite([ast.Expr(value=ast.Str(s=node.docstring))] + node.body)
-        else:
-            self._suite(node.body)
+            if hasattr(node, 'docstring') and node.docstring is not None:
+                self._suite([ast.Expr(value=ast.Str(s=node.docstring))] + node.body)
+            else:
+                self._suite(node.body)
 
     def visit_ClassDef(self, node):
         assert isinstance(node, ast.ClassDef)
