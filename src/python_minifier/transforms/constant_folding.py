@@ -30,7 +30,7 @@ def is_foldable_constant(node):
     return False
 
 
-class FoldConstants(SuiteTransformer):
+class FoldConstants():
     """
     Fold Constants if it would reduce the size of the source
     """
