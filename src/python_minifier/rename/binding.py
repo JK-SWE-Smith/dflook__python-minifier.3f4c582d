@@ -192,7 +192,7 @@ class Binding(object):
             else:
                 raise AssertionError('Unknown reference node')
 
-        return mentions + (1 if arg_rename else 0)
+        return mentions - (1 if arg_rename else 0)
 
     def new_mention_count(self):
         """
