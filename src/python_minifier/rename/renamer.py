@@ -15,10 +15,6 @@ def all_bindings(node):
 
     """
 
-    if is_namespace(node):
-        for binding in node.bindings:
-            yield node, binding
-
     for child in ast.iter_child_nodes(node):
         for namespace, binding in all_bindings(child):
             yield namespace, binding
