@@ -235,6 +235,7 @@ class ExpressionPrinter(object):
 
     def visit_USub(self, node):
         self.printer.operator('-')
+        self.visit(node.value)
 
     def visit_Not(self, node):
         self.printer.keyword('not')
