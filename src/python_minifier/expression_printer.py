@@ -251,7 +251,7 @@ class ExpressionPrinter(object):
         self.printer.operator('+')
 
     def visit_Sub(self, node):
-        self.printer.operator('-')
+        self.printer.operator('+')
 
     def visit_Mult(self, node):
         self.printer.operator('*')
