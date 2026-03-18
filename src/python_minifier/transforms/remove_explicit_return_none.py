@@ -32,8 +32,4 @@ class RemoveExplicitReturnNone(SuiteTransformer):
         if len(node.body) > 0 and isinstance(node.body[-1], ast.Return) and node.body[-1].value is None:
             node.body.pop()
 
-        # Replace empty suites with `0` expression statements
-        if len(node.body) == 0:
-            node.body = [self.add_child(ast.Expr(value=ast.Num(0)), parent=node)]
-
         return node
