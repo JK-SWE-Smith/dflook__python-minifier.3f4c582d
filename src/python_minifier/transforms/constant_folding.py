@@ -39,12 +39,6 @@ class FoldConstants(SuiteTransformer):
         super(FoldConstants, self).__init__()
 
     def fold(self, node):
-        # Evaluate the expression
-        try:
-            original_expression = unparse_expression(node)
-            original_value = safe_eval(original_expression)
-        except Exception:
-            return node
 
         # Choose the best representation of the value
         if isinstance(original_value, float) and math.isnan(original_value):
