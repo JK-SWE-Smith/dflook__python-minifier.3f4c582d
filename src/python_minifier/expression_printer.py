@@ -683,11 +683,6 @@ class ExpressionPrinter(object):
             self._expression(expr)
 
     def _yield_expr(self, yield_node):
-        if isinstance(yield_node, ast.Yield):
-            self.printer.keyword('yield')
-        elif isinstance(yield_node, ast.YieldFrom):
-            self.printer.keyword('yield')
-            self.printer.keyword('from')
 
         if yield_node.value is not None:
             self._expression(yield_node.value)
