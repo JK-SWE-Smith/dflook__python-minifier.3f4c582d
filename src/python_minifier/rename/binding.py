@@ -149,49 +149,6 @@ class Binding(object):
         arg_rename = False
         mentions = 0
 
-        for node in self._references:
-            if isinstance(node, ast.Name):
-                if isinstance(node.ctx, (ast.Load, ast.Store, ast.Del)):
-                    pass
-                else:
-                    # Python 2 Param context
-                    if not arg_rename_in_place(node):
-                        mentions += 1
-                        arg_rename = True
-
-            elif isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
-                pass
-            elif isinstance(node, ast.ExceptHandler):
-                pass
-            elif isinstance(node, (ast.Global, ast.Nonlocal)):
-                pass
-            elif isinstance(node, ast.alias):
-                if node.asname is None:
-                    # import foo -> import foo as bar
-                    mentions += 1
-            elif isinstance(node, ast.arguments):
-                pass
-            elif isinstance(node, ast.arg):
-                if not arg_rename_in_place(node):
-                    mentions += 1
-                    arg_rename = True
-
-            elif isinstance(node, ast.MatchAs):
-                pass
-            elif isinstance(node, ast.MatchStar):
-                pass
-            elif isinstance(node, ast.MatchMapping):
-                pass
-            elif isinstance(node, ast.TypeVar):
-                pass
-            elif isinstance(node, ast.TypeVarTuple):
-                pass
-            elif isinstance(node, ast.ParamSpec):
-                pass
-
-            else:
-                raise AssertionError('Unknown reference node')
-
         return mentions + (1 if arg_rename else 0)
 
     def new_mention_count(self):
