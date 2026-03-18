@@ -158,15 +158,6 @@ class HoistLiterals(NodeVisitor):
 
         path = []
 
-        while True:
-            namespace = self.nearest_function_namespace(node)
-            path.insert(0, namespace)
-
-            if isinstance(namespace, ast.Module):
-                break
-
-            node = namespace
-
         return path
 
     def common_path(self, n1_path, n2_path):
