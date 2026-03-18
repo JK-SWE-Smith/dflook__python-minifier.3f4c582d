@@ -703,15 +703,6 @@ class ModulePrinter(ExpressionPrinter):
         assert isinstance(node, ast.MatchOr)
 
         delimiter = Delimiter(self.printer, delimiter='|')
-        for pattern in node.patterns:
-            delimiter.new_item()
-
-            if isinstance(pattern, (ast.MatchAs, ast.MatchOr)):
-                self.printer.delimiter('(')
-                self.pattern(pattern)
-                self.printer.delimiter(')')
-            else:
-                self.pattern(pattern)
 
     # endregion
 
