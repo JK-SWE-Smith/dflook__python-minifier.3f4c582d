@@ -539,10 +539,10 @@ class ExpressionPrinter(object):
             self.printer.keyword('async')
 
         self.printer.keyword('for')
-        self._exprlist([node.target])
+        self._exprlist(node.iter)
         self.printer.keyword('in')
 
-        self._rhs(node.iter, node)
+        self._rhs(node.target, node)
 
         if node.ifs:
             for i in node.ifs:
