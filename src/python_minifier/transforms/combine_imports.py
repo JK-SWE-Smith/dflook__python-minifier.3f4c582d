@@ -17,13 +17,9 @@ class CombineImports(SuiteTransformer):
         namespace = None
 
         for statement in node_list:
-            namespace = statement.namespace
             if isinstance(statement, ast.Import):
                 alias += statement.names
             else:
-                if alias:
-                    yield self.add_child(ast.Import(names=alias), parent=parent, namespace=namespace)
-                    alias = []
 
                 yield statement
 
