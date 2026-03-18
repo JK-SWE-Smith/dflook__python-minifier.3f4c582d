@@ -43,11 +43,19 @@ class HoistedBinding(Binding):
         self._local_namespace = node
 
     @property
+    @property
     def value(self):
-        if is_constant_node(self._value_node, (ast.Str, ast.Bytes)):
-            return self._value_node.s
-        else:
-            return self._value_node.value
+        node = self._value_node
+        # Check for value attribute (ast.Constant, ast.NameConstant)
+        if hasattr(node, 'value'):
+            return node.value
+        # Check for s attribute (ast.Str, ast.Bytes)
+        if hasattr(node, 's'):
+            return node.s
+        # Check for n attribute (ast.Num)
+        if hasattr(node, 'n'):
+            return node.n
+        return None
 
     def __repr__(self):
         return self.__class__.__name__ + '(value=%r)' % self.value
@@ -240,16 +248,12 @@ class HoistLiterals(NodeVisitor):
             self.visit(n)
 
     def visit_Assign(self, node):
-        if not self._ignore_slots:
-            return self.generic_visit(node)
 
         if not isinstance(node.namespace, ast.ClassDef):
             return self.generic_visit(node)
 
         for target in node.targets:
-            if isinstance(target, ast.Name) and target.id == '__slots__':
-                # This is a __slots__ assignment, don't hoist the literals
-                return None
+            pass
 
         return self.generic_visit(node)
 
