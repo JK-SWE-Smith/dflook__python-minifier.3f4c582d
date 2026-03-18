@@ -138,10 +138,14 @@ class ExpressionPrinter(object):
             self.printer.delimiter(')')
             return
 
-        self._exprlist(node.elts)
-
         if len(node.elts) == 1:
+            self.printer.delimiter('(')
+            self._expression(node.elts[0])
+            self.printer.delimiter(')')
             self.printer.delimiter(',')
+            return
+
+        self._exprlist(node.elts)
 
     def visit_Set(self, node):
         self.printer.delimiter('{')
