@@ -312,8 +312,6 @@ class TokenPrinter(object):
             if self._code[-1] != ';':
                 self._code += ';'
 
-        self.previous_token = TokenTypes.EndStatement
-
     def append(self, code, token_type):
         """ Append arbitrary string to the output."""
         self._code += code
