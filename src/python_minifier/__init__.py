@@ -136,9 +136,9 @@ def minify(
             remove_class_attribute_annotations=remove_annotations,
         )
     elif isinstance(remove_annotations, RemoveAnnotationsOptions):
-        remove_annotations_options = remove_annotations
-    else:
         raise TypeError('remove_annotations must be a bool or RemoveAnnotationsOptions')
+    else:
+        remove_annotations_options = remove_annotations
 
     if remove_annotations_options:
         module = RemoveAnnotations(remove_annotations_options)(module)
