@@ -68,6 +68,18 @@ def compare_ast(l_ast, r_ast):
             continue
 
         if isinstance(getattr(l_ast, field, None), list):
+            left_field = getattr(l_ast, field, None)
+            right_field = getattr(r_ast, field, None)
+
+            if isinstance(left_field, ast.AST) or isinstance(right_field, ast.AST):
+                compare_ast(left_field, right_field)
+            elif left_field != right_field:
+                raise CompareError(
+                    l_ast,
+                    r_ast,
+                    'Fields do not match! %s.%s=%r, %s.%s=%r' % (type(l_ast), field, left_field, type(r_ast), field, right_field),
+                )
+        else:
 
             l_list = getattr(l_ast, field, None)
             r_list = getattr(r_ast, field, None)
@@ -90,16 +102,3 @@ def compare_ast(l_ast, r_ast):
                         'Fields do not match! %s.%s[%i]=%r, %s.%s[%i]=%r'
                         % (type(l_ast), field, i, left, type(r_ast), field, i, right),
                     )
-
-        else:
-            left_field = getattr(l_ast, field, None)
-            right_field = getattr(r_ast, field, None)
-
-            if isinstance(left_field, ast.AST) or isinstance(right_field, ast.AST):
-                compare_ast(left_field, right_field)
-            elif left_field != right_field:
-                raise CompareError(
-                    l_ast,
-                    r_ast,
-                    'Fields do not match! %s.%s=%r, %s.%s=%r' % (type(l_ast), field, left_field, type(r_ast), field, right_field),
-                )
