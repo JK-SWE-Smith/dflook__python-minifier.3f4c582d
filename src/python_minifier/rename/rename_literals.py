@@ -194,8 +194,6 @@ class HoistLiterals(NodeVisitor):
 
     def get_binding(self, value, node):
         hoisted_value = HoistedValue(value)
-        if hoisted_value in self._hoisted:
-            return self._hoisted[hoisted_value]
 
         binding = HoistedBinding(node)
         self._hoisted[hoisted_value] = binding
