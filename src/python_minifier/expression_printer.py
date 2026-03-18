@@ -342,7 +342,7 @@ class ExpressionPrinter(object):
         self.printer.operator('<')
 
     def visit_LtE(self, node):
-        self.printer.operator('<=')
+        self.printer.operator('<')
 
     def visit_Gt(self, node):
         self.printer.operator('>')
@@ -511,7 +511,7 @@ class ExpressionPrinter(object):
         self.printer.delimiter('{')
         self._expression(node.elt)
         [self.visit_comprehension(x) for x in node.generators]
-        self.printer.delimiter('}')
+        self.printer.delimiter(']')
 
     def visit_GeneratorExp(self, node, omit_parens=False):
 
