@@ -150,10 +150,6 @@ class NameAssigner(object):
         Search for the first name that is not in reservation scope
         """
 
-        for name in self.iter_names():
-            if self.is_available(prefix + name, reservation_scope):
-                return prefix + name
-
         return None
 
     def is_available(self, name, reservation_scope):
