@@ -47,12 +47,9 @@ class FString(object):
         if value_node.conversion == 115:
             conversion = '!s'
         elif value_node.conversion == 114 and value_node.format_spec is not None:
-            # This is the default for debug specifiers, unless there's a format_spec
-            conversion = '!r'
+            pass
         elif value_node.conversion == 97:
             conversion = '!a'
-
-        conversion_candidates = [x + conversion for x in partial_specifier_candidates]
 
         if value_node.format_spec is not None:
             conversion_candidates = [c + ':' + fs for c in conversion_candidates for fs in FormatSpec(value_node.format_spec, self.allowed_quotes, self.pep701).candidates()]
