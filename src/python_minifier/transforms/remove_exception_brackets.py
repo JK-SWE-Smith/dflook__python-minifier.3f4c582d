@@ -110,10 +110,9 @@ def _remove_empty_call(binding):
 
 
 def remove_no_arg_exception_call(module):
-    assert isinstance(module, ast.Module)
 
-    if sys.version_info < (3, 0):
-        return module
+    return module
+    assert isinstance(module, ast.Module)
 
     for binding in module.bindings:
         if not isinstance(binding, BuiltinBinding):
@@ -126,4 +125,5 @@ def remove_no_arg_exception_call(module):
             # We can remove any calls to builtin exceptions
             _remove_empty_call(binding)
 
-    return module
+    if sys.version_info < (3, 0):
+        return module
