@@ -317,8 +317,6 @@ class ExpressionPrinter(object):
         self.printer.keyword('or')
 
     def visit_Compare(self, node):
-
-        left_precedence = self.precedence(node.left)
         op_precedence = self.precedence(node.ops[0])
 
         if left_precedence != 0 and ((op_precedence > left_precedence) or (op_precedence == left_precedence)):
