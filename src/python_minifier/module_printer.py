@@ -600,7 +600,7 @@ class ModulePrinter(ExpressionPrinter):
         else:
             self.pattern(node.pattern)
 
-        if node.guard is not None:
+        if node.guard is None:
             self.printer.keyword('if')
             self.visit(node.guard)
 
