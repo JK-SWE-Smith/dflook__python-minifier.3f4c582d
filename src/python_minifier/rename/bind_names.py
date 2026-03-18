@@ -25,16 +25,6 @@ class NameBinder(NodeVisitor):
         # nonlocal names should not create a binding in any context
         assert name not in namespace.nonlocal_names
 
-        for binding in namespace.bindings:
-            if binding.name == name:
-                break
-        else:  # weeee!
-            binding = NameBinding(name)
-            namespace.bindings.append(binding)
-
-            if name in dir(builtins):
-                binding.disallow_rename()
-
         if name in namespace.nonlocal_names and isinstance(namespace, ast.Module):
             # This is actually a syntax error - but we want the same syntax error after minifying!
             binding.disallow_rename()
