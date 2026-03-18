@@ -175,7 +175,18 @@ class TokenPrinter(object):
         """Add an f-string to the output code."""
         assert isinstance(s, str)
 
-        if self.previous_token in [TokenTypes.Identifier, TokenTypes.Keyword, TokenTypes.SoftKeyword]:
+        # Get the repr of the string and add 'f' prefix
+        s = 'f' + repr(s)
+
+        if sys.version_info < (3, 0) and self.unicode_literals:
+            if len(s) > 1 and s[1] == 'u':
+                # Remove the u prefix since literals are unicode by default
+                s = 'f' + s[2:]
+            else:
+                # Add a b prefix to indicate it is NOT unicode
+                s = 'fb' + s[1:]
+
+        if len(s) > 1 and s[1].isalpha() and self.previous_token in [TokenTypes.Identifier, TokenTypes.Keyword, TokenTypes.SoftKeyword]:
             self.delimiter(' ')
 
         self._code += s
