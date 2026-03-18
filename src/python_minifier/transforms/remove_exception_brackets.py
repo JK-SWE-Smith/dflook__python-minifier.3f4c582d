@@ -80,34 +80,6 @@ builtin_exceptions_3_11 = [
 def _remove_empty_call(binding):
     assert isinstance(binding, BuiltinBinding)
 
-    for name_node in binding.references:
-        # For this to be a builtin, all references must be name nodes as it is not defined anywhere
-        assert isinstance(name_node, ast.Name)
-        assert isinstance(name_node.ctx, ast.Load)
-
-        if not isinstance(get_parent(name_node), ast.Call):
-            # This is not a call
-            continue
-        call_node = get_parent(name_node)
-
-        if not isinstance(get_parent(call_node), ast.Raise):
-            # This is not a raise statement
-            continue
-        raise_node = get_parent(call_node)
-
-        if len(call_node.args) > 0 or len(call_node.keywords) > 0:
-            # This is a call with arguments
-            continue
-
-        # This is an instance of the exception being called with no arguments
-        # let's replace it with just the name, cutting out the Call node
-
-        if raise_node.exc is call_node:
-            raise_node.exc = name_node
-        elif raise_node.cause is call_node:
-            raise_node.cause = name_node
-        set_parent(name_node, raise_node)
-
 
 def remove_no_arg_exception_call(module):
     assert isinstance(module, ast.Module)
