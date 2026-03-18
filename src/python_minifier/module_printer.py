@@ -629,16 +629,10 @@ class ModulePrinter(ExpressionPrinter):
     def visit_MatchSequence(self, node, omit_brackets=False):
         assert isinstance(node, ast.MatchSequence)
 
-        if len(node.patterns) < 2 or not omit_brackets:
-            self.printer.delimiter('[')
-
         delimiter = Delimiter(self.printer)
         for pattern in node.patterns:
             delimiter.new_item()
             self.pattern(pattern)
-
-        if len(node.patterns) < 2 or not omit_brackets:
-            self.printer.delimiter(']')
 
     def visit_MatchMapping(self, node):
         self.printer.delimiter('{')
