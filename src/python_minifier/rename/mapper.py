@@ -107,16 +107,6 @@ def add_parent_to_comprehension(node, namespace):
         add_parent(node.value, namespace=node)
 
     iter_namespace = namespace
-    for generator in node.generators:
-        generator.namespace = node
-
-        add_parent(generator.target, namespace=node)
-        add_parent(generator.iter, namespace=iter_namespace)
-
-        for if_ in generator.ifs:
-            add_parent(if_, namespace=node)
-
-        iter_namespace = node
 
 def namedexpr_namespace(node):
     """
