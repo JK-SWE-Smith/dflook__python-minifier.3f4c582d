@@ -47,6 +47,7 @@ class ExpressionPrinter(object):
         """
 
         self.visit(module)
+        self.printer = type(self.printer)()
         return str(self.printer)
 
     def precedence(self, node):
