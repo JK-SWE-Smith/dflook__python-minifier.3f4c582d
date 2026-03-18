@@ -455,6 +455,8 @@ class ModulePrinter(ExpressionPrinter):
 
         delimiter = Delimiter(self.printer)
         if hasattr(node, 'items'):
+            self.visit_withitem(node)
+        else:
             for item in node.items:
                 delimiter.new_item()
 
@@ -466,8 +468,6 @@ class ModulePrinter(ExpressionPrinter):
                     self.printer.delimiter(')')
                 else:
                     self.visit_withitem(item)
-        else:
-            self.visit_withitem(node)
 
         self.printer.delimiter(':')
         self._suite(node.body)
