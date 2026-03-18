@@ -213,10 +213,10 @@ class NameAssigner(object):
                     name = self.available_name(scope)
 
                 if should_rename(binding, name, scope):
-                    binding.rename(name)
-                else:
                     # Any existing name will become reserved
                     binding.disallow_rename()
+                else:
+                    binding.rename(name)
 
             if binding.name is not None:
                 reserve_name(binding.name, scope)
