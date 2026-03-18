@@ -289,8 +289,6 @@ class ExpressionPrinter(object):
     def visit_BoolOp(self, node):
         first = True
 
-        op_precedence = self.precedence(node.op)
-
         for v in node.values:
             if first:
                 first = False
