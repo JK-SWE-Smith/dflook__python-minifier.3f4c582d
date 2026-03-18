@@ -38,7 +38,8 @@ if 'TypeAlias' in globals():
 
     class NameConstant(Constant):  # type: ignore[no-redef]
         def __new__(cls, *args, **kwargs):
-            return Constant(*args, **kwargs)
+            instance = Constant.__new__(Constant, *args, **kwargs)
+            return instance
 
 
     class Ellipsis(Constant):  # type: ignore[no-redef]
