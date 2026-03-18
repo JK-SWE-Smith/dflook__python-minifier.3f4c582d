@@ -403,52 +403,6 @@ class FormatSpec(object):
         self.allowed_quotes = allowed_quotes
         self.pep701 = pep701
 
-    def candidates(self):
-
-        candidates = ['']
-        for v in self.node.values:
-            if is_constant_node(v, ast.Str):
-                candidates = [x + self.str_for(v.s) for x in candidates]
-            elif isinstance(v, ast.FormattedValue):
-                candidates = [
-                    x + y for x in candidates for y in FormattedValue(v, self.allowed_quotes, self.pep701).get_candidates()
-                ]
-            else:
-                raise RuntimeError('Unexpected JoinedStr value')
-
-        return candidates
-
-    def str_for(self, s):
-        # Special handling for problematic format spec characters that can cause parsing issues
-        # If the format spec contains only braces, it's likely an invalid test case
-
-        # Escape null bytes and other unprintable characters
-        escaped = ''
-        for c in s:
-            if c == '\0':
-                escaped += '\\x00'
-            elif c == '{':
-                escaped += '{{'
-            elif c == '}':
-                escaped += '}}'
-            elif c == '\\':
-                # For Python 3.12+ raw f-string regression (fixed in 3.14rc2), we need to escape backslashes
-                # in format specs so they round-trip correctly
-                if (3, 12) <= sys.version_info < (3, 14):
-                    escaped += '\\\\'
-                else:
-                    escaped += c
-            elif c == '\r':
-                # Always escape carriage returns because Python normalizes them to newlines during parsing
-                # This prevents AST mismatches (\r -> \n normalization)
-                escaped += '\\r'
-            elif ord(c) < 32 and c not in '\t\n':
-                # Escape other control characters except tab, newline
-                escaped += '\\x{:02x}'.format(ord(c))
-            else:
-                escaped += c
-        return escaped
-
 
 class Bytes(object):
     """
