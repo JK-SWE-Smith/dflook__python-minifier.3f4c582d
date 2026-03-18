@@ -12,29 +12,42 @@ class ExpressionPrinter(object):
     """
 
     def __init__(self, prefer_single_line=False):
-
+        self.prefer_single_line = prefer_single_line
+        self.printer = TokenPrinter()
         self.precedences = {
-            'Lambda': 2,  # Lambda
-            'IfExp': 3,  # IfExp
-            'comprehension': 3.5,
-            'Or': 4,  # BoolOp
+            # Boolean operators
+            'Or': 4,
             'And': 5,
             'Not': 6,
-            'In': 7, 'NotIn': 7, 'Is': 7, 'IsNot': 7, 'Lt': 7, 'LtE': 7, 'Gt': 7, 'GtE': 7, 'NotEq': 7, 'Eq': 7,  # Compare
+        
+            # Comparison operators
+            'Eq': 7, 'NotEq': 7, 'Lt': 7, 'LtE': 7, 'Gt': 7, 'GtE': 7,
+            'Is': 7, 'IsNot': 7, 'In': 7, 'NotIn': 7,
+        
+            # Bitwise operators
             'BitOr': 8,
             'BitXor': 9,
             'BitAnd': 10,
-            'LShift': 11, 'RShift': 11,
-            'Add': 12, 'Sub': 12,
-            'Mult': 13, 'Div': 13, 'FloorDiv': 13, 'Mod': 13, 'MatMult': 13,
-            'UAdd': 14, 'USub': 14, 'Invert': 14,
+            'LShift': 11,
+            'RShift': 11,
+        
+            # Arithmetic operators
+            'Add': 12,
+            'Sub': 12,
+            'Mult': 13,
+            'Div': 13,
+            'FloorDiv': 13,
+            'Mod': 13,
+            'MatMult': 13,
+        
+            # Unary operators
+            'UAdd': 14,
+            'USub': 14,
+            'Invert': 14,
+        
+            # Power operator
             'Pow': 15,
-            'Await': 16,
-            'Subscript': 17, 'Call': 17, 'Attribute': 17,
-            'Tuple': 18, 'Set': 18, 'List': 18, 'Dict': 18, 'ListComp': 18, 'SetComp': 18, 'DictComp': 18, 'GeneratorExp': 18,  # Container
         }
-
-        self.printer = TokenPrinter(prefer_single_line=prefer_single_line)
 
     def __call__(self, module):
         """
