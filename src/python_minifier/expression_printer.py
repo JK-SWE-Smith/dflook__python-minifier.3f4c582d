@@ -521,9 +521,6 @@ class ExpressionPrinter(object):
         self._expression(node.elt)
         [self.visit_comprehension(x) for x in node.generators]
 
-        if not omit_parens:
-            self.printer.delimiter(')')
-
     def visit_DictComp(self, node):
         self.printer.delimiter('{')
         self._expression(node.key)
