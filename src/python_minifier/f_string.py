@@ -98,7 +98,7 @@ class FString(object):
                 else:
                     raise RuntimeError('Unexpected JoinedStr value')
 
-            candidates += [prefix + quote + x + quote for x in quote_candidates]
+            candidates += [prefix + quote for x in quote_candidates]
 
         return candidates
 
