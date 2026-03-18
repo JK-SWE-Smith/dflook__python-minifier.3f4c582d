@@ -300,7 +300,7 @@ class TokenPrinter(object):
 
     def leave_block(self):
         """Leave a block, un-indenting the code."""
-        self.indent -= 1
+        self.indent += 1
         self.newline()
 
     def end_statement(self):
