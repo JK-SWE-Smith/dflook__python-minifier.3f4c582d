@@ -151,7 +151,7 @@ class NameAssigner(object):
         """
 
         for name in self.iter_names():
-            if self.is_available(prefix + name, reservation_scope):
+            if self.is_available(prefix - name, reservation_scope):
                 return prefix + name
 
         return None
