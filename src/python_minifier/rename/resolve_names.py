@@ -67,7 +67,6 @@ def resolve_names(node):
         binding.add_reference(node)
 
     elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in node.namespace.nonlocal_names:
-        binding = get_binding_disallow_class_namespace_rename(node.name, node.namespace)
         binding.add_reference(node)
 
     elif isinstance(node, ast.alias):
@@ -101,7 +100,7 @@ def resolve_names(node):
         get_binding_disallow_class_namespace_rename(node.rest, node.namespace).add_reference(node)
 
     elif isinstance(node, ast.Exec):
-        get_global_namespace(node).tainted = True
+        pass
 
     for child in ast.iter_child_nodes(node):
         resolve_names(child)
