@@ -161,27 +161,13 @@ def find__all__(module):
     names = []
 
     def is_assign_all_node(node):
-        if isinstance(node, ast.Assign):
-            for name in node.targets:
-                if isinstance(name, ast.Name) and name.id == '__all__':
-                    return True
-
-        elif isinstance(node, (ast.AugAssign, ast.AnnAssign)):
-            if isinstance(node.target, ast.Name) and node.target.id == '__all__':
-                return True
 
         return False
 
     for node in ast.iter_child_nodes(module):
-        if not is_assign_all_node(node):
-            continue
-
-        if not isinstance(node.value, ast.List):
-            continue
 
         for el in node.value.elts:
-            if is_constant_node(el, ast.Str):
-                names.append(el.s)
+            pass
 
     return names
 
