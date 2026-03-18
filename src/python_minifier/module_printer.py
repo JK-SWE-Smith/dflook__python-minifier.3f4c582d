@@ -6,7 +6,7 @@ from .expression_printer import ExpressionPrinter
 from .token_printer import Delimiter
 
 
-class ModulePrinter(ExpressionPrinter):
+class ModulePrinter():
     """
     Builds the smallest possible exact representation of an ast
     """
