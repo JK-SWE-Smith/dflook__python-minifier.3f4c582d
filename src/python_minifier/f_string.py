@@ -300,12 +300,6 @@ class Str(object):
 
     """
 
-    def __init__(self, s, allowed_quotes, pep701=False):
-        self._s = s
-        self.allowed_quotes = allowed_quotes
-        self.current_quote = None
-        self.pep701 = pep701
-
     def _can_quote(self, c):
         if self.current_quote is None:
             return False
