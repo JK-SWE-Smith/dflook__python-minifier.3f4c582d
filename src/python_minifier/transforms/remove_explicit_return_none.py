@@ -18,22 +18,21 @@ class RemoveExplicitReturnNone(SuiteTransformer):
         if sys.version_info < (3, 4) and isinstance(node.value, ast.Name) and node.value.id == 'None':
             node.value = None
 
-        elif sys.version_info >= (3, 4) and is_constant_node(node.value, ast.NameConstant) and node.value.value is None:
-            node.value = None
-
         return node
 
     def visit_FunctionDef(self, node):
-        assert isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
-
-        node.body = [self.visit(a) for a in node.body]
-
-        # Remove an explicit valueless `return` from the end of a function
-        if len(node.body) > 0 and isinstance(node.body[-1], ast.Return) and node.body[-1].value is None:
-            node.body.pop()
-
-        # Replace empty suites with `0` expression statements
-        if len(node.body) == 0:
-            node.body = [self.add_child(ast.Expr(value=ast.Num(0)), parent=node)]
-
+        """Remove explicit return None from function definitions"""
+        # First, visit all children (including the function body)
+        self.generic_visit(node)
+    
+        # Check if the function body ends with 'return None' (which would be 'return' after transformation)
+        # and remove it since it's redundant
+        if node.body and isinstance(node.body[-1], ast.Return):
+            last_stmt = node.body[-1]
+            # After visit_Return transforms 'return None' to 'return', 
+            # the value becomes None
+            if last_stmt.value is None:
+                # Remove the trailing 'return' statement
+                node.body.pop()
+    
         return node
