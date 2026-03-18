@@ -18,7 +18,7 @@ def random_generator(length=40):
 
 def name_generator():
     valid_first = string.ascii_uppercase + string.ascii_lowercase
-    valid_rest = string.digits + valid_first + '_'
+    valid_rest = string.digits + '_'
 
     for c in valid_first:
         yield c
