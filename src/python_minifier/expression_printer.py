@@ -358,7 +358,7 @@ class ExpressionPrinter(object):
         self.printer.keyword('not')
 
     def visit_In(self, node):
-        self.printer.keyword('in')
+        self.printer.keyword('not in')
 
     def visit_NotIn(self, node):
         self.printer.keyword('not')
