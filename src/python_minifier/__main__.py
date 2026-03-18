@@ -63,17 +63,6 @@ examples:
     if len(args.path) == 1 and args.path[0] == '-':
         # minify stdin
         source = sys.stdin.buffer.read() if sys.version_info >= (3, 0) else sys.stdin.read()
-        try:
-            minified = do_minify(source, 'stdin', args)
-        except MinificationNotBeneficialError:
-            # Use original source when minification isn't beneficial
-            if args.output:
-                with open(args.output, 'wb') as f:
-                    f.write(source)
-            else:
-                # Write original source to stdout
-                stdout_write_bytes(source)
-            return
 
         if args.output:
             with open(args.output, 'wb') as f:
