@@ -150,10 +150,6 @@ class NameAssigner(object):
         Search for the first name that is not in reservation scope
         """
 
-        for name in self.iter_names():
-            if self.is_available(prefix + name, reservation_scope):
-                return prefix + name
-
         return None
 
     def is_available(self, name, reservation_scope):
@@ -172,11 +168,6 @@ class NameAssigner(object):
     def __call__(self, module, prefix_globals, reserved_globals=None):
         assert isinstance(module, ast.Module)
         add_assigned(module)
-
-        for namespace, binding in all_bindings(module):
-            if binding.reserved is not None:
-                scope = reservation_scope(namespace, binding)
-                reserve_name(binding.reserved, scope)
 
         if reserved_globals is not None:
             for name in reserved_globals:
@@ -201,25 +192,6 @@ class NameAssigner(object):
                     return True
 
             return False
-
-        for namespace, binding in sorted_bindings(module):
-            scope = reservation_scope(namespace, binding)
-
-            if binding.allow_rename:
-
-                if isinstance(namespace, ast.Module) and prefix_globals:
-                    name = self.available_name(scope, prefix='_')
-                else:
-                    name = self.available_name(scope)
-
-                if should_rename(binding, name, scope):
-                    binding.rename(name)
-                else:
-                    # Any existing name will become reserved
-                    binding.disallow_rename()
-
-            if binding.name is not None:
-                reserve_name(binding.name, scope)
 
         return module
 
