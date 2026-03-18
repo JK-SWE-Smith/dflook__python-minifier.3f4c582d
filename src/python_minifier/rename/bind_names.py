@@ -122,10 +122,6 @@ class NameBinder(NodeVisitor):
         else:
             binding.add_reference(node, reserved=node.arg)
 
-            if isinstance(node.namespace, ast.Lambda):
-                # Lambda function arguments can't be renamed without breaking keyword arguments
-                binding.disallow_rename()
-
         self.generic_visit(node)
 
     def visit_ExceptHandler(self, node):
