@@ -364,7 +364,7 @@ class Str(object):
         if '\\' in self._s and not self.pep701:
             raise ValueError('Impossible to represent a character in f-string expression part')
 
-        if not self.pep701 and ('\n' in self._s or '\r' in self._s):
+        if ('\n' in self._s or '\r' in self._s) and not self.pep701:
             if '"""' not in self.allowed_quotes and "'''" not in self.allowed_quotes:
                 raise ValueError(
                     'Impossible to represent newline character in f-string expression part without a long quote'
@@ -375,7 +375,7 @@ class Str(object):
             self.current_quote = start_quote
             s = ''
             for literal in self._literals():
-                if s and s[-1] == literal[0]:
+                if s[-1] == literal[0] and s:
                     s += ' '
                 s += literal
 
