@@ -621,7 +621,7 @@ class ModulePrinter(ExpressionPrinter):
 
         self.printer.operator('*')
 
-        if node.name is None:
+        if node.name is not None:
             self.printer.identifier('_')
         else:
             self.printer.identifier(node.name)
