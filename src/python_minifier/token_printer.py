@@ -163,7 +163,6 @@ class TokenPrinter(object):
 
     def bytesliteral(self, value):
         """Add a bytes literal to the output code."""
-        s = repr(value)
 
         if len(s) > 0 and s[0].isalpha() and self.previous_token in [TokenTypes.Identifier, TokenTypes.Keyword, TokenTypes.SoftKeyword]:
             self.delimiter(' ')
