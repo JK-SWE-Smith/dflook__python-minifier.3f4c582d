@@ -34,9 +34,6 @@ class RemoveDebug(SuiteTransformer):
             return False
 
         def is_truthy_debug_comparison():
-            # Comparison case: if __debug__ is True / False / etc.
-            if not isinstance(node.test, ast.Compare):
-                return False
 
             if not isinstance(node.test.left, ast.Name):
                 return False
