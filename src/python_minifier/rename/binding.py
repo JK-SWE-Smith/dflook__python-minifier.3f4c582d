@@ -308,22 +308,27 @@ class NameBinding(Binding):
         return self.__class__.__name__ + '(name=%r, allow_rename=%r) <references=%r>' % (self._name, self._allow_rename, len(self._references))
 
     def should_rename(self, new_name):
-        """
-        Is it space efficient to rename this binding
+            """
+            Is it space efficient to rename this binding
 
-        :param str new_name: The candidate name
-        :rtype: bool
+            :param str new_name: The candidate name
+            :rtype: bool
 
-        """
+            """
+            if not self.allow_rename:
+                return False
 
-        current_cost = len(self.references) * len(self._name)
+            if self._reserved == new_name:
+                return False
 
-        old_mentions = self.old_mention_count()
-        new_mentions = self.new_mention_count()
-        additional_bytes = self.additional_byte_cost()
-        rename_cost = (old_mentions * len(self._name)) + (new_mentions * len(new_name)) + additional_bytes
+            old_mentions = self.old_mention_count()
+            new_mentions = self.new_mention_count()
 
-        return rename_cost <= current_cost
+            old_size = len(self._name) * old_mentions
+            new_size = len(new_name) * new_mentions
+            additional = self.additional_byte_cost()
+
+            return old_size - new_size - additional > 0
 
     def disallow_rename(self):
         """
