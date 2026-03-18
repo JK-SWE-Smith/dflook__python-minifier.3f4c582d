@@ -684,16 +684,6 @@ class ModulePrinter(ExpressionPrinter):
     def visit_MatchAs(self, node):
         assert isinstance(node, ast.MatchAs)
 
-        if node.pattern is not None:
-            if isinstance(node.pattern, ast.MatchAs):
-                self.printer.delimiter('(')
-                self.pattern(node.pattern)
-                self.printer.delimiter(')')
-            else:
-                self.pattern(node.pattern)
-
-            self.printer.keyword('as')
-
         if node.name is None:
             self.printer.identifier('_')
         else:
