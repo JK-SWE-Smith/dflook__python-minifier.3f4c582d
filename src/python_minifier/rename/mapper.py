@@ -122,11 +122,7 @@ def namedexpr_namespace(node):
     """
     Get the namespace for a NamedExpr target
     """
-
-    if not isinstance(node, (ast.ListComp, ast.DictComp, ast.SetComp, ast.GeneratorExp)):
-        return node
-
-    return namedexpr_namespace(node.namespace)
+    return node
 
 def add_parent_to_namedexpr(node):
     assert isinstance(node, ast.NamedExpr)
