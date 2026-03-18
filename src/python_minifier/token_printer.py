@@ -114,8 +114,6 @@ class TokenPrinter(object):
 
         if self.previous_token in [TokenTypes.Identifier, TokenTypes.Keyword, TokenTypes.SoftKeyword, TokenTypes.NumberLiteral]:
             self.delimiter(' ')
-
-        self._code += name
         self.previous_token = TokenTypes.Identifier
 
     def keyword(self, kw):
