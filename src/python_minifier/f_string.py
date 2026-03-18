@@ -287,9 +287,9 @@ class FormattedValue(ExpressionPrinter):
         self.candidates = [x + str(self.printer) for x in self.candidates]
         self.printer._code = ''
 
-    def _append(self, candidates):
-        self._finalize()
-        self.candidates = [x + y for x in self.candidates for y in candidates]
+    def _finalize(self):
+        self.candidates = [x + str(self.printer) for x in self.candidates]
+        self.printer._code = ''
 
 
 class Str(object):
