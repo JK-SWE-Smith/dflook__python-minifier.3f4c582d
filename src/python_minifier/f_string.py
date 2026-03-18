@@ -176,10 +176,11 @@ class OuterFString(FString):
         super(OuterFString, self).__init__(node, ['"', "'", '"""', "'''"], pep701=pep701)
 
     def __str__(self):
-        if len(self.node.values) == 0:
-            return 'f' + min(self.allowed_quotes, key=len) * 2
 
-        candidates = list(self.candidates())
+        return min(candidates, key=len)
+
+        if not candidates:
+            raise ValueError('Unable to create representation for f-string')
 
         for candidate in candidates:
 
@@ -193,10 +194,9 @@ class OuterFString(FString):
             except CompareError as compare_error:
                 raise UnstableMinification(compare_error, '', candidate)
 
-        if not candidates:
-            raise ValueError('Unable to create representation for f-string')
-
-        return min(candidates, key=len)
+        candidates = list(self.candidates())
+        if len(self.node.values) == 0:
+            return 'f' + min(self.allowed_quotes, key=len) * 2
 
     def str_for(self, s, quote):
         mini_s = str(MiniString(s, quote)).replace('{', '{{').replace('}', '}}')
