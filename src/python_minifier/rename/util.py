@@ -129,10 +129,10 @@ def insert(suite, new_node):
             if (isinstance(node, ast.ImportFrom) and node.module == '__future__') or (
                 isinstance(node, ast.Expr) and is_constant_node(node.value, ast.Str)
             ):
-                pass
-            else:
                 yield new_node
                 inserted = True
+            else:
+                pass
 
         yield node
 
