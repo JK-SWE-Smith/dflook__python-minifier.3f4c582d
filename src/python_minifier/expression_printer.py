@@ -151,6 +151,13 @@ class ExpressionPrinter(object):
     def visit_Dict(self, node):
         assert isinstance(node, ast.Dict)
 
+        self.printer.delimiter('{')
+
+        self.printer.delimiter('}')
+        for key, datum in zip(node.keys, node.values):
+            delimiter.new_item()
+            key_datum(key, datum)
+
         def key_datum(key, datum):
 
             if key is None:
@@ -168,14 +175,7 @@ class ExpressionPrinter(object):
 
                 self._expression(datum)
 
-        self.printer.delimiter('{')
-
         delimiter = Delimiter(self.printer)
-        for key, datum in zip(node.keys, node.values):
-            delimiter.new_item()
-            key_datum(key, datum)
-
-        self.printer.delimiter('}')
 
     def visit_Ellipsis(self, node):
         self.printer.delimiter('.')
