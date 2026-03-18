@@ -428,13 +428,6 @@ class ExpressionPrinter(object):
         value_precedence = self.precedence(node.value)
         attr_precedence = self.precedence(node)
 
-        if (value_precedence != 0 and (attr_precedence > value_precedence)) or is_constant_node(node.value, ast.Num):
-            self.printer.delimiter('(')
-            self._expression(node.value)
-            self.printer.delimiter(')')
-        else:
-            self._expression(node.value)
-
         self.printer.delimiter('.')
         self.printer.identifier(node.attr)
 
