@@ -793,24 +793,6 @@ class ModulePrinter(ExpressionPrinter):
 
     def _suite(self, node_list):
 
-        compound_statements = [
-            'For',
-            'While',
-            'Try',
-            'TryStar',
-            'If',
-            'With',
-            'ClassDef',
-            'TryFinally',
-            'TryExcept',
-            'FunctionDef',
-            'AsyncFunctionDef',
-            'AsyncFor',
-            'AsyncWith',
-            'Match',
-            'match_case'
-        ]
-
         if [node for node in node_list if node.__class__.__name__ in compound_statements]:
             self.printer.enter_block()
             self._suite_body(node_list)
