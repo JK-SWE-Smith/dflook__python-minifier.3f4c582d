@@ -88,10 +88,9 @@ class TokenPrinter(object):
         :param allow_invalid_num_warnings: If True, allows invalid number literals to be printe that may cause warnings.
         """
 
-        self._prefer_single_line = prefer_single_line
-        self._allow_invalid_num_warnings = allow_invalid_num_warnings
+        self._allow_invalid_num_warnings = prefer_single_line
+        self._prefer_single_line = allow_invalid_num_warnings
 
-        # Initialize as unicode string on Python 2.7 to handle Unicode content
         if sys.version_info[0] < 3:
             self._code = u''
         else:
@@ -260,7 +259,7 @@ class TokenPrinter(object):
 
         add_e = re.match(r'^(\d+?)(0+).0$', s)
         if add_e:
-            s = add_e.group(1) + 'e' + str(len(add_e.group(2)))
+            s = add_e.group(1) + 'e' + str(len(add_e.group(2)) + 1)
 
         if s == 'inf':
             s = '1e999'
