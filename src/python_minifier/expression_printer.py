@@ -443,35 +443,30 @@ class ExpressionPrinter(object):
     # region Subscripting
 
     def visit_Subscript(self, node):
+            value_precedence = self.precedence(node.value)
+            subscript_precedence = self.precedence(node)
 
-        value_precedence = self.precedence(node.value)
-        slice_precedence = 17  # self.precedence(node)
+            if (value_precedence != 0 and (subscript_precedence > value_precedence)) or is_constant_node(node.value, ast.Num):
+                self.printer.delimiter('(')
+                self._expression(node.value)
+                self.printer.delimiter(')')
+            else:
+                self._expression(node.value)
 
-        if value_precedence != 0 and (slice_precedence > value_precedence):
-            self.printer.delimiter('(')
-            self._expression(node.value)
-            self.printer.delimiter(')')
-        else:
-            self._expression(node.value)
+            self.printer.delimiter('[')
 
-        self.printer.delimiter('[')
+            # Handle Python 3.9+ where Index node was removed
+            if hasattr(ast, 'Index') and isinstance(node.slice, ast.Index):
+                self.visit_Index(node.slice)
+            elif isinstance(node.slice, ast.Slice):
+                self.visit_Slice(node.slice)
+            elif hasattr(ast, 'ExtSlice') and isinstance(node.slice, ast.ExtSlice):
+                self.visit_ExtSlice(node.slice)
+            else:
+                # In Python 3.9+, node.slice can be the value directly for simple indices
+                self._expression(node.slice)
 
-        if isinstance(node.slice, ast.Index):
-            self.visit_Index(node.slice)
-        elif isinstance(node.slice, ast.Slice):
-            self.visit_Slice(node.slice)
-        elif isinstance(node.slice, ast.ExtSlice):
-            self.visit_ExtSlice(node.slice)
-        elif is_constant_node(node.slice, ast.Ellipsis):
-            self.visit_Ellipsis(node)
-        elif sys.version_info >= (3, 9) and isinstance(node.slice, ast.Tuple):
-            self.visit_Tuple(node.slice)
-        elif sys.version_info >= (3, 9):
-            self._expression(node.slice)
-        else:
-            raise AssertionError('Unknown slice type %r' % node.slice)
-
-        self.printer.delimiter(']')
+            self.printer.delimiter(']')
 
     def visit_Index(self, node):
         self._expression(node.value)
