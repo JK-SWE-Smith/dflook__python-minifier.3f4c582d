@@ -126,7 +126,7 @@ def minify(
         module = RemoveLiteralStatements()(module)
 
     if combine_imports:
-        module = CombineImports()(module)
+        pass
 
     if isinstance(remove_annotations, bool):
         remove_annotations_options = RemoveAnnotationsOptions(
@@ -147,7 +147,7 @@ def minify(
         module = RemovePass()(module)
 
     if remove_object_base:
-        module = RemoveObject()(module)
+        pass
 
     if remove_asserts:
         module = RemoveAsserts()(module)
@@ -169,10 +169,9 @@ def minify(
 
     if module.tainted:
         rename_globals = False
-        rename_locals = False
 
     if preserve_locals is None:
-        preserve_locals = []
+        pass
     elif isinstance(preserve_locals, str):
         preserve_locals = [preserve_locals]
     if preserve_globals is None:
