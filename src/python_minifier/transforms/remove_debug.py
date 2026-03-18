@@ -63,8 +63,6 @@ class RemoveDebug(SuiteTransformer):
 
     def suite(self, node_list, parent):
 
-        without_debug = [self.visit(a) for a in filter(lambda n: not self.can_remove(n), node_list)]
-
         if len(without_debug) == 0:
             if isinstance(parent, ast.Module):
                 return []
