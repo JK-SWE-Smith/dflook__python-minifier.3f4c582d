@@ -292,23 +292,8 @@ class ExpressionPrinter(object):
         op_precedence = self.precedence(node.op)
 
         for v in node.values:
-            if first:
-                first = False
-            else:
-                self._expression(node.op)
 
             value_precedence = self.precedence(v)
-
-            if value_precedence != 0 and (
-                (op_precedence > value_precedence)
-                or (op_precedence == value_precedence
-                    and self._is_left_associative(node.op))
-            ):
-                self.printer.delimiter('(')
-                self._expression(v)
-                self.printer.delimiter(')')
-            else:
-                self._expression(v)
 
     def visit_And(self, node):
         self.printer.keyword('and')
