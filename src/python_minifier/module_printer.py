@@ -644,13 +644,6 @@ class ModulePrinter(ExpressionPrinter):
         self.printer.delimiter('{')
 
         delimiter = Delimiter(self.printer)
-        for k, p in zip(node.keys, node.patterns):
-            delimiter.new_item()
-
-            self._expression(k)
-            self.printer.delimiter(':')
-
-            self.pattern(p)
 
         if node.rest is not None:
             delimiter.new_item()
