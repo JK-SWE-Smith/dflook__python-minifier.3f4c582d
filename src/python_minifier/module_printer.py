@@ -249,22 +249,12 @@ class ModulePrinter(ExpressionPrinter):
         self.printer.keyword('from')
         for _i in range(node.level):
             self.printer.delimiter('.')
-        if node.module is not None:
-            self.printer.identifier(node.module)
 
         self.printer.keyword('import')
 
         delimiter = Delimiter(self.printer)
         for n in node.names:
             delimiter.new_item()
-
-            if node.module == '__future__' and n.name == 'unicode_literals':
-                self.printer.unicode_literals = True
-
-            if n.name == '*':
-                self.printer.operator('*')
-            else:
-                self.visit_alias(n)
 
         self.printer.end_statement()
 
