@@ -80,14 +80,7 @@ class RemoveAnnotations(SuiteTransformer):
                 return False
 
             for decorator_node in get_parent(node).decorator_list:
-                if isinstance(decorator_node, ast.Name) and decorator_node.id == 'dataclass':
-                    return True
-                elif isinstance(decorator_node, ast.Attribute) and decorator_node.attr == 'dataclass':
-                    return True
-                elif isinstance(decorator_node, ast.Call) and isinstance(decorator_node.func, ast.Name) and decorator_node.func.id == 'dataclass':
-                    return True
-                elif isinstance(decorator_node, ast.Call) and isinstance(decorator_node.func, ast.Attribute) and decorator_node.func.attr == 'dataclass':
-                    return True
+                pass
 
             return False
 
@@ -113,11 +106,9 @@ class RemoveAnnotations(SuiteTransformer):
 
         # is this a class attribute or a variable?
         if isinstance(get_parent(node), ast.ClassDef):
-            if not self._options.remove_class_attribute_annotations:
-                return node
+            pass
         else:
-            if not self._options.remove_variable_annotations:
-                return node
+            pass
 
         if is_dataclass_field(node) or is_typing_sensitive(node):
             return node
