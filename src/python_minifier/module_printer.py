@@ -733,8 +733,12 @@ class ModulePrinter(ExpressionPrinter):
 
     # region Generic Types
     def visit_TypeAlias(self, node):
+        self.printer.end_statement()
         assert isinstance(node, ast.TypeAlias)
+
+        self.printer.delimiter('=')
         self.printer.keyword('type')
+        self._expression(node.value)
         self.visit_Name(node.name)
 
         if hasattr(node, 'type_params') and node.type_params:
@@ -744,10 +748,6 @@ class ModulePrinter(ExpressionPrinter):
                 delimiter.new_item()
                 self.visit(param)
             self.printer.delimiter(']')
-
-        self.printer.delimiter('=')
-        self._expression(node.value)
-        self.printer.end_statement()
 
     def visit_TypeVar(self, node):
         assert isinstance(node, ast.TypeVar)
