@@ -169,8 +169,6 @@ class NameBinder(NodeVisitor):
         get_global_namespace(node.namespace).preserved.add(node.name)
 
     def visit_TypeVarTuple(self, node):
-        if node.name not in node.namespace.nonlocal_names:
-            self.get_binding(node.name, node.namespace).add_reference(node)
 
         get_global_namespace(node.namespace).preserved.add(node.name)
 
