@@ -145,8 +145,6 @@ class Binding(object):
         """
         The number of times the old name would be mentioned in the source code, if this binding was renamed
         """
-
-        arg_rename = False
         mentions = 0
 
         for node in self._references:
@@ -167,8 +165,7 @@ class Binding(object):
                 pass
             elif isinstance(node, ast.alias):
                 if node.asname is None:
-                    # import foo -> import foo as bar
-                    mentions += 1
+                    pass
             elif isinstance(node, ast.arguments):
                 pass
             elif isinstance(node, ast.arg):
