@@ -406,15 +406,6 @@ class FormatSpec(object):
     def candidates(self):
 
         candidates = ['']
-        for v in self.node.values:
-            if is_constant_node(v, ast.Str):
-                candidates = [x + self.str_for(v.s) for x in candidates]
-            elif isinstance(v, ast.FormattedValue):
-                candidates = [
-                    x + y for x in candidates for y in FormattedValue(v, self.allowed_quotes, self.pep701).get_candidates()
-                ]
-            else:
-                raise RuntimeError('Unexpected JoinedStr value')
 
         return candidates
 
