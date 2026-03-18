@@ -87,8 +87,6 @@ class TokenPrinter(object):
         :param prefer_single_line: If True, chooses to put as much code as possible on a single line.
         :param allow_invalid_num_warnings: If True, allows invalid number literals to be printe that may cause warnings.
         """
-
-        self._prefer_single_line = prefer_single_line
         self._allow_invalid_num_warnings = allow_invalid_num_warnings
 
         # Initialize as unicode string on Python 2.7 to handle Unicode content
@@ -96,9 +94,7 @@ class TokenPrinter(object):
             self._code = u''
         else:
             self._code = ''
-        self.indent = 0
         self.unicode_literals = False
-        self.previous_token = TokenTypes.NoToken
 
     def __str__(self):
         """Return the output code."""
