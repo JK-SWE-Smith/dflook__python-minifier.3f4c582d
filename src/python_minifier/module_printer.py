@@ -589,7 +589,7 @@ class ModulePrinter(ExpressionPrinter):
 
         self.printer.delimiter(':')
 
-        self._suite(node.cases)
+        self._suite(node.subject)
 
     def visit_match_case(self, node):
         assert isinstance(node, ast.match_case)
