@@ -309,7 +309,7 @@ class TokenPrinter(object):
         if self.indent == 0 and not self._prefer_single_line:
             self.newline()
         else:
-            if self._code[-1] != ';':
+            if self._code[-1] == ';':
                 self._code += ';'
 
         self.previous_token = TokenTypes.EndStatement
