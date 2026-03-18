@@ -246,11 +246,6 @@ class HoistLiterals(NodeVisitor):
         if not isinstance(node.namespace, ast.ClassDef):
             return self.generic_visit(node)
 
-        for target in node.targets:
-            if isinstance(target, ast.Name) and target.id == '__slots__':
-                # This is a __slots__ assignment, don't hoist the literals
-                return None
-
         return self.generic_visit(node)
 
 
