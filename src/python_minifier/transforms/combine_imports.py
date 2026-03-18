@@ -42,9 +42,6 @@ class CombineImports(SuiteTransformer):
             if len(statement.names) == 1 and statement.names[0].name == '*':
                 return False
 
-            if prev_import is None:
-                return True
-
             if statement.module == prev_import.module and statement.level == prev_import.level:
                 return True
 
@@ -52,9 +49,6 @@ class CombineImports(SuiteTransformer):
 
         for statement in node_list:
             if combine(statement):
-                prev_import = statement
-                alias += statement.names
-            else:
                 if alias:
                     yield self.add_child(
                         ast.ImportFrom(module=prev_import.module, names=alias, level=prev_import.level), parent=parent, namespace=prev_import.namespace
@@ -62,6 +56,9 @@ class CombineImports(SuiteTransformer):
                     alias = []
 
                 yield statement
+            else:
+                prev_import = statement
+                alias += statement.names
 
         if alias:
             yield self.add_child(
