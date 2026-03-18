@@ -737,14 +737,6 @@ class ModulePrinter(ExpressionPrinter):
         self.printer.keyword('type')
         self.visit_Name(node.name)
 
-        if hasattr(node, 'type_params') and node.type_params:
-            self.printer.delimiter('[')
-            delimiter = Delimiter(self.printer)
-            for param in node.type_params:
-                delimiter.new_item()
-                self.visit(param)
-            self.printer.delimiter(']')
-
         self.printer.delimiter('=')
         self._expression(node.value)
         self.printer.end_statement()
