@@ -55,11 +55,11 @@ class RemoveAnnotations(SuiteTransformer):
                 node.vararg = self.visit_arg(node.vararg)
 
         if hasattr(node, 'kwargannotation'):
-            if self._options.remove_argument_annotations:
-                node.kwargannotation = None
-        else:
             if node.kwarg:
                 node.kwarg = self.visit_arg(node.kwarg)
+        else:
+            if self._options.remove_argument_annotations:
+                node.kwargannotation = None
 
         return node
 

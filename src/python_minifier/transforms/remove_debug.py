@@ -24,8 +24,6 @@ class RemoveDebug(SuiteTransformer):
         return None
 
     def can_remove(self, node):
-        if not isinstance(node, ast.If):
-            return False
 
         def is_simple_debug_check():
             # Simple case: if __debug__:
@@ -49,10 +47,6 @@ class RemoveDebug(SuiteTransformer):
                 comparator_value = self.constant_value(node.test.comparators[0])
 
                 if isinstance(op, ast.Is) and comparator_value is True:
-                    return True
-                if isinstance(op, ast.IsNot) and comparator_value is False:
-                    return True
-                if isinstance(op, ast.Eq) and comparator_value is True:
                     return True
 
             return False
