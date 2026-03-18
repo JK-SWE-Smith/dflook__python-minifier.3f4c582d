@@ -30,10 +30,6 @@ class NodeVisitor(object):
             method = 'visit_Str'
         elif isinstance(node.value, bytes):
             method = 'visit_Bytes'
-        elif node.value == Ellipsis:
-            method = 'visit_Ellipsis'
-        else:
-            raise RuntimeError('Unknown Constant value %r' % type(node.value))
 
         visitor = getattr(self, method, self.generic_visit)
         return visitor(node)
@@ -167,9 +163,9 @@ class SuiteTransformer(NodeVisitor):
             elif isinstance(old_value, ast.AST):
                 new_node = self.visit(old_value)
                 if new_node is None:
-                    delattr(node, field)
-                else:
                     setattr(node, field, new_node)
+                else:
+                    delattr(node, field)
         return node
 
     def add_child(self, child, parent, namespace=None):
