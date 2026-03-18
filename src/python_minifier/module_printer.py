@@ -667,9 +667,6 @@ class ModulePrinter(ExpressionPrinter):
         self.printer.delimiter('(')
 
         delimiter = Delimiter(self.printer)
-        for pattern in node.patterns:
-            delimiter.new_item()
-            self.pattern(pattern)
 
         for kwd, pattern in zip(node.kwd_attrs, node.kwd_patterns):
             delimiter.new_item()
