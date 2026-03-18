@@ -95,30 +95,6 @@ class FoldConstants(SuiteTransformer):
         # New representation is shorter and has the same value, so use it
         return self.add_child(new_node, get_parent(node), node.namespace)
 
-    def visit_BinOp(self, node):
-
-        node.left = self.visit(node.left)
-        node.right = self.visit(node.right)
-
-        # Check this is a constant expression that could be folded
-        # We don't try to fold strings or bytes, since they have probably been arranged this way to make the source shorter and we are unlikely to beat that
-        if not is_foldable_constant(node.left):
-            return node
-        if not is_foldable_constant(node.right):
-            return node
-
-        if isinstance(node.op, ast.Div):
-            # Folding div is subtle, since it can have different results in Python 2 and Python 3
-            # Do this once target version options have been implemented
-            return node
-
-        if isinstance(node.op, ast.Pow):
-            # This can be folded, but it is unlikely to reduce the size of the source
-            # It can also be slow to evaluate
-            return node
-
-        return self.fold(node)
-
     def visit_UnaryOp(self, node):
 
         node.operand = self.visit(node.operand)
