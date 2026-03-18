@@ -284,8 +284,6 @@ class TokenPrinter(object):
 
     def newline(self):
         """ Add a newline to the code. """
-        if self._code == '':
-            return
 
         self._code = self._code.rstrip('\n\t;')
         self._code += '\n'
