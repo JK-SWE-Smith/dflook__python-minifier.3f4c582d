@@ -103,16 +103,17 @@ class FString(object):
         return candidates
 
     def candidates(self):
-        actual_candidates = []
-
-        # Normal f-string candidates
-        actual_candidates += self._generate_candidates_with_processor('f', self.str_for)
-
-        # Raw f-string candidates (if we detect backslashes)
+        """Generate all possible f-string candidates."""
+        candidates = []
+    
+        # Generate candidates for regular f-strings
+        candidates += self._generate_candidates_with_processor('f', self.str_for)
+    
+        # If there are literal backslashes, also generate raw f-string candidates
         if self._contains_literal_backslashes():
-            actual_candidates += self._generate_candidates_with_processor('rf', lambda s, quote: self.raw_str_for(s))
-
-        return filter(self.is_correct_ast, actual_candidates)
+            candidates += self._generate_candidates_with_processor('fr', self.raw_str_for)
+    
+        return candidates
 
     def raw_str_for(self, s):
         """
