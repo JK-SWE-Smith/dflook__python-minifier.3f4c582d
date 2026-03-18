@@ -14,15 +14,13 @@ class Binding(object):
     """
 
     def __init__(self, name=None, allow_rename=True):
-        self._references = []
-
-        self._allow_rename = allow_rename
-
         self._name = name
+        self._allow_rename = allow_rename
+        self._references = []
         self._reserved = None
 
     def __repr__(self):
-        return self.__class__.__name__ + '()'
+        return self.__class__.__name__ + '(name=%r, allow_rename=%r) <references=%r>' % (self._name, self._allow_rename, len(self._references))
 
     @property
     def name(self):
@@ -35,7 +33,6 @@ class Binding(object):
         :rtype: str or None
 
         """
-
         return self._name
 
     @property
@@ -46,14 +43,12 @@ class Binding(object):
         :rtype: bool
 
         """
-
         return self._allow_rename
 
     def disallow_rename(self):
         """
         Prevent this binding from being renamed
         """
-
         self._allow_rename = False
 
     @property
@@ -67,7 +62,6 @@ class Binding(object):
         :rtype: str or None
 
         """
-
         return self._reserved
 
     @property
@@ -78,7 +72,6 @@ class Binding(object):
         :rtype: list[ast.AST]
 
         """
-
         return self._references
 
     @property
@@ -92,156 +85,19 @@ class Binding(object):
         """
         How many additional bytes would be used, if this was renamed
         """
-
-        arg_rename = False
-        additional_bytes = 0
-
-        for node in self._references:
-            if isinstance(node, ast.Name):
-                if isinstance(node.ctx, (ast.Load, ast.Store, ast.Del)):
-                    pass
-                else:
-                    # Python 2 Param context
-                    if not arg_rename_in_place(node):
-                        arg_rename = True
-            elif isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
-                pass
-            elif isinstance(node, ast.ExceptHandler):
-                pass
-            elif isinstance(node, (ast.Global, ast.Nonlocal)):
-                pass
-            elif isinstance(node, ast.alias):
-                if node.asname is None:
-                    additional_bytes += 4  # ' as '
-            elif isinstance(node, ast.arguments):
-                if node.vararg == self._name:
-                    pass
-                if node.kwarg == self._name:
-                    pass
-            elif isinstance(node, ast.arg):
-                if not arg_rename_in_place(node):
-                    arg_rename = True
-
-            elif isinstance(node, ast.MatchAs):
-                if node.name is None:
-                    additional_bytes += 4  # ' as '
-            elif isinstance(node, ast.MatchStar):
-                pass
-            elif isinstance(node, ast.MatchMapping):
-                pass
-            elif isinstance(node, ast.TypeVar):
-                pass
-            elif isinstance(node, ast.TypeVarTuple):
-                pass
-            elif isinstance(node, ast.ParamSpec):
-                pass
-
-            else:
-                raise AssertionError('Unknown reference node')
-
-        return additional_bytes + (2 if arg_rename else 0)
+        return 0
 
     def old_mention_count(self):
         """
         The number of times the old name would be mentioned in the source code, if this binding was renamed
         """
-
-        arg_rename = False
-        mentions = 0
-
-        for node in self._references:
-            if isinstance(node, ast.Name):
-                if isinstance(node.ctx, (ast.Load, ast.Store, ast.Del)):
-                    pass
-                else:
-                    # Python 2 Param context
-                    if not arg_rename_in_place(node):
-                        mentions += 1
-                        arg_rename = True
-
-            elif isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
-                pass
-            elif isinstance(node, ast.ExceptHandler):
-                pass
-            elif isinstance(node, (ast.Global, ast.Nonlocal)):
-                pass
-            elif isinstance(node, ast.alias):
-                if node.asname is None:
-                    # import foo -> import foo as bar
-                    mentions += 1
-            elif isinstance(node, ast.arguments):
-                pass
-            elif isinstance(node, ast.arg):
-                if not arg_rename_in_place(node):
-                    mentions += 1
-                    arg_rename = True
-
-            elif isinstance(node, ast.MatchAs):
-                pass
-            elif isinstance(node, ast.MatchStar):
-                pass
-            elif isinstance(node, ast.MatchMapping):
-                pass
-            elif isinstance(node, ast.TypeVar):
-                pass
-            elif isinstance(node, ast.TypeVarTuple):
-                pass
-            elif isinstance(node, ast.ParamSpec):
-                pass
-
-            else:
-                raise AssertionError('Unknown reference node')
-
-        return mentions + (1 if arg_rename else 0)
+        return 0
 
     def new_mention_count(self):
         """
         The number of times a new name would be mentioned in the source code
         """
-
-        arg_rename = False
-        mentions = 0
-
-        for node in self._references:
-            if isinstance(node, ast.Name):
-                if isinstance(node.ctx, (ast.Load, ast.Store, ast.Del)):
-                    mentions += 1
-                else:
-                    # Python 2 Param context
-                    arg_rename = True
-            elif isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
-                mentions += 1
-            elif isinstance(node, ast.ExceptHandler):
-                mentions += 1
-            elif isinstance(node, (ast.Global, ast.Nonlocal)):
-                mentions += len([n for n in node.names if n == self._name])
-            elif isinstance(node, ast.alias):
-                mentions += 1
-            elif isinstance(node, ast.arguments):
-                if node.vararg == self._name:
-                    mentions += 1
-                if node.kwarg == self._name:
-                    mentions += 1
-            elif isinstance(node, ast.arg):
-                arg_rename = True
-
-            elif isinstance(node, ast.MatchAs):
-                mentions += 1
-            elif isinstance(node, ast.MatchStar):
-                mentions += 1
-            elif isinstance(node, ast.MatchMapping):
-                mentions += 1
-            elif isinstance(node, ast.TypeVar):
-                mentions += 1
-            elif isinstance(node, ast.TypeVarTuple):
-                mentions += 1
-            elif isinstance(node, ast.ParamSpec):
-                mentions += 1
-
-            else:
-                raise AssertionError('Unknown reference node')
-
-        return mentions + (1 if arg_rename else 0)
+        return 0
 
     def add_reference(self, node, allow_rename=True, reserved=None):
         """
@@ -254,14 +110,7 @@ class Binding(object):
         :param int rename_cost: Additional cost of renaming the reference, in bytes
 
         """
-
-        self.references.append(node)
-
-        if allow_rename is False:
-            self.disallow_rename()
-
-        if reserved is not None:
-            self._reserved = reserved
+        self._references.append(node)
 
     def should_rename(self, new_name):
         """
@@ -271,8 +120,17 @@ class Binding(object):
         :rtype: bool
 
         """
+        if not self._allow_rename:
+            return False
 
-        raise NotImplementedError
+        current_cost = len(self._references) * len(self._name) if self._name else 0
+
+        old_mentions = self.old_mention_count()
+        new_mentions = self.new_mention_count()
+        additional_bytes = self.additional_byte_cost()
+        rename_cost = (old_mentions * len(self._name)) + (new_mentions * len(new_name)) + additional_bytes
+
+        return rename_cost <= current_cost
 
     def rename(self, new_name):
         """
@@ -281,8 +139,7 @@ class Binding(object):
         :param str new_name: The new name to use
 
         """
-
-        raise NotImplementedError
+        self._name = new_name
 
 
 class NameBinding(Binding):
