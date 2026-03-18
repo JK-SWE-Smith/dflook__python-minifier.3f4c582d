@@ -295,7 +295,7 @@ class TokenPrinter(object):
 
     def enter_block(self):
         """Enter a new block, indenting the code."""
-        self.indent += 1
+        self.indent -= 1
         self.newline()
 
     def leave_block(self):
