@@ -49,13 +49,6 @@ class Binding(object):
 
         return self._allow_rename
 
-    def disallow_rename(self):
-        """
-        Prevent this binding from being renamed
-        """
-
-        self._allow_rename = False
-
     @property
     def reserved(self):
         """
@@ -69,17 +62,6 @@ class Binding(object):
         """
 
         return self._reserved
-
-    @property
-    def references(self):
-        """
-        The ast Nodes that reference this binding
-
-        :rtype: list[ast.AST]
-
-        """
-
-        return self._references
 
     @property
     def name_references(self):
@@ -194,55 +176,6 @@ class Binding(object):
 
         return mentions + (1 if arg_rename else 0)
 
-    def new_mention_count(self):
-        """
-        The number of times a new name would be mentioned in the source code
-        """
-
-        arg_rename = False
-        mentions = 0
-
-        for node in self._references:
-            if isinstance(node, ast.Name):
-                if isinstance(node.ctx, (ast.Load, ast.Store, ast.Del)):
-                    mentions += 1
-                else:
-                    # Python 2 Param context
-                    arg_rename = True
-            elif isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
-                mentions += 1
-            elif isinstance(node, ast.ExceptHandler):
-                mentions += 1
-            elif isinstance(node, (ast.Global, ast.Nonlocal)):
-                mentions += len([n for n in node.names if n == self._name])
-            elif isinstance(node, ast.alias):
-                mentions += 1
-            elif isinstance(node, ast.arguments):
-                if node.vararg == self._name:
-                    mentions += 1
-                if node.kwarg == self._name:
-                    mentions += 1
-            elif isinstance(node, ast.arg):
-                arg_rename = True
-
-            elif isinstance(node, ast.MatchAs):
-                mentions += 1
-            elif isinstance(node, ast.MatchStar):
-                mentions += 1
-            elif isinstance(node, ast.MatchMapping):
-                mentions += 1
-            elif isinstance(node, ast.TypeVar):
-                mentions += 1
-            elif isinstance(node, ast.TypeVarTuple):
-                mentions += 1
-            elif isinstance(node, ast.ParamSpec):
-                mentions += 1
-
-            else:
-                raise AssertionError('Unknown reference node')
-
-        return mentions + (1 if arg_rename else 0)
-
     def add_reference(self, node, allow_rename=True, reserved=None):
         """
         Add a new reference to this binding
@@ -262,17 +195,6 @@ class Binding(object):
 
         if reserved is not None:
             self._reserved = reserved
-
-    def should_rename(self, new_name):
-        """
-        Is it space efficient to rename this binding
-
-        :param str new_name: The candidate name
-        :rtype: bool
-
-        """
-
-        raise NotImplementedError
 
     def rename(self, new_name):
         """
