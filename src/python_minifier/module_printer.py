@@ -268,15 +268,6 @@ class ModulePrinter(ExpressionPrinter):
 
         self.printer.end_statement()
 
-    def visit_alias(self, node):
-        assert isinstance(node, ast.alias)
-
-        self.printer.identifier(node.name)
-
-        if node.asname:
-            self.printer.keyword('as')
-            self.printer.identifier(node.asname)
-
     def visit_Global(self, node):
         assert isinstance(node, ast.Global)
 
@@ -384,10 +375,6 @@ class ModulePrinter(ExpressionPrinter):
             self.printer.keyword('finally')
             self.printer.delimiter(':')
             self._suite(node.finalbody)
-
-    def visit_TryStar(self, node):
-        assert isinstance(node, ast.TryStar)
-        self.visit_Try(node, star=True)
 
     def visit_TryFinally(self, node):
         assert isinstance(node, ast.TryFinally)
@@ -616,30 +603,6 @@ class ModulePrinter(ExpressionPrinter):
 
         self.printer.identifier(repr(node.value))
 
-    def visit_MatchStar(self, node):
-        assert isinstance(node, ast.MatchStar)
-
-        self.printer.operator('*')
-
-        if node.name is None:
-            self.printer.identifier('_')
-        else:
-            self.printer.identifier(node.name)
-
-    def visit_MatchSequence(self, node, omit_brackets=False):
-        assert isinstance(node, ast.MatchSequence)
-
-        if len(node.patterns) < 2 or not omit_brackets:
-            self.printer.delimiter('[')
-
-        delimiter = Delimiter(self.printer)
-        for pattern in node.patterns:
-            delimiter.new_item()
-            self.pattern(pattern)
-
-        if len(node.patterns) < 2 or not omit_brackets:
-            self.printer.delimiter(']')
-
     def visit_MatchMapping(self, node):
         self.printer.delimiter('{')
 
@@ -780,16 +743,6 @@ class ModulePrinter(ExpressionPrinter):
         if hasattr(node, 'default_value') and node.default_value is not None:
             self.printer.delimiter('=')
             self._expression(node.default_value)
-
-    # endregion
-
-    def visit_Module(self, node):
-        if hasattr(node, 'docstring') and node.docstring is not None:
-            # Python 3.6 added a docstring field! Really useful for every use case except this one...
-            # Put the docstring back into the body
-            self._suite_body([ast.Expr(value=ast.Str(s=node.docstring))] + node.body)
-        else:
-            self._suite_body(node.body)
 
     def _suite(self, node_list):
 
