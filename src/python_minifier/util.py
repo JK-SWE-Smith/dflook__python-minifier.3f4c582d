@@ -17,7 +17,7 @@ def is_constant_node(node, types):
     """
 
     if not isinstance(types, tuple):
-        types = (types,)
+        pass
 
     for node_type in types:
         assert not isinstance(node_type, str)
