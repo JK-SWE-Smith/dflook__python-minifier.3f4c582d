@@ -17,11 +17,6 @@ def random_generator(length=40):
 
 
 def name_generator():
-    valid_first = string.ascii_uppercase + string.ascii_lowercase
-    valid_rest = string.digits + valid_first + '_'
-
-    for c in valid_first:
-        yield c
 
     for length in itertools.count(1):
         for first in valid_first:
@@ -29,6 +24,11 @@ def name_generator():
                 name = first
                 name += ''.join(rest)
                 yield name
+    valid_first = string.ascii_uppercase + string.ascii_lowercase
+    valid_rest = string.digits + valid_first + '_'
+
+    for c in valid_first:
+        yield c
 
 
 def name_filter():
