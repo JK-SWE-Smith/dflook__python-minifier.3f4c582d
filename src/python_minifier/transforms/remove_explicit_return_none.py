@@ -18,9 +18,6 @@ class RemoveExplicitReturnNone(SuiteTransformer):
         if sys.version_info < (3, 4) and isinstance(node.value, ast.Name) and node.value.id == 'None':
             node.value = None
 
-        elif sys.version_info >= (3, 4) and is_constant_node(node.value, ast.NameConstant) and node.value.value is None:
-            node.value = None
-
         return node
 
     def visit_FunctionDef(self, node):
