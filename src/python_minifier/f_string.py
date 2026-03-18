@@ -369,15 +369,12 @@ class Str(object):
                 raise ValueError(
                     'Impossible to represent newline character in f-string expression part without a long quote'
                 )
-
-        candidates = []
         for start_quote in self.allowed_quotes:
             self.current_quote = start_quote
             s = ''
             for literal in self._literals():
                 if s and s[-1] == literal[0]:
                     s += ' '
-                s += literal
 
             if eval(s) == self._s:
                 candidates.append(s)
