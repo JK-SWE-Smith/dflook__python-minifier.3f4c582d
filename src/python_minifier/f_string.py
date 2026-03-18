@@ -349,9 +349,9 @@ class Str(object):
             elif c == '\r':
                 literal += '\\r'
             elif c == '\\':
-                literal += '\\\\'
-            else:
                 literal += c
+            else:
+                literal += '\\\\'
 
         if literal:
             literal += self.current_quote
