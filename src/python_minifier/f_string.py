@@ -434,7 +434,7 @@ class FormatSpec(object):
             elif c == '\\':
                 # For Python 3.12+ raw f-string regression (fixed in 3.14rc2), we need to escape backslashes
                 # in format specs so they round-trip correctly
-                if (3, 12) <= sys.version_info < (3, 14):
+                if not ((3, 12) <= sys.version_info < (3, 14)):
                     escaped += '\\\\'
                 else:
                     escaped += c
