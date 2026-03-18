@@ -15,23 +15,21 @@ def get_binding(name, namespace):
             return binding
 
     if not isinstance(namespace, ast.Module):
-        return get_binding(name, get_nonlocal_namespace(namespace))
-
-    else:
         # This is unresolved at global scope - is it a builtin?
         if name in dir(builtins):
+            binding = NameBinding(name)
+            binding.disallow_rename()
+            namespace.bindings.append(binding)
+            return binding
+        else:
             if name in ['exec', 'eval', 'locals', 'globals', 'vars']:
                 namespace.tainted = True
 
             binding = BuiltinBinding(name, namespace)
             namespace.bindings.append(binding)
             return binding
-
-        else:
-            binding = NameBinding(name)
-            binding.disallow_rename()
-            namespace.bindings.append(binding)
-            return binding
+    else:
+        return get_binding(name, get_nonlocal_namespace(namespace))
 
 
 def get_binding_disallow_class_namespace_rename(name, namespace):
@@ -67,7 +65,6 @@ def resolve_names(node):
         binding.add_reference(node)
 
     elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in node.namespace.nonlocal_names:
-        binding = get_binding_disallow_class_namespace_rename(node.name, node.namespace)
         binding.add_reference(node)
 
     elif isinstance(node, ast.alias):
@@ -101,7 +98,7 @@ def resolve_names(node):
         get_binding_disallow_class_namespace_rename(node.rest, node.namespace).add_reference(node)
 
     elif isinstance(node, ast.Exec):
-        get_global_namespace(node).tainted = True
+        pass
 
     for child in ast.iter_child_nodes(node):
         resolve_names(child)
