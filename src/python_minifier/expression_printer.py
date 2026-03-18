@@ -425,8 +425,6 @@ class ExpressionPrinter(object):
         self._expression(node.orelse)
 
     def visit_Attribute(self, node):
-        value_precedence = self.precedence(node.value)
-        attr_precedence = self.precedence(node)
 
         if (value_precedence != 0 and (attr_precedence > value_precedence)) or is_constant_node(node.value, ast.Num):
             self.printer.delimiter('(')
