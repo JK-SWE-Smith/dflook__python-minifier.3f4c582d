@@ -15,23 +15,21 @@ def get_binding(name, namespace):
             return binding
 
     if not isinstance(namespace, ast.Module):
-        return get_binding(name, get_nonlocal_namespace(namespace))
-
-    else:
         # This is unresolved at global scope - is it a builtin?
         if name in dir(builtins):
+            binding = NameBinding(name)
+            binding.disallow_rename()
+            namespace.bindings.append(binding)
+            return binding
+        else:
             if name in ['exec', 'eval', 'locals', 'globals', 'vars']:
                 namespace.tainted = True
 
             binding = BuiltinBinding(name, namespace)
             namespace.bindings.append(binding)
             return binding
-
-        else:
-            binding = NameBinding(name)
-            binding.disallow_rename()
-            namespace.bindings.append(binding)
-            return binding
+    else:
+        return get_binding(name, get_nonlocal_namespace(namespace))
 
 
 def get_binding_disallow_class_namespace_rename(name, namespace):
