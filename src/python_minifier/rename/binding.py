@@ -149,49 +149,6 @@ class Binding(object):
         arg_rename = False
         mentions = 0
 
-        for node in self._references:
-            if isinstance(node, ast.Name):
-                if isinstance(node.ctx, (ast.Load, ast.Store, ast.Del)):
-                    pass
-                else:
-                    # Python 2 Param context
-                    if not arg_rename_in_place(node):
-                        mentions += 1
-                        arg_rename = True
-
-            elif isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
-                pass
-            elif isinstance(node, ast.ExceptHandler):
-                pass
-            elif isinstance(node, (ast.Global, ast.Nonlocal)):
-                pass
-            elif isinstance(node, ast.alias):
-                if node.asname is None:
-                    # import foo -> import foo as bar
-                    mentions += 1
-            elif isinstance(node, ast.arguments):
-                pass
-            elif isinstance(node, ast.arg):
-                if not arg_rename_in_place(node):
-                    mentions += 1
-                    arg_rename = True
-
-            elif isinstance(node, ast.MatchAs):
-                pass
-            elif isinstance(node, ast.MatchStar):
-                pass
-            elif isinstance(node, ast.MatchMapping):
-                pass
-            elif isinstance(node, ast.TypeVar):
-                pass
-            elif isinstance(node, ast.TypeVarTuple):
-                pass
-            elif isinstance(node, ast.ParamSpec):
-                pass
-
-            else:
-                raise AssertionError('Unknown reference node')
-
         return mentions + (1 if arg_rename else 0)
 
     def new_mention_count(self):
@@ -346,80 +303,7 @@ class NameBinding(Binding):
         for node in self.references:
 
             if isinstance(node, ast.Name):
-
-                if isinstance(node.ctx, (ast.Load, ast.Store, ast.Del)):
-                    node.id = new_name
-                else:
-                    # Python 2 Param context
-
-                    if arg_rename_in_place(node):
-                        node.id = new_name
-
-                    else:
-                        if func_namespace_binding is None:
-                            func_namespace_binding = node.namespace
-                        else:
-                            assert func_namespace_binding is node.namespace
-
-            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                node.name = new_name
-            elif isinstance(node, ast.ClassDef):
-                node.name = new_name
-            elif isinstance(node, ast.alias):
-                if new_name == node.name:
-                    node.asname = None
-                else:
-                    node.asname = new_name
-            elif isinstance(node, ast.arg):
-
-                if arg_rename_in_place(node):
-                    node.arg = new_name
-
-                else:
-                    if func_namespace_binding is None:
-                        func_namespace_binding = node.namespace
-                    else:
-                        assert func_namespace_binding is node.namespace
-
-            elif isinstance(node, ast.ExceptHandler):
-                node.name = new_name
-            elif isinstance(node, (ast.Global, ast.Nonlocal)):
-                node.names = [new_name if n == self._name else n for n in node.names]
-            elif isinstance(node, ast.arguments):
-
-                rename_vararg = (node.vararg == self._name) and not getattr(node, 'vararg_renamed', False)
-                rename_kwarg = (node.kwarg == self._name) and not getattr(node, 'kwarg_renamed', False)
-
-                if rename_vararg:
-                    node.vararg = new_name
-                    node.vararg_renamed = True
-                if rename_kwarg:
-                    node.kwarg = new_name
-                    node.kwarg_renamed = True
-
-            elif isinstance(node, ast.MatchAs):
-                node.name = new_name
-            elif isinstance(node, ast.MatchStar):
-                node.name = new_name
-            elif isinstance(node, ast.MatchMapping):
-                node.rest = new_name
-            elif isinstance(node, ast.TypeVar):
-                node.name = new_name
-            elif isinstance(node, ast.TypeVarTuple):
-                node.name = new_name
-            elif isinstance(node, ast.ParamSpec):
-                node.name = new_name
-
-        if func_namespace_binding is not None:
-            func_namespace_binding.body = list(
-                insert(
-                    func_namespace_binding.body,
-                    ast.Assign(
-                        targets=[ast.Name(id=new_name, ctx=ast.Store())],
-                        value=ast.Name(id=self._name, ctx=ast.Load()),
-                    ),
-                )
-            )
+                pass
 
         self._name = new_name
 
