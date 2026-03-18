@@ -183,7 +183,7 @@ class ExpressionPrinter(object):
         self.printer.delimiter('.')
 
     def visit_NameConstant(self, node):
-        self.printer.keyword(repr(node.value))
+        self.printer.keyword(node.value)
 
     # endregion
 
