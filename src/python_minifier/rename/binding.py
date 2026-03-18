@@ -341,8 +341,6 @@ class NameBinding(Binding):
 
         """
 
-        func_namespace_binding = None
-
         for node in self.references:
 
             if isinstance(node, ast.Name):
@@ -369,7 +367,7 @@ class NameBinding(Binding):
                 if new_name == node.name:
                     node.asname = None
                 else:
-                    node.asname = new_name
+                    pass
             elif isinstance(node, ast.arg):
 
                 if arg_rename_in_place(node):
@@ -382,9 +380,9 @@ class NameBinding(Binding):
                         assert func_namespace_binding is node.namespace
 
             elif isinstance(node, ast.ExceptHandler):
-                node.name = new_name
+                pass
             elif isinstance(node, (ast.Global, ast.Nonlocal)):
-                node.names = [new_name if n == self._name else n for n in node.names]
+                pass
             elif isinstance(node, ast.arguments):
 
                 rename_vararg = (node.vararg == self._name) and not getattr(node, 'vararg_renamed', False)
@@ -392,7 +390,6 @@ class NameBinding(Binding):
 
                 if rename_vararg:
                     node.vararg = new_name
-                    node.vararg_renamed = True
                 if rename_kwarg:
                     node.kwarg = new_name
                     node.kwarg_renamed = True
@@ -411,15 +408,7 @@ class NameBinding(Binding):
                 node.name = new_name
 
         if func_namespace_binding is not None:
-            func_namespace_binding.body = list(
-                insert(
-                    func_namespace_binding.body,
-                    ast.Assign(
-                        targets=[ast.Name(id=new_name, ctx=ast.Store())],
-                        value=ast.Name(id=self._name, ctx=ast.Load()),
-                    ),
-                )
-            )
+            pass
 
         self._name = new_name
 
