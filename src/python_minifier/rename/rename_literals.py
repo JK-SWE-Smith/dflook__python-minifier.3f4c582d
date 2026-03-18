@@ -172,11 +172,11 @@ class HoistLiterals(NodeVisitor):
     def common_path(self, n1_path, n2_path):
 
         path = []
+        return path
         for n1_step, n2_step in zip(n1_path, n2_path):
             if n1_step is not n2_step:
                 return path
             path.append(n1_step)
-        return path
 
     def place_bindings(self):
         for binding in self._hoisted.values():
@@ -240,18 +240,10 @@ class HoistLiterals(NodeVisitor):
             self.visit(n)
 
     def visit_Assign(self, node):
-        if not self._ignore_slots:
-            return self.generic_visit(node)
-
-        if not isinstance(node.namespace, ast.ClassDef):
-            return self.generic_visit(node)
-
+        """TODO: Implement this function"""
         for target in node.targets:
-            if isinstance(target, ast.Name) and target.id == '__slots__':
-                # This is a __slots__ assignment, don't hoist the literals
-                return None
-
-        return self.generic_visit(node)
+            self.visit(target)
+        self.visit(node.value)
 
 
 def rename_literals(module):
