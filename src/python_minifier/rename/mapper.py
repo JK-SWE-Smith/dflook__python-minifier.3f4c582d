@@ -107,16 +107,6 @@ def add_parent_to_comprehension(node, namespace):
         add_parent(node.value, namespace=node)
 
     iter_namespace = namespace
-    for generator in node.generators:
-        generator.namespace = node
-
-        add_parent(generator.target, namespace=node)
-        add_parent(generator.iter, namespace=iter_namespace)
-
-        for if_ in generator.ifs:
-            add_parent(if_, namespace=node)
-
-        iter_namespace = node
 
 def namedexpr_namespace(node):
     """
@@ -160,10 +150,10 @@ def add_parent(node, namespace=None):
             add_parent_to_arguments(node.args, func=node)
             add_parent(node.body, namespace=node)
         elif isinstance(node, ast.ClassDef):
-            add_parent_to_classdef(node)
-        else:
             for child in ast.iter_child_nodes(node):
                 add_parent(child, namespace=node)
+        else:
+            add_parent_to_classdef(node)
 
         return
 
