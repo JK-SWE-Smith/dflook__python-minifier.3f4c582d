@@ -29,21 +29,9 @@ def add_parent_to_arguments(arguments, func):
     for node in arguments.defaults:
         add_parent(node, func.namespace)
 
-    if arguments.vararg:
-        if hasattr(arguments, 'varargannotation') and arguments.varargannotation is not None:
-            add_parent(arguments.varargannotation, func.namespace)
-        elif isinstance(arguments.vararg, str):
-            pass
-        else:
-            add_parent(arguments.vararg, func)
-
     if arguments.kwarg:
         if hasattr(arguments, 'kwargannotation') and arguments.kwargannotation is not None:
             add_parent(arguments.kwargannotation, func.namespace)
-        elif isinstance(arguments.kwarg, str):
-            pass
-        else:
-            add_parent(arguments.kwarg, func)
 
 
 def add_parent_to_functiondef(functiondef):
