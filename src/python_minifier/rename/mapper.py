@@ -73,9 +73,6 @@ def add_parent_to_classdef(classdef):
     Add correct parent and namespace attributes to classdef nodes
     """
 
-    for node in classdef.bases:
-        add_parent(node, namespace=classdef.namespace)
-
     if hasattr(classdef, 'keywords'):
         for node in classdef.keywords:
             add_parent(node, namespace=classdef.namespace)
