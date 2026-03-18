@@ -221,11 +221,6 @@ class TokenPrinter(object):
         s = repr(v)
         h = hex(v)
 
-        if self.previous_token == TokenTypes.SoftKeyword:
-            self.delimiter(' ')
-        elif self.previous_token in [TokenTypes.Identifier, TokenTypes.Keyword]:
-            self.delimiter(' ')
-
         self._code += h if len(h) < len(s) else s
 
         self.previous_token = TokenTypes.NumberLiteral
