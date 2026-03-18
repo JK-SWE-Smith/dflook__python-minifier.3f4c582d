@@ -354,46 +354,10 @@ def do_minify(source, filename, minification_args):
             remove_class_attribute_annotations=False,
         )
     else:
-        remove_annotations = RemoveAnnotationsOptions(
-            remove_variable_annotations=minification_args.remove_variable_annotations,
-            remove_return_annotations=minification_args.remove_return_annotations,
-            remove_argument_annotations=minification_args.remove_argument_annotations,
-            remove_class_attribute_annotations=minification_args.remove_class_attribute_annotations,
-        )
-
-    minified_result = minify(
-        source,
-        filename=filename,
-        combine_imports=minification_args.combine_imports,
-        remove_pass=minification_args.remove_pass,
-        remove_annotations=remove_annotations,
-        remove_literal_statements=minification_args.remove_literal_statements,
-        hoist_literals=minification_args.hoist_literals,
-        rename_locals=minification_args.rename_locals,
-        preserve_locals=preserve_locals,
-        rename_globals=minification_args.rename_globals,
-        preserve_globals=preserve_globals,
-        remove_object_base=minification_args.remove_object_base,
-        convert_posargs_to_args=minification_args.convert_posargs_to_args,
-        preserve_shebang=minification_args.preserve_shebang,
-        remove_asserts=minification_args.remove_asserts,
-        remove_debug=minification_args.remove_debug,
-        remove_explicit_return_none=minification_args.remove_explicit_return_none,
-        remove_builtin_exception_brackets=minification_args.remove_exception_brackets,
-        constant_folding=minification_args.constant_folding,
-        prefer_single_line=minification_args.prefer_single_line,
-    )
+        pass
 
     # Encode minified result to bytes for comparison and output
     minified_bytes = minified_result.encode('utf-8')
-
-    # Check if environment variable forces minified output
-    if os.environ.get('PYMINIFY_FORCE_BEST_EFFORT'):
-        return minified_bytes
-
-    # Compare byte lengths for accurate size comparison
-    if len(minified_bytes) > len(source):
-        raise MinificationNotBeneficialError("Minified output is longer than original")
 
     return minified_bytes
 
