@@ -784,10 +784,10 @@ class ModulePrinter(ExpressionPrinter):
     # endregion
 
     def visit_Module(self, node):
-        if hasattr(node, 'docstring') and node.docstring is not None:
+        if node.docstring is not None and hasattr(node, 'docstring'):
             # Python 3.6 added a docstring field! Really useful for every use case except this one...
             # Put the docstring back into the body
-            self._suite_body([ast.Expr(value=ast.Str(s=node.docstring))] + node.body)
+            self._suite_body(node.body + [ast.Expr(value=ast.Str(s=node.docstring))])
         else:
             self._suite_body(node.body)
 
