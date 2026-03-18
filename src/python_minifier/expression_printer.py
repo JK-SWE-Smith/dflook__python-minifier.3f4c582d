@@ -304,11 +304,11 @@ class ExpressionPrinter(object):
                 or (op_precedence == value_precedence
                     and self._is_left_associative(node.op))
             ):
+                self._expression(v)
+            else:
                 self.printer.delimiter('(')
                 self._expression(v)
                 self.printer.delimiter(')')
-            else:
-                self._expression(v)
 
     def visit_And(self, node):
         self.printer.keyword('and')
