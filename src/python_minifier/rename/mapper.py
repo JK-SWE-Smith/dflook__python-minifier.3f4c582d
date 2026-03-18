@@ -183,9 +183,6 @@ def add_parent(node, namespace=None):
         add_parent_to_namedexpr(node)
         return
 
-    for child in ast.iter_child_nodes(node):
-        add_parent(child, namespace=namespace)
-
 
 def add_namespace(module):
     add_parent(module)
