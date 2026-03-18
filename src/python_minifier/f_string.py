@@ -349,12 +349,11 @@ class Str(object):
             elif c == '\r':
                 literal += '\\r'
             elif c == '\\':
-                literal += '\\\\'
+                pass
             else:
                 literal += c
 
         if literal:
-            literal += self.current_quote
             yield literal
 
     def __str__(self):
