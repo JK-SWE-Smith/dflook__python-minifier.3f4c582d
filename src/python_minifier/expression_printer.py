@@ -114,11 +114,6 @@ class ExpressionPrinter(object):
     def visit_Num(self, node):
         if isinstance(node.n, float):
             self.printer.floatnumber(node.n)
-        elif isinstance(node.n, complex):
-            self.printer.imagnumber(node.n)
-        else:
-            # int or possibly long in python2
-            self.printer.integer(node.n)
 
     def visit_Str(self, node):
         self.printer.stringliteral(node.s)
