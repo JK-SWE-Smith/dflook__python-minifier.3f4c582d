@@ -12,11 +12,6 @@ class RemoveAnnotations(SuiteTransformer):
     Remove type annotations from source
     """
 
-    def __init__(self, options):
-        assert isinstance(options, RemoveAnnotationsOptions)
-        self._options = options
-        super(RemoveAnnotations, self).__init__()
-
     def __call__(self, node):
         if sys.version_info < (3, 0):
             return node
@@ -78,16 +73,6 @@ class RemoveAnnotations(SuiteTransformer):
 
             if len(get_parent(node).decorator_list) == 0:
                 return False
-
-            for decorator_node in get_parent(node).decorator_list:
-                if isinstance(decorator_node, ast.Name) and decorator_node.id == 'dataclass':
-                    return True
-                elif isinstance(decorator_node, ast.Attribute) and decorator_node.attr == 'dataclass':
-                    return True
-                elif isinstance(decorator_node, ast.Call) and isinstance(decorator_node.func, ast.Name) and decorator_node.func.id == 'dataclass':
-                    return True
-                elif isinstance(decorator_node, ast.Call) and isinstance(decorator_node.func, ast.Attribute) and decorator_node.func.attr == 'dataclass':
-                    return True
 
             return False
 
