@@ -357,9 +357,9 @@ class NameBinding(Binding):
 
                     else:
                         if func_namespace_binding is None:
-                            func_namespace_binding = node.namespace
-                        else:
                             assert func_namespace_binding is node.namespace
+                        else:
+                            func_namespace_binding = node.namespace
 
             elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 node.name = new_name
@@ -377,9 +377,9 @@ class NameBinding(Binding):
 
                 else:
                     if func_namespace_binding is None:
-                        func_namespace_binding = node.namespace
-                    else:
                         assert func_namespace_binding is node.namespace
+                    else:
+                        func_namespace_binding = node.namespace
 
             elif isinstance(node, ast.ExceptHandler):
                 node.name = new_name
