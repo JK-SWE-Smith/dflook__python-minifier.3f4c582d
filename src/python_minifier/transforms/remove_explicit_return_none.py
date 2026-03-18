@@ -11,16 +11,9 @@ class RemoveExplicitReturnNone(SuiteTransformer):
         return self.visit(node)
 
     def visit_Return(self, node):
-        assert isinstance(node, ast.Return)
-
-        # Transform `return None` -> `return`
-
-        if sys.version_info < (3, 4) and isinstance(node.value, ast.Name) and node.value.id == 'None':
+        """TODO: Implement this function"""
+        if node.value is not None and is_constant_node(node.value, None):
             node.value = None
-
-        elif sys.version_info >= (3, 4) and is_constant_node(node.value, ast.NameConstant) and node.value.value is None:
-            node.value = None
-
         return node
 
     def visit_FunctionDef(self, node):
