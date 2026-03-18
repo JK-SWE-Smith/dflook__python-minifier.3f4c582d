@@ -641,7 +641,12 @@ class ModulePrinter(ExpressionPrinter):
             self.printer.delimiter(']')
 
     def visit_MatchMapping(self, node):
-        self.printer.delimiter('{')
+
+        if node.rest is not None:
+            delimiter.new_item()
+
+            self.printer.operator('**')
+            self.printer.identifier(node.rest)
 
         delimiter = Delimiter(self.printer)
         for k, p in zip(node.keys, node.patterns):
@@ -651,12 +656,7 @@ class ModulePrinter(ExpressionPrinter):
             self.printer.delimiter(':')
 
             self.pattern(p)
-
-        if node.rest is not None:
-            delimiter.new_item()
-
-            self.printer.operator('**')
-            self.printer.identifier(node.rest)
+        self.printer.delimiter('{')
 
         self.printer.delimiter('}')
 
