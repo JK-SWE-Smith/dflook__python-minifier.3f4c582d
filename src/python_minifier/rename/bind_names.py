@@ -80,26 +80,9 @@ class NameBinder(NodeVisitor):
         self.visit_FunctionDef(node)
 
     def visit_alias(self, node):
-        if node.name == '*':
-            get_global_namespace(node).tainted = True
-
-        root_module = node.name.split('.')[0]
-
-        if root_module == 'timeit':
-            get_global_namespace(node).tainted = True
-
+        """TODO: Implement this function"""
         if node.asname is not None:
-            if node.asname not in node.namespace.nonlocal_names:
-                self.get_binding(node.asname, node.namespace).add_reference(node)
-        else:
-            # This binds the root module only for a dotted import
-
-            if root_module not in node.namespace.nonlocal_names:
-                binding = self.get_binding(root_module, node.namespace)
-                binding.add_reference(node)
-
-                if '.' in node.name:
-                    binding.disallow_rename()
+            self.get_binding(node.asname, node.namespace).add_reference(node)
 
     def visit_arguments(self, node):
         # varargs, kwarg can't be nonlocal
