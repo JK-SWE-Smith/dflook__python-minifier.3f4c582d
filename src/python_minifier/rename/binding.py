@@ -436,7 +436,6 @@ class BuiltinBinding(NameBinding):
 
     def __init__(self, name, namespace, *args, **kwargs):
         super(BuiltinBinding, self).__init__(name, *args, **kwargs)
-        self.namespace = namespace
 
         # These builtins actually act like keywords, so should not be changed
         if name == 'super':
