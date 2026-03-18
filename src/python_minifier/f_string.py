@@ -73,7 +73,11 @@ class FString(object):
 
             for v in self.node.values:
                 if is_constant_node(v, ast.Str):
-                    # Could this be used as a debug specifier?
+                    try:
+                        quote_candidates = [x + str_processor(v.s, quote) for x in quote_candidates]
+                    except Exception:
+                        continue
+
                     if len(quote_candidates) < 10:
                         debug_specifier = re.match(r'.*=\s*$', v.s)
                         if debug_specifier:
@@ -81,11 +85,6 @@ class FString(object):
                                 debug_specifier_candidates = [x + '{' + v.s for x in quote_candidates]
                             except Exception:
                                 continue
-
-                    try:
-                        quote_candidates = [x + str_processor(v.s, quote) for x in quote_candidates]
-                    except Exception:
-                        continue
                 elif isinstance(v, ast.FormattedValue):
                     try:
                         completed = self.complete_debug_specifier(debug_specifier_candidates, v)
