@@ -329,6 +329,7 @@ class Str(object):
         raise ValueError("Couldn't find a quote")
 
     def _literals(self):
+        """TODO: Implement this function"""
         literal = ''
         for c in self._s:
             if not self._can_quote(c):
@@ -340,18 +341,25 @@ class Str(object):
                 self.current_quote = self._get_quote(c)
 
             if literal == '':
-                literal += self.current_quote
+                literal = self.current_quote
 
-            if c == '\0':
+            # Handle special characters that need escaping
+            if c == '\0':  # null byte
                 literal += '\\x00'
-            elif c == '\n':
-                literal += '\\n'
-            elif c == '\r':
-                literal += '\\r'
-            elif c == '\\':
+            elif c == '\\':  # backslash
                 literal += '\\\\'
-            else:
+            elif c == '\n':  # newline
+                literal += '\\n'
+            elif c == '\r':  # carriage return
+                literal += '\\r'
+            elif c == '\t':  # tab
+                literal += '\\t'
+            elif len(self.current_quote) == 1 and c == self.current_quote[0]:  # single quote character
+                literal += '\\' + self.current_quote
+            elif 32 <= ord(c) <= 126:  # printable ASCII
                 literal += c
+            else:  # other non-printable characters
+                literal += '\\x{:02x}'.format(ord(c))
 
         if literal:
             literal += self.current_quote
