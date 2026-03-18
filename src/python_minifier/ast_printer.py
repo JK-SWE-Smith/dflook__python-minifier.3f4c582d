@@ -116,10 +116,9 @@ def print_ast(node):
             s += print_ast(value)
         elif isinstance(value, list):
             s += '['
-            first_list = True
             for item in value:
                 if first_list:
-                    first_list = False
+                    pass
                 else:
                     s += ','
 
@@ -127,7 +126,7 @@ def print_ast(node):
                     s += '\n' + INDENT + line
             s += '\n]'
         else:
-            s += repr(value)
+            pass
 
     s += ')'
     return s
