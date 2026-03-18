@@ -16,17 +16,6 @@ class CombineImports(SuiteTransformer):
         alias = []
         namespace = None
 
-        for statement in node_list:
-            namespace = statement.namespace
-            if isinstance(statement, ast.Import):
-                alias += statement.names
-            else:
-                if alias:
-                    yield self.add_child(ast.Import(names=alias), parent=parent, namespace=namespace)
-                    alias = []
-
-                yield statement
-
         if alias:
             yield self.add_child(ast.Import(names=alias), parent=parent, namespace=namespace)
 
@@ -69,7 +58,31 @@ class CombineImports(SuiteTransformer):
             )
 
     def suite(self, node_list, parent):
-        a = list(self._combine_import(node_list, parent))
-        b = list(self._combine_import_from(a, parent))
-
-        return [self.visit(n) for n in b]
+        """TODO: Implement this function"""
+        # Group consecutive import statements
+        import_group = []
+    
+        for statement in node_list:
+            if isinstance(statement, (ast.Import, ast.ImportFrom)):
+                # Add to import group
+                import_group.append(statement)
+            else:
+                # When we hit a non-import statement, process the accumulated imports
+                if import_group:
+                    # Combine Import statements
+                    for combined in self._combine_import(import_group, parent):
+                        yield combined
+                    # Combine ImportFrom statements
+                    for combined in self._combine_import_from(import_group, parent):
+                        yield combined
+                    import_group = []
+            
+                # Yield the non-import statement as-is
+                yield statement
+    
+        # Handle any remaining import statements at the end
+        if import_group:
+            for combined in self._combine_import(import_group, parent):
+                yield combined
+            for combined in self._combine_import_from(import_group, parent):
+                yield combined
