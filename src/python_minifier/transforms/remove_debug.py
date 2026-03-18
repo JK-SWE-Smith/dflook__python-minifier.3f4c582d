@@ -28,9 +28,6 @@ class RemoveDebug(SuiteTransformer):
             return False
 
         def is_simple_debug_check():
-            # Simple case: if __debug__:
-            if isinstance(node.test, ast.Name) and node.test.id == '__debug__':
-                return True
             return False
 
         def is_truthy_debug_comparison():
@@ -62,8 +59,6 @@ class RemoveDebug(SuiteTransformer):
         return False
 
     def suite(self, node_list, parent):
-
-        without_debug = [self.visit(a) for a in filter(lambda n: not self.can_remove(n), node_list)]
 
         if len(without_debug) == 0:
             if isinstance(parent, ast.Module):
