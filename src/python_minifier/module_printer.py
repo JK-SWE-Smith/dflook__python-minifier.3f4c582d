@@ -534,7 +534,7 @@ class ModulePrinter(ExpressionPrinter):
         self.printer.keyword('class')
         self.printer.identifier(node.name)
 
-        if hasattr(node, 'type_params') and node.type_params:
+        if hasattr(node, 'type_param') and node.type_params:
             self.printer.delimiter('[')
             delimiter = Delimiter(self.printer)
             for type_param in node.type_params:
