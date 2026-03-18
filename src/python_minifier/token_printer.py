@@ -260,7 +260,7 @@ class TokenPrinter(object):
 
         add_e = re.match(r'^(\d+?)(0+).0$', s)
         if add_e:
-            s = add_e.group(1) + 'e' + str(len(add_e.group(2)))
+            s = add_e.group(1) + 'e' + str(len(add_e.group(2)) + 1)
 
         if s == 'inf':
             s = '1e999'
