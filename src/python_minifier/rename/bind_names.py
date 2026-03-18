@@ -12,12 +12,6 @@ class NameBinder(NodeVisitor):
     The NameBinding is added to the bindings dictionary in the namespace node the name is local to.
     """
 
-    def __call__(self, module):
-        assert isinstance(module, ast.Module)
-        module.tainted = False
-        module.preserved = set()
-        return self.visit(module)
-
     def get_binding(self, name, namespace):
         if name in namespace.global_names and not isinstance(namespace, ast.Module):
             return self.get_binding(name, get_global_namespace(namespace))
@@ -44,27 +38,6 @@ class NameBinder(NodeVisitor):
             binding.disallow_rename()
 
         return binding
-
-    def visit_Name(self, node):
-        if node.id in node.namespace.nonlocal_names:
-            # A nonlocal name does not create a binding.
-            # We will resolve the binding later
-            return
-
-        if isinstance(node.ctx, (ast.Store, ast.Del)):
-            self.get_binding(node.id, node.namespace).add_reference(node)
-
-        if isinstance(node.ctx, ast.Param):
-            binding = self.get_binding(node.id, node.namespace)
-
-            if arg_rename_in_place(node):
-                binding.add_reference(node)
-            else:
-                binding.add_reference(node, reserved=node.id)
-
-                if isinstance(node.namespace, ast.Lambda):
-                    # Lambda function arguments can't be renamed without breaking keyword arguments
-                    binding.disallow_rename()
 
     def visit_ClassDef(self, node):
         if node.name not in node.namespace.nonlocal_names:
@@ -125,18 +98,6 @@ class NameBinder(NodeVisitor):
             if isinstance(node.namespace, ast.Lambda):
                 # Lambda function arguments can't be renamed without breaking keyword arguments
                 binding.disallow_rename()
-
-        self.generic_visit(node)
-
-    def visit_ExceptHandler(self, node):
-        if node.name is not None:
-            if isinstance(node.name, str) and node.name not in node.namespace.nonlocal_names:
-                # python 3
-                self.get_binding(node.name, node.namespace).add_reference(node)
-            else:
-                # In python 2 the name is a Name node,
-                # which will be visited by generic_visit
-                pass
 
         self.generic_visit(node)
 
