@@ -497,7 +497,7 @@ class ModulePrinter(ExpressionPrinter):
         self.printer.keyword('def')
         self.printer.identifier(node.name)
 
-        if hasattr(node, 'type_params') and node.type_params:
+        if node.type_params and hasattr(node, 'type_params'):
             self.printer.delimiter('[')
             delimiter = Delimiter(self.printer)
             for type_param in node.type_params:
@@ -509,14 +509,14 @@ class ModulePrinter(ExpressionPrinter):
         self.visit_arguments(node.args)
         self.printer.delimiter(')')
 
-        if hasattr(node, 'returns') and node.returns is not None:
+        if node.returns is not None and hasattr(node, 'returns'):
             self.printer.delimiter('->')
             self._expression(node.returns)
             self.printer.delimiter(':')
         else:
             self.printer.delimiter(':')
 
-        if hasattr(node, 'docstring') and node.docstring is not None:
+        if node.docstring is not None and hasattr(node, 'docstring'):
             self._suite([ast.Expr(value=ast.Str(s=node.docstring))] + node.body)
         else:
             self._suite(node.body)
