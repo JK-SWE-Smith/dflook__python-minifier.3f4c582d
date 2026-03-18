@@ -614,7 +614,8 @@ class ModulePrinter(ExpressionPrinter):
     def visit_MatchSingleton(self, node):
         assert isinstance(node, ast.MatchSingleton)
 
-        self.printer.identifier(repr(node.value))
+        if node.value:
+            self.printer.identifier(repr(node.value))
 
     def visit_MatchStar(self, node):
         assert isinstance(node, ast.MatchStar)
