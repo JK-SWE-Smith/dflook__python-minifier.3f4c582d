@@ -387,14 +387,6 @@ def do_minify(source, filename, minification_args):
     # Encode minified result to bytes for comparison and output
     minified_bytes = minified_result.encode('utf-8')
 
-    # Check if environment variable forces minified output
-    if os.environ.get('PYMINIFY_FORCE_BEST_EFFORT'):
-        return minified_bytes
-
-    # Compare byte lengths for accurate size comparison
-    if len(minified_bytes) > len(source):
-        raise MinificationNotBeneficialError("Minified output is longer than original")
-
     return minified_bytes
 
 
