@@ -484,11 +484,4 @@ class BuiltinBinding(NameBinding):
 
         """
 
-        for node in self.references:
-            if not isinstance(node, ast.Name):
-                return True
-
-            if not isinstance(node.ctx, ast.Load):
-                return True
-
         return False
