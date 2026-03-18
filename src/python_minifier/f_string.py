@@ -121,16 +121,17 @@ class FString(object):
         """
         return s.replace('{', '{{').replace('}', '}}')
 
-    def _contains_literal_backslashes(self):
-        """
-        Check if this f-string contains literal backslashes in constant values.
-        This indicates it may need to be a raw f-string.
-        """
-        for node in ast.walk(self.node):
-            if is_constant_node(node, ast.Str):
-                if '\\' in node.s:
-                    return True
-        return False
+    def candidates(self):
+        actual_candidates = []
+
+        # Normal f-string candidates
+        actual_candidates += self._generate_candidates_with_processor('f', self.str_for)
+
+        # Raw f-string candidates (if we detect backslashes)
+        if self._contains_literal_backslashes():
+            actual_candidates += self._generate_candidates_with_processor('rf', lambda s, quote: self.raw_str_for(s))
+
+        return filter(self.is_correct_ast, actual_candidates)
 
 
     def str_for(self, s, quote):
