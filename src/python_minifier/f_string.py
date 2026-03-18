@@ -59,47 +59,17 @@ class FString(object):
 
         return [x + '}' for x in conversion_candidates]
 
-    def _generate_candidates_with_processor(self, prefix, str_processor):
-        """Generate f-string candidates using the given prefix and string processor function."""
-        candidates = []
-
-        for quote in self.allowed_quotes:
-            quote_candidates = ['']
-            debug_specifier_candidates = []
-            nested_allowed = copy.copy(self.allowed_quotes)
-
-            if not self.pep701:
-                nested_allowed.remove(quote)
-
-            for v in self.node.values:
-                if is_constant_node(v, ast.Str):
-                    # Could this be used as a debug specifier?
-                    if len(quote_candidates) < 10:
-                        debug_specifier = re.match(r'.*=\s*$', v.s)
-                        if debug_specifier:
-                            try:
-                                debug_specifier_candidates = [x + '{' + v.s for x in quote_candidates]
-                            except Exception:
-                                continue
-
-                    try:
-                        quote_candidates = [x + str_processor(v.s, quote) for x in quote_candidates]
-                    except Exception:
-                        continue
-                elif isinstance(v, ast.FormattedValue):
-                    try:
-                        completed = self.complete_debug_specifier(debug_specifier_candidates, v)
-                        quote_candidates = [
-                            x + y for x in quote_candidates for y in FormattedValue(v, nested_allowed, self.pep701).get_candidates()
-                        ] + completed
-                        debug_specifier_candidates = []
-                    except Exception:
-                        continue
-                else:
-                    raise RuntimeError('Unexpected JoinedStr value')
-
-            candidates += [prefix + quote + x + quote for x in quote_candidates]
-
+    def candidates(self):
+        candidates = ['']
+        for v in self.node.values:
+            if is_constant_node(v, ast.Str):
+                candidates = [x + self.str_for(v.s) for x in candidates]
+            elif isinstance(v, ast.FormattedValue):
+                candidates = [
+                    x + y for x in candidates for y in FormattedValue(v, self.allowed_quotes, self.pep701).get_candidates()
+                ]
+            else:
+                raise RuntimeError('Unexpected JoinedStr value')
         return candidates
 
     def candidates(self):
