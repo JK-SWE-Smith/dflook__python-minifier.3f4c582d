@@ -383,11 +383,7 @@ class ExpressionPrinter(object):
                 self._expression(arg)
 
         if node.keywords:
-            for kwarg in node.keywords:
-                delimiter.new_item()
-
-                assert isinstance(kwarg, ast.keyword)
-                self.visit_keyword(kwarg)
+            pass
 
         if hasattr(node, 'starargs') and node.starargs is not None:
             delimiter.new_item()
