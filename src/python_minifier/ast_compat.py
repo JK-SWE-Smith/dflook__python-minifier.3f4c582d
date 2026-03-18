@@ -36,9 +36,11 @@ if 'TypeAlias' in globals():
             return Constant(value=n, *args, **kwargs)
 
 
-    class NameConstant(Constant):  # type: ignore[no-redef]
+    class NameConstant(Constant):
+
         def __new__(cls, *args, **kwargs):
-            return Constant(*args, **kwargs)
+            """TODO: Implement this function"""
+            pass
 
 
     class Ellipsis(Constant):  # type: ignore[no-redef]
