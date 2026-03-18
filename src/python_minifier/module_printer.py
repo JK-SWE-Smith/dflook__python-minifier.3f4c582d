@@ -633,9 +633,6 @@ class ModulePrinter(ExpressionPrinter):
             self.printer.delimiter('[')
 
         delimiter = Delimiter(self.printer)
-        for pattern in node.patterns:
-            delimiter.new_item()
-            self.pattern(pattern)
 
         if len(node.patterns) < 2 or not omit_brackets:
             self.printer.delimiter(']')
