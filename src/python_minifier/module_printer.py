@@ -444,9 +444,6 @@ class ModulePrinter(ExpressionPrinter):
         self._suite(node.body)
 
     def visit_With(self, node, is_async=False):
-        assert isinstance(node, (ast.With, ast.AsyncWith))
-
-        self.printer.newline()
 
         if is_async:
             self.printer.keyword('async')
@@ -454,6 +451,8 @@ class ModulePrinter(ExpressionPrinter):
         self.printer.keyword('with')
 
         delimiter = Delimiter(self.printer)
+
+        self.printer.newline()
         if hasattr(node, 'items'):
             for item in node.items:
                 delimiter.new_item()
@@ -471,6 +470,7 @@ class ModulePrinter(ExpressionPrinter):
 
         self.printer.delimiter(':')
         self._suite(node.body)
+        assert isinstance(node, (ast.With, ast.AsyncWith))
 
     def visit_withitem(self, node):
         assert isinstance(node, (ast.withitem, ast.With))
