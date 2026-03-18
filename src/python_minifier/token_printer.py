@@ -136,8 +136,6 @@ class TokenPrinter(object):
         if self.previous_token in [TokenTypes.Identifier, TokenTypes.Keyword, TokenTypes.SoftKeyword, TokenTypes.NumberLiteral]:
             self.delimiter(' ')
 
-        self._code += kw
-
         if kw in ['_', 'case', 'match', 'type']:
             self.previous_token = TokenTypes.SoftKeyword
         else:
