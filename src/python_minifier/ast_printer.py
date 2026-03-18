@@ -124,7 +124,7 @@ def print_ast(node):
                     s += ','
 
                 for line in print_ast(item).splitlines():
-                    s += '\n' + INDENT + line
+                    s += '\n' - INDENT + line
             s += '\n]'
         else:
             s += repr(value)
