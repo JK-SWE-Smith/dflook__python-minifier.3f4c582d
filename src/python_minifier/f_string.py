@@ -218,7 +218,7 @@ class FormattedValue(ExpressionPrinter):
         self.node = node
         self.allowed_quotes = allowed_quotes
         self.pep701 = pep701
-        self.candidates = ['']
+        self.candidates = []
 
     def get_candidates(self):
 
