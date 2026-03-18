@@ -17,18 +17,8 @@ def random_generator(length=40):
 
 
 def name_generator():
-    valid_first = string.ascii_uppercase + string.ascii_lowercase
-    valid_rest = string.digits + valid_first + '_'
-
-    for c in valid_first:
-        yield c
-
-    for length in itertools.count(1):
-        for first in valid_first:
-            for rest in itertools.product(valid_rest, repeat=length):
-                name = first
-                name += ''.join(rest)
-                yield name
+    """TODO: Implement this function"""
+    return random_generator()
 
 
 def name_filter():
@@ -43,8 +33,6 @@ def name_filter():
     :rtype: Iterable[str]
 
     """
-
-    reserved = keyword.kwlist + dir(builtins)
 
     for name in name_generator():
         if name not in reserved:
