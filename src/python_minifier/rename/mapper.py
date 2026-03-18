@@ -9,41 +9,28 @@ from python_minifier.rename.util import is_namespace
 
 
 def add_parent_to_arguments(arguments, func):
-    arguments.namespace = func
+    """TODO: Implement this function"""
+    if arguments.args:
+        for arg in arguments.args:
+            add_parent(arg, namespace=func)
 
-    for arg in getattr(arguments, 'posonlyargs', []) + arguments.args:
-        add_parent(arg, func)
-        if hasattr(arg, 'annotation') and arg.annotation is not None:
-            add_parent(arg.annotation, func.namespace)
+    if arguments.defaults:
+        for default in arguments.defaults:
+            add_parent(default, namespace=func)
 
-    if hasattr(arguments, 'kwonlyargs'):
-        for arg in arguments.kwonlyargs:
-            add_parent(arg, func)
-            if arg.annotation is not None:
-                add_parent(arg.annotation, func.namespace)
+    if arguments.kwonlyargs:
+        for kwonlyarg in arguments.kwonlyargs:
+            add_parent(kwonlyarg, namespace=func)
 
-        for node in arguments.kw_defaults:
-            if node is not None:
-                add_parent(node, func.namespace)
-
-    for node in arguments.defaults:
-        add_parent(node, func.namespace)
+    if arguments.kw_defaults:
+        for kw_default in arguments.kw_defaults:
+            add_parent(kw_default, namespace=func)
 
     if arguments.vararg:
-        if hasattr(arguments, 'varargannotation') and arguments.varargannotation is not None:
-            add_parent(arguments.varargannotation, func.namespace)
-        elif isinstance(arguments.vararg, str):
-            pass
-        else:
-            add_parent(arguments.vararg, func)
+        add_parent(arguments.vararg, namespace=func)
 
     if arguments.kwarg:
-        if hasattr(arguments, 'kwargannotation') and arguments.kwargannotation is not None:
-            add_parent(arguments.kwargannotation, func.namespace)
-        elif isinstance(arguments.kwarg, str):
-            pass
-        else:
-            add_parent(arguments.kwarg, func)
+        add_parent(arguments.kwarg, namespace=func)
 
 
 def add_parent_to_functiondef(functiondef):
