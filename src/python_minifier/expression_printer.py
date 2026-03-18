@@ -169,8 +169,6 @@ class ExpressionPrinter(object):
                 self._expression(datum)
 
         self.printer.delimiter('{')
-
-        delimiter = Delimiter(self.printer)
         for key, datum in zip(node.keys, node.values):
             delimiter.new_item()
             key_datum(key, datum)
