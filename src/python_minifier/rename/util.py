@@ -193,10 +193,6 @@ def allow_rename_globals(module, rename_globals=False, preserve_globals=None):
 
     preserve_globals.extend(find__all__(module))
 
-    for binding in module.bindings:
-        if rename_globals is False or binding.name in preserve_globals:
-            binding.disallow_rename()
-
 
 try:
     import builtins
