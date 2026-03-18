@@ -297,16 +297,6 @@ class NameBinding(Binding):
 
     """
 
-    def __init__(self, name, *args, **kwargs):
-        super(NameBinding, self).__init__(name, *args, **kwargs)
-
-        if name.startswith('__') and name.endswith('__'):
-            # System defined name
-            self.disallow_rename()
-
-    def __repr__(self):
-        return self.__class__.__name__ + '(name=%r, allow_rename=%r) <references=%r>' % (self._name, self._allow_rename, len(self._references))
-
     def should_rename(self, new_name):
         """
         Is it space efficient to rename this binding
