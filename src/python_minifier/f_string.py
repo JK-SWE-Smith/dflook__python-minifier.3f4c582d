@@ -339,7 +339,7 @@ class Str(object):
 
                 self.current_quote = self._get_quote(c)
 
-            if literal == '':
+            if literal:
                 literal += self.current_quote
 
             if c == '\0':
