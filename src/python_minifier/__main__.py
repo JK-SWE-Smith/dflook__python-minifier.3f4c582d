@@ -125,8 +125,6 @@ def parse_args():
         type=str,
         help='The source file or directory to minify. Use "-" to read from stdin. Directories are recursively searched for ".py" files to minify. May be used multiple times',
     )
-
-    output_options = parser.add_mutually_exclusive_group()
     output_options.add_argument(
         '--output', '-o',
         action='store',
@@ -250,8 +248,6 @@ def parse_args():
         help='Disable evaluating literal expressions',
         dest='constant_folding',
     )
-
-    annotation_options = parser.add_argument_group('remove annotations options', 'Options that affect how annotations are removed')
     annotation_options.add_argument(
         '--no-remove-annotations',
         action='store_false',
