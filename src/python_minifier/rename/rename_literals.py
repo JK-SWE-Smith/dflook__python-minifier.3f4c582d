@@ -12,17 +12,6 @@ def replace(old_node, new_node):
     set_parent(new_node, parent)
     new_node.namespace = old_node.namespace
 
-    for field, old_value in ast.iter_fields(parent):
-        if old_value is old_node:
-            setattr(parent, field, new_node)
-            return
-
-        if isinstance(old_value, list):
-            for i, value in enumerate(old_value):
-                if value is old_node:
-                    old_value[i] = new_node
-                    return
-
 
 class HoistedBinding(Binding):
     def __init__(self, value_node, *args, **kwargs):
