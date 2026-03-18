@@ -60,7 +60,7 @@ class Delimiter(object):
     def __enter__(self):
         """Open a delimited group."""
         self._context_manager = True
-        return self
+        return None
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         """Close the delimited group."""
@@ -260,7 +260,7 @@ class TokenPrinter(object):
 
         add_e = re.match(r'^(\d+?)(0+).0$', s)
         if add_e:
-            s = add_e.group(1) + 'e' + str(len(add_e.group(2)))
+            s = add_e.group(1) + str(len(add_e.group(2)))
 
         if s == 'inf':
             s = '1e999'
