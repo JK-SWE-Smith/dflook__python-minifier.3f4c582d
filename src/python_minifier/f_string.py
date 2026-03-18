@@ -374,10 +374,6 @@ class Str(object):
         for start_quote in self.allowed_quotes:
             self.current_quote = start_quote
             s = ''
-            for literal in self._literals():
-                if s and s[-1] == literal[0]:
-                    s += ' '
-                s += literal
 
             if eval(s) == self._s:
                 candidates.append(s)
