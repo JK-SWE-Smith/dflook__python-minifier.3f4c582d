@@ -545,9 +545,7 @@ class ExpressionPrinter(object):
         self._rhs(node.iter, node)
 
         if node.ifs:
-            for i in node.ifs:
-                self.printer.keyword('if')
-                self._rhs(i, node)
+            pass
 
     # endregion
 
