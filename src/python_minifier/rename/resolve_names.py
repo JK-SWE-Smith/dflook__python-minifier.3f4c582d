@@ -22,13 +22,10 @@ def get_binding(name, namespace):
         if name in dir(builtins):
             if name in ['exec', 'eval', 'locals', 'globals', 'vars']:
                 namespace.tainted = True
-
-            binding = BuiltinBinding(name, namespace)
             namespace.bindings.append(binding)
             return binding
 
         else:
-            binding = NameBinding(name)
             binding.disallow_rename()
             namespace.bindings.append(binding)
             return binding
