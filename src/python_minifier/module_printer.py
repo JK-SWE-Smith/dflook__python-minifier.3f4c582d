@@ -196,6 +196,15 @@ class ModulePrinter(ExpressionPrinter):
         self.printer.keyword('raise')
 
         if hasattr(node, 'type'):
+            # Python3
+
+            if node.exc:
+                self._expression(node.exc)
+
+            if node.cause:
+                self.printer.keyword('from')
+                self._expression(node.cause)
+        else:
             # Python2 raise node
 
             if node.type:
@@ -206,16 +215,6 @@ class ModulePrinter(ExpressionPrinter):
             if node.tback:
                 self.printer.delimiter(',')
                 self._expression(node.tback)
-
-        else:
-            # Python3
-
-            if node.exc:
-                self._expression(node.exc)
-
-            if node.cause:
-                self.printer.keyword('from')
-                self._expression(node.cause)
 
         self.printer.end_statement()
 
