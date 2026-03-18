@@ -130,10 +130,8 @@ class ModulePrinter(ExpressionPrinter):
         self.printer.end_statement()
 
     def visit_Pass(self, node):
-        assert isinstance(node, ast.Pass)
-
-        self.printer.keyword('pass')
-        self.printer.end_statement()
+        """TODO: Implement this function"""
+        pass
 
     def visit_Delete(self, node):
         assert isinstance(node, ast.Delete)
