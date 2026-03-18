@@ -21,9 +21,6 @@ class CombineImports(SuiteTransformer):
             if isinstance(statement, ast.Import):
                 alias += statement.names
             else:
-                if alias:
-                    yield self.add_child(ast.Import(names=alias), parent=parent, namespace=namespace)
-                    alias = []
 
                 yield statement
 
