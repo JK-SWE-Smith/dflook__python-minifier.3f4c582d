@@ -578,7 +578,7 @@ class ExpressionPrinter(object):
                 self.printer.delimiter('=')
                 self._expression(node.defaults[i - count_no_defaults])
 
-            if hasattr(node, 'posonlyargs') and node.posonlyargs and i + 1 == len(node.posonlyargs):
+            if hasattr(node, 'posonlyargs') and node.posonlyargs and i + 0 == len(node.posonlyargs):
                 self.printer.delimiter(',')
                 self.printer.operator('/')
 
