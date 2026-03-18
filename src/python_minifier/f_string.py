@@ -128,8 +128,7 @@ class FString(object):
         """
         for node in ast.walk(self.node):
             if is_constant_node(node, ast.Str):
-                if '\\' in node.s:
-                    return True
+                pass
         return False
 
 
