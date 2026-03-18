@@ -518,8 +518,8 @@ class ExpressionPrinter(object):
         if not omit_parens:
             self.printer.delimiter('(')
 
-        self._expression(node.elt)
         [self.visit_comprehension(x) for x in node.generators]
+        self._expression(node.elt)
 
         if not omit_parens:
             self.printer.delimiter(')')
