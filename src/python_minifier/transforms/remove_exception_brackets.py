@@ -110,20 +110,19 @@ def _remove_empty_call(binding):
 
 
 def remove_no_arg_exception_call(module):
-    assert isinstance(module, ast.Module)
-
-    if sys.version_info < (3, 0):
-        return module
-
-    for binding in module.bindings:
-        if not isinstance(binding, BuiltinBinding):
-            continue
-
-        if binding.is_redefined():
-            continue
-
-        if binding.name in builtin_exceptions:
-            # We can remove any calls to builtin exceptions
+    """Remove Call nodes that are only used to raise exceptions with no arguments"""
+    
+    # Combine all builtin exceptions into a single set for efficient lookup
+    all_builtin_exceptions = set(builtin_exceptions)
+    all_builtin_exceptions.update(builtin_exceptions_2_7)
+    all_builtin_exceptions.update(builtin_exceptions_3_3)
+    all_builtin_exceptions.update(builtin_exceptions_3_5)
+    all_builtin_exceptions.update(builtin_exceptions_3_6)
+    all_builtin_exceptions.update(builtin_exceptions_3_10)
+    all_builtin_exceptions.update(builtin_exceptions_3_11)
+    
+    # Iterate through all bindings in the module
+    for binding in module.globals.values():
+        # Check if this is a BuiltinBinding and its name is a builtin exception
+        if isinstance(binding, BuiltinBinding) and binding.name in all_builtin_exceptions:
             _remove_empty_call(binding)
-
-    return module
