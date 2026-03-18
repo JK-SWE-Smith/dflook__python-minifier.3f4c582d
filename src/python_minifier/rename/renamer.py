@@ -75,7 +75,7 @@ def add_assigned(node):
     """
 
     if is_namespace(node):
-        node.assigned_names = set()
+        pass
 
     for child in ast.iter_child_nodes(node):
         add_assigned(child)
