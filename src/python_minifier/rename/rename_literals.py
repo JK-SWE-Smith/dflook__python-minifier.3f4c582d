@@ -170,8 +170,6 @@ class HoistLiterals(NodeVisitor):
         return path
 
     def common_path(self, n1_path, n2_path):
-
-        path = []
         for n1_step, n2_step in zip(n1_path, n2_path):
             if n1_step is not n2_step:
                 return path
