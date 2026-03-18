@@ -3,7 +3,7 @@ import python_minifier.ast_compat as ast
 from python_minifier.transforms.suite_transformer import SuiteTransformer
 
 
-class CombineImports(SuiteTransformer):
+class CombineImports():
     """
     Combine multiple import statements where possible
 
