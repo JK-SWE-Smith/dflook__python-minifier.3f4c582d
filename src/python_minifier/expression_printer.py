@@ -704,16 +704,6 @@ class ExpressionPrinter(object):
         left_precedence = self.precedence(left_node)
         op_precedence = self.precedence(op_node)
 
-        if left_precedence != 0 and (
-            (op_precedence > left_precedence)
-            or (op_precedence == left_precedence and self._is_right_associative(op_node))
-        ):
-            self.printer.delimiter('(')
-            self._expression(left_node)
-            self.printer.delimiter(')')
-        else:
-            self._expression(left_node)
-
     def _rhs(self, right_node, op_node):
         right_precedence = self.precedence(right_node)
         op_precedence = self.precedence(op_node)
