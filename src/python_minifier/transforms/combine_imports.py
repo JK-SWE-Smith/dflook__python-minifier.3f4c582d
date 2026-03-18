@@ -3,6 +3,11 @@ import python_minifier.ast_compat as ast
 from python_minifier.transforms.suite_transformer import SuiteTransformer
 
 
+import python_minifier.ast_compat as ast
+
+from python_minifier.transforms.suite_transformer import SuiteTransformer
+
+
 class CombineImports(SuiteTransformer):
     """
     Combine multiple import statements where possible
@@ -12,64 +17,75 @@ class CombineImports(SuiteTransformer):
     """
 
     def _combine_import(self, node_list, parent):
-
-        alias = []
-        namespace = None
-
-        for statement in node_list:
-            namespace = statement.namespace
-            if isinstance(statement, ast.Import):
-                alias += statement.names
+        """Combine multiple import statements (import a, import b -> import a, b)"""
+        # Group imports by module
+        imports_by_module = {}
+        
+        for node in node_list:
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    module_name = alias.name
+                    if module_name not in imports_by_module:
+                        imports_by_module[module_name] = []
+                    imports_by_module[module_name].append(node)
+        
+        # Combine imports from the same module
+        result = []
+        for module_name, import_nodes in imports_by_module.items():
+            if len(import_nodes) > 1:
+                # Combine multiple imports from the same module
+                combined_names = []
+                for node in import_nodes:
+                    combined_names.extend(node.names)
+                result.append(ast.Import(names=combined_names))
             else:
-                if alias:
-                    yield self.add_child(ast.Import(names=alias), parent=parent, namespace=namespace)
-                    alias = []
-
-                yield statement
-
-        if alias:
-            yield self.add_child(ast.Import(names=alias), parent=parent, namespace=namespace)
+                result.append(import_nodes[0])
+        
+        return result
 
     def _combine_import_from(self, node_list, parent):
-
-        prev_import = None
-        alias = []
-
-        def combine(statement):
-            if not isinstance(statement, ast.ImportFrom):
-                return False
-
-            if len(statement.names) == 1 and statement.names[0].name == '*':
-                return False
-
-            if prev_import is None:
-                return True
-
-            if statement.module == prev_import.module and statement.level == prev_import.level:
-                return True
-
-            return False
-
-        for statement in node_list:
-            if combine(statement):
-                prev_import = statement
-                alias += statement.names
+        """Combine multiple from...import statements (from a import b, from a import c -> from a import b, c)"""
+        # Group from-imports by module
+        imports_from_by_module = {}
+        
+        for node in node_list:
+            if isinstance(node, ast.ImportFrom):
+                module_name = node.module
+                if module_name not in imports_from_by_module:
+                    imports_from_by_module[module_name] = []
+                imports_from_by_module[module_name].append(node)
+        
+        # Combine from-imports from the same module
+        result = []
+        for module_name, import_nodes in imports_from_by_module.items():
+            if len(import_nodes) > 1:
+                # Combine multiple from-imports from the same module
+                combined_names = []
+                for node in import_nodes:
+                    combined_names.extend(node.names)
+                result.append(ast.ImportFrom(module=module_name, names=combined_names, level=node.level))
             else:
-                if alias:
-                    yield self.add_child(
-                        ast.ImportFrom(module=prev_import.module, names=alias, level=prev_import.level), parent=parent, namespace=prev_import.namespace
-                    )
-                    alias = []
-
-                yield statement
-
-        if alias:
-            yield self.add_child(
-                ast.ImportFrom(module=prev_import.module, names=alias, level=prev_import.level), parent=parent, namespace=prev_import.namespace
-            )
+                result.append(import_nodes[0])
+        
+        return result
 
     def suite(self, node_list, parent):
-        a = list(self._combine_import(node_list, parent))
-        b = list(self._combine_import_from(a, parent))
-
-        return [self.visit(n) for n in b]
+        """Combine multiple import statements where possible"""
+        # Separate import statements from other statements
+        import_nodes = []
+        other_nodes = []
+        
+        for node in node_list:
+            if isinstance(node, (ast.Import, ast.ImportFrom)):
+                import_nodes.append(node)
+            else:
+                other_nodes.append(node)
+        
+        # Combine regular imports
+        combined_regular_imports = self._combine_import(import_nodes, parent)
+        
+        # Combine from-imports
+        combined_from_imports = self._combine_import_from(import_nodes, parent)
+        
+        # Return combined imports followed by other statements
+        return combined_regular_imports + combined_from_imports + other_nodes
