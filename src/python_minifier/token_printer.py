@@ -289,7 +289,6 @@ class TokenPrinter(object):
 
         self._code = self._code.rstrip('\n\t;')
         self._code += '\n'
-        self._code += '\t' * self.indent
 
         self.previous_token = TokenTypes.NewLine
 
