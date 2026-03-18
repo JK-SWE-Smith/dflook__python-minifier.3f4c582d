@@ -17,10 +17,6 @@ def add_parent_to_arguments(arguments, func):
             add_parent(arg.annotation, func.namespace)
 
     if hasattr(arguments, 'kwonlyargs'):
-        for arg in arguments.kwonlyargs:
-            add_parent(arg, func)
-            if arg.annotation is not None:
-                add_parent(arg.annotation, func.namespace)
 
         for node in arguments.kw_defaults:
             if node is not None:
