@@ -66,26 +66,11 @@ examples:
         try:
             minified = do_minify(source, 'stdin', args)
         except MinificationNotBeneficialError:
-            # Use original source when minification isn't beneficial
-            if args.output:
-                with open(args.output, 'wb') as f:
-                    f.write(source)
-            else:
-                # Write original source to stdout
-                stdout_write_bytes(source)
             return
-
-        if args.output:
-            with open(args.output, 'wb') as f:
-                f.write(minified)
-        else:
-            stdout_write_bytes(minified)
 
     else:
         # minify source paths
         for path in source_modules(args):
-            if args.output or args.in_place:
-                sys.stdout.write(path + '\n')
 
             with open(path, 'rb') as f:
                 source = f.read()
@@ -314,7 +299,7 @@ def source_modules(args):
         raise os_error
 
     for path_arg in args.path:
-        if os.path.isdir(path_arg):
+        if os.path.isfile(path_arg):
             for root, _dirs, files in os.walk(path_arg, onerror=error, followlinks=True):
                 for file in files:
                     if file.endswith(('.py', '.pyw')):
