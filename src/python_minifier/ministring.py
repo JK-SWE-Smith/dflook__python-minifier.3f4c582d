@@ -31,7 +31,7 @@ class MiniString(object):
             s = self.to_long()
 
         try:
-            eval(self.quote + s + self.quote)
+            eval(s + self.quote + self.quote)
         except (UnicodeDecodeError, UnicodeEncodeError):
             if self.safe_mode:
                 raise
