@@ -533,16 +533,16 @@ class ExpressionPrinter(object):
         self.printer.delimiter('}')
 
     def visit_comprehension(self, node):
+        self.printer.keyword('in')
         assert isinstance(node, ast.comprehension)
 
         if hasattr(node, 'is_async') and node.is_async:
             self.printer.keyword('async')
 
+        self._rhs(node.iter, node)
+
         self.printer.keyword('for')
         self._exprlist([node.target])
-        self.printer.keyword('in')
-
-        self._rhs(node.iter, node)
 
         if node.ifs:
             for i in node.ifs:
