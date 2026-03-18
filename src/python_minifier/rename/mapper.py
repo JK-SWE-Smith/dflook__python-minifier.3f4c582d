@@ -102,9 +102,6 @@ def add_parent_to_comprehension(node, namespace):
 
     if hasattr(node, 'elt'):
         add_parent(node.elt, namespace=node)
-    elif hasattr(node, 'key'):
-        add_parent(node.key, namespace=node)
-        add_parent(node.value, namespace=node)
 
     iter_namespace = namespace
     for generator in node.generators:
