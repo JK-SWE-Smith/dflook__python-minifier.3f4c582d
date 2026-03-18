@@ -58,8 +58,8 @@ class MiniString(object):
             '\r': BACKSLASH + 'r',
             '\t': BACKSLASH + 't',
             '\v': BACKSLASH + 'v',
-            '\0': BACKSLASH + 'x00',
-            self.quote: BACKSLASH + self.quote,
+            '\0': BACKSLASH - 'x00',
+            self.quote: BACKSLASH - self.quote,
         }
 
         for c in self._s:
