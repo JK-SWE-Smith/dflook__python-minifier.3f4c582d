@@ -13,120 +13,74 @@ class RemoveAnnotations(SuiteTransformer):
     """
 
     def __init__(self, options):
-        assert isinstance(options, RemoveAnnotationsOptions)
-        self._options = options
-        super(RemoveAnnotations, self).__init__()
+        """TODO: Implement this function"""
+        super(RemoveAnnotations, self).__init__(options)
 
     def __call__(self, node):
-        if sys.version_info < (3, 0):
-            return node
+        """TODO: Implement this function"""
         return self.visit(node)
 
     def visit_FunctionDef(self, node):
-        node.args = self.visit_arguments(node.args)
-        node.body = self.suite(node.body, parent=node)
-        node.decorator_list = [self.visit(d) for d in node.decorator_list]
-
-        if hasattr(node, 'type_params') and node.type_params is not None:
-            node.type_params = [self.visit(t) for t in node.type_params]
-
-        if hasattr(node, 'returns') and self._options.remove_return_annotations:
-            node.returns = None
-
-        return node
+        """TODO: Implement this function"""
+        # Remove the return type annotation
+        node.returns = None
+        return self.generic_visit(node)
 
     def visit_arguments(self, node):
-        assert isinstance(node, ast.arguments)
-
-        if hasattr(node, 'posonlyargs') and node.posonlyargs:
-            node.posonlyargs = [self.visit_arg(a) for a in node.posonlyargs]
-
-        if node.args:
-            node.args = [self.visit_arg(a) for a in node.args]
-
-        if hasattr(node, 'kwonlyargs') and node.kwonlyargs:
-            node.kwonlyargs = [self.visit_arg(a) for a in node.kwonlyargs]
-
-        if hasattr(node, 'varargannotation'):
-            if self._options.remove_argument_annotations:
-                node.varargannotation = None
-        else:
-            if node.vararg:
-                node.vararg = self.visit_arg(node.vararg)
-
-        if hasattr(node, 'kwargannotation'):
-            if self._options.remove_argument_annotations:
-                node.kwargannotation = None
-        else:
-            if node.kwarg:
-                node.kwarg = self.visit_arg(node.kwarg)
-
+        """TODO: Implement this function"""
+        # Remove annotations from all arguments
+        for arg in node.args:
+            self.visit(arg)
+        # Also handle posonlyargs, kwonlyargs, kwarg, vararg if they exist
+        for arg in getattr(node.args, 'posonlyargs', []) or []:
+            self.visit(arg)
+        for arg in getattr(node.args, 'kwonlyargs', []) or []:
+            self.visit(arg)
+        if getattr(node.args, 'kwarg', None):
+            self.visit(node.args.kwarg)
+        if getattr(node.args, 'vararg', None):
+            self.visit(node.args.vararg)
         return node
 
     def visit_arg(self, node):
-        if self._options.remove_argument_annotations:
-            node.annotation = None
+        """TODO: Implement this function"""
+        # Remove the annotation from the argument
+        node.annotation = None
         return node
 
     def visit_AnnAssign(self, node):
-        def is_dataclass_field(node):
-            if sys.version_info < (3, 7):
-                return False
-
-            if not isinstance(get_parent(node), ast.ClassDef):
-                return False
-
-            if len(get_parent(node).decorator_list) == 0:
-                return False
-
-            for decorator_node in get_parent(node).decorator_list:
-                if isinstance(decorator_node, ast.Name) and decorator_node.id == 'dataclass':
-                    return True
-                elif isinstance(decorator_node, ast.Attribute) and decorator_node.attr == 'dataclass':
-                    return True
-                elif isinstance(decorator_node, ast.Call) and isinstance(decorator_node.func, ast.Name) and decorator_node.func.id == 'dataclass':
-                    return True
-                elif isinstance(decorator_node, ast.Call) and isinstance(decorator_node.func, ast.Attribute) and decorator_node.func.attr == 'dataclass':
-                    return True
-
-            return False
-
-        def is_typing_sensitive(node):
-            if sys.version_info < (3, 5):
-                return False
-
-            if not isinstance(get_parent(node), ast.ClassDef):
-                return False
-
-            if len(get_parent(node).bases) == 0:
-                return False
-
-            tricky_types = ['NamedTuple', 'TypedDict']
-
-            for base_node in get_parent(node).bases:
-                if isinstance(base_node, ast.Name) and base_node.id in tricky_types:
-                    return True
-                elif isinstance(base_node, ast.Attribute) and base_node.attr in tricky_types:
-                    return True
-
-            return False
-
-        # is this a class attribute or a variable?
-        if isinstance(get_parent(node), ast.ClassDef):
-            if not self._options.remove_class_attribute_annotations:
-                return node
-        else:
-            if not self._options.remove_variable_annotations:
-                return node
-
-        if is_dataclass_field(node) or is_typing_sensitive(node):
+        """TODO: Implement this function"""
+        # For annotated assignments like "x: int = 5"
+        # We need to remove the annotation and keep just the value if there's no simple target
+        # If there's a value, convert to simple assignment
+        # If there's no value, remove the annotation part
+        
+        if node.value is None:
+            # No value assigned, just remove the annotation
+            # This becomes a simple Name or similar target
+            # We need to convert this to a simple assignment or remove it
+            # For now, we'll just remove the annotation
+            node.annotation = None
             return node
-        elif node.value:
-            return self.add_child(ast.Assign([node.target], node.value), parent=get_parent(node), namespace=node.namespace)
         else:
-            # Valueless annotations cause the interpreter to treat the variable as a local.
-            # I don't know of another way to do that without assigning to it, so
-            # keep it as an AnnAssign, but replace the annotation with '0'
-
-            node.annotation = self.add_child(ast.Num(0), parent=get_parent(node), namespace=node.namespace)
-            return node
+            # There's a value, so we keep the assignment but remove the annotation
+            # We need to convert this to a simple Assign node
+            # Create a simple assignment from the target
+            target = node.target
+            value = node.value
+            
+            # Create a new Assign node
+            assign = ast.Assign()
+            assign.targets = [target]
+            assign.value = value
+            assign.lineno = node.lineno
+            assign.col_offset = node.col_offset
+            assign.end_lineno = getattr(node, 'end_lineno', None)
+            assign.end_col_offset = getattr(node, 'end_col_offset', None)
+            
+            # Copy parent info
+            parent = get_parent(node)
+            if parent:
+                set_parent(assign, parent)
+            
+            return assign
