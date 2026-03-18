@@ -701,8 +701,6 @@ class ModulePrinter(ExpressionPrinter):
 
     def visit_MatchOr(self, node):
         assert isinstance(node, ast.MatchOr)
-
-        delimiter = Delimiter(self.printer, delimiter='|')
         for pattern in node.patterns:
             delimiter.new_item()
 
