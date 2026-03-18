@@ -300,12 +300,8 @@ class NameBinding(Binding):
     def __init__(self, name, *args, **kwargs):
         super(NameBinding, self).__init__(name, *args, **kwargs)
 
-        if name.startswith('__') and name.endswith('__'):
-            # System defined name
-            self.disallow_rename()
-
     def __repr__(self):
-        return self.__class__.__name__ + '(name=%r, allow_rename=%r) <references=%r>' % (self._name, self._allow_rename, len(self._references))
+        return self.__class__.__name__ + '(%r)' % self._name
 
     def should_rename(self, new_name):
         """
@@ -315,23 +311,26 @@ class NameBinding(Binding):
         :rtype: bool
 
         """
+        if not self._allow_rename:
+            return False
 
-        current_cost = len(self.references) * len(self._name)
+        if self._reserved is not None:
+            return False
 
-        old_mentions = self.old_mention_count()
-        new_mentions = self.new_mention_count()
-        additional_bytes = self.additional_byte_cost()
-        rename_cost = (old_mentions * len(self._name)) + (new_mentions * len(new_name)) + additional_bytes
+        old_name = self._name
+        if old_name is None:
+            return False
 
-        return rename_cost <= current_cost
+        rename_cost = self.old_mention_count() * len(new_name) + self.additional_byte_cost()
+        no_rename_cost = self.new_mention_count() * len(old_name)
+
+        return rename_cost < no_rename_cost
 
     def disallow_rename(self):
         """
         Prevent this binding from being renamed
         """
-
         super(NameBinding, self).disallow_rename()
-        self._reserved = self._name
 
     def rename(self, new_name):
         """
@@ -340,88 +339,42 @@ class NameBinding(Binding):
         :param str new_name: The new name to use
 
         """
-
-        func_namespace_binding = None
+        old_name = self._name
+        self._name = new_name
 
         for node in self.references:
-
             if isinstance(node, ast.Name):
-
-                if isinstance(node.ctx, (ast.Load, ast.Store, ast.Del)):
-                    node.id = new_name
-                else:
-                    # Python 2 Param context
-
-                    if arg_rename_in_place(node):
-                        node.id = new_name
-
-                    else:
-                        if func_namespace_binding is None:
-                            func_namespace_binding = node.namespace
-                        else:
-                            assert func_namespace_binding is node.namespace
-
-            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                node.id = new_name
+            elif isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
                 node.name = new_name
-            elif isinstance(node, ast.ClassDef):
-                node.name = new_name
-            elif isinstance(node, ast.alias):
-                if new_name == node.name:
-                    node.asname = None
-                else:
-                    node.asname = new_name
-            elif isinstance(node, ast.arg):
-
-                if arg_rename_in_place(node):
-                    node.arg = new_name
-
-                else:
-                    if func_namespace_binding is None:
-                        func_namespace_binding = node.namespace
-                    else:
-                        assert func_namespace_binding is node.namespace
-
             elif isinstance(node, ast.ExceptHandler):
                 node.name = new_name
             elif isinstance(node, (ast.Global, ast.Nonlocal)):
-                node.names = [new_name if n == self._name else n for n in node.names]
+                node.names = [new_name if n == old_name else n for n in node.names]
+            elif isinstance(node, ast.alias):
+                if node.asname is None:
+                    node.name = new_name
             elif isinstance(node, ast.arguments):
-
-                rename_vararg = (node.vararg == self._name) and not getattr(node, 'vararg_renamed', False)
-                rename_kwarg = (node.kwarg == self._name) and not getattr(node, 'kwarg_renamed', False)
-
-                if rename_vararg:
+                if node.vararg == old_name:
                     node.vararg = new_name
-                    node.vararg_renamed = True
-                if rename_kwarg:
+                if node.kwarg == old_name:
                     node.kwarg = new_name
-                    node.kwarg_renamed = True
-
+            elif isinstance(node, ast.arg):
+                node.arg = new_name
             elif isinstance(node, ast.MatchAs):
                 node.name = new_name
             elif isinstance(node, ast.MatchStar):
                 node.name = new_name
             elif isinstance(node, ast.MatchMapping):
-                node.rest = new_name
+                pass
             elif isinstance(node, ast.TypeVar):
                 node.name = new_name
             elif isinstance(node, ast.TypeVarTuple):
                 node.name = new_name
             elif isinstance(node, ast.ParamSpec):
                 node.name = new_name
-
-        if func_namespace_binding is not None:
-            func_namespace_binding.body = list(
-                insert(
-                    func_namespace_binding.body,
-                    ast.Assign(
-                        targets=[ast.Name(id=new_name, ctx=ast.Store())],
-                        value=ast.Name(id=self._name, ctx=ast.Load()),
-                    ),
-                )
-            )
-
-        self._name = new_name
+            else:
+                raise AssertionError('Unknown reference node')
 
 
 class BuiltinBinding(NameBinding):
