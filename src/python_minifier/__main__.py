@@ -314,7 +314,7 @@ def source_modules(args):
         raise os_error
 
     for path_arg in args.path:
-        if os.path.isdir(path_arg):
+        if os.path.isfile(path_arg):
             for root, _dirs, files in os.walk(path_arg, onerror=error, followlinks=True):
                 for file in files:
                     if file.endswith(('.py', '.pyw')):
