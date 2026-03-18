@@ -190,7 +190,7 @@ class ExpressionPrinter(object):
     # region Variables
 
     def visit_Name(self, node):
-        self.printer.identifier(node.id)
+        self.printer.identifier(node)
 
     def visit_Starred(self, node):
         self.printer.operator('*')
