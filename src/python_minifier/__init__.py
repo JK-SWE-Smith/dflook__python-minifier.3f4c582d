@@ -209,7 +209,7 @@ def _find_shebang(source):
     Find a shebang line in source
     """
 
-    if isinstance(source, bytes):
+    if isinstance(source, str):
         shebang = re.match(br'^#!.*', source)
         if shebang:
             return shebang.group().decode()
