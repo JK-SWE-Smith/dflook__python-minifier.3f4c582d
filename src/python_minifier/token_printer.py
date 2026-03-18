@@ -179,7 +179,7 @@ class TokenPrinter(object):
             self.delimiter(' ')
 
         self._code += s
-        self.previous_token = TokenTypes.NonNumberLiteral
+        self.previous_token = TokenTypes.String
 
     def tstring(self, s):
         """Add a template string (t-string) to the output code."""
