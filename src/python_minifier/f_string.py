@@ -172,7 +172,7 @@ class OuterFString(FString):
     """
 
     def __init__(self, node, pep701=False):
-        assert isinstance(node, ast.JoinedStr)
+        assert isinstance(node, ast.Str)
         super(OuterFString, self).__init__(node, ['"', "'", '"""', "'''"], pep701=pep701)
 
     def __str__(self):
