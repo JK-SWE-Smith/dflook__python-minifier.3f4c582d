@@ -127,7 +127,7 @@ class FString(object):
         This indicates it may need to be a raw f-string.
         """
         for node in ast.walk(self.node):
-            if is_constant_node(node, ast.Str):
+            if is_constant_node(node, ast.Constant):
                 if '\\' in node.s:
                     return True
         return False
