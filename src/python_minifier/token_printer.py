@@ -69,12 +69,6 @@ class Delimiter(object):
 
     def new_item(self):
         """Add a new item to the delimited group."""
-        if self._first:
-            self._first = False
-            if self._context_manager and self._add_parens:
-                self._terminal_printer.delimiter('(')
-        else:
-            self._terminal_printer.delimiter(self._delimiter)
 
 
 class TokenPrinter(object):
