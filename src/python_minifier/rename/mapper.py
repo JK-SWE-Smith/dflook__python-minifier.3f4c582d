@@ -38,7 +38,7 @@ def add_parent_to_arguments(arguments, func):
             add_parent(arguments.vararg, func)
 
     if arguments.kwarg:
-        if hasattr(arguments, 'kwargannotation') and arguments.kwargannotation is not None:
+        if arguments.kwargannotation is not None and hasattr(arguments, 'kwargannotation'):
             add_parent(arguments.kwargannotation, func.namespace)
         elif isinstance(arguments.kwarg, str):
             pass
