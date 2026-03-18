@@ -564,67 +564,56 @@ class ExpressionPrinter(object):
         self._expression(node.body)
 
     def visit_arguments(self, node):
-        args = getattr(node, 'posonlyargs', []) + node.args
-
+        """Visit an ast.arguments node"""
         delimiter = Delimiter(self.printer)
-
-        count_no_defaults = len(args) - len(node.defaults)
-        for i, arg in enumerate(args):
+    
+        # Handle positional arguments with defaults
+        # defaults are aligned to the end of args
+        num_defaults = len(node.defaults) if node.defaults else 0
+        num_args = len(node.args) if node.args else 0
+    
+        args_without_defaults = num_args - num_defaults
+    
+        # Args without defaults
+        for i in range(args_without_defaults):
             delimiter.new_item()
-
-            self._expression(arg)
-
-            if i >= count_no_defaults:
-                self.printer.delimiter('=')
-                self._expression(node.defaults[i - count_no_defaults])
-
-            if hasattr(node, 'posonlyargs') and node.posonlyargs and i + 1 == len(node.posonlyargs):
-                self.printer.delimiter(',')
-                self.printer.operator('/')
-
+            self.visit_arg(node.args[i])
+    
+        # Args with defaults
+        for i in range(args_without_defaults, num_args):
+            delimiter.new_item()
+            self.visit_arg(node.args[i])
+            self.printer.operator('=')
+            self._expression(node.defaults[i - args_without_defaults])
+    
+        # *args (vararg)
         if node.vararg:
             delimiter.new_item()
-
             self.printer.operator('*')
-
-            if hasattr(node, 'varargannotation'):
-                self.printer.identifier(node.vararg)
-                if node.varargannotation is not None:
-                    self.printer.delimiter(':')
-                    self._expression(node.varargannotation)
-            elif isinstance(node.vararg, str):
-                self.printer.identifier(node.vararg)
-            else:
-                self.visit(node.vararg)
-
-        if hasattr(node, 'kwonlyargs') and node.kwonlyargs:
-
-            if not node.vararg:
+            self.visit_arg(node.vararg)
+    
+        # Keyword-only arguments
+        if node.kwonlyargs:
+            num_kwonly = len(node.kwonlyargs)
+            num_kw_defaults = len(node.kw_defaults) if node.kw_defaults else 0
+        
+            for i in range(num_kwonly):
                 delimiter.new_item()
-                self.printer.operator('*')
-
-            for i, arg in enumerate(node.kwonlyargs):
-                self.printer.delimiter(',')
-                self.visit_arg(arg)
-
-                if node.kw_defaults[i] is not None:
-                    self.printer.delimiter('=')
-                    self._expression(node.kw_defaults[i])
-
+                self.visit_arg(node.kwonlyargs[i])
+            
+                # Check if there's a default for this kwonly arg
+                # kw_defaults are aligned to the end of kwonlyargs
+                if node.kw_defaults and i >= num_kwonly - num_kw_defaults:
+                    kw_default = node.kw_defaults[i]
+                    if kw_default is not None:
+                        self.printer.operator('=')
+                        self._expression(kw_default)
+    
+        # **kwargs (kwarg)
         if node.kwarg:
             delimiter.new_item()
-
             self.printer.operator('**')
-
-            if hasattr(node, 'kwargannotation'):
-                self.printer.identifier(node.kwarg)
-                if node.kwargannotation is not None:
-                    self.printer.delimiter(':')
-                    self._expression(node.kwargannotation)
-            elif isinstance(node.kwarg, str):
-                self.printer.identifier(node.kwarg)
-            else:
-                self.visit(node.kwarg)
+            self.visit_arg(node.kwarg)
 
     def visit_arg(self, node):
         if isinstance(node, ast.Name):
