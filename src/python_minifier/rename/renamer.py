@@ -174,31 +174,13 @@ class NameAssigner(object):
         add_assigned(module)
 
         for namespace, binding in all_bindings(module):
-            if binding.reserved is not None:
-                scope = reservation_scope(namespace, binding)
-                reserve_name(binding.reserved, scope)
+            pass
 
         if reserved_globals is not None:
             for name in reserved_globals:
                 module.assigned_names.add(name)
 
         def should_rename(binding, name, scope):
-            if binding.should_rename(name):
-                return True
-
-            # It's no longer efficient to do this rename
-
-            if isinstance(binding, NameBinding):
-                # Check that the original name is still available
-
-                if binding.reserved == binding.name:
-                    # We already reserved it (this is probably an arg)
-                    return False
-
-                if not self.is_available(binding.name, scope):
-                    # The original name has already been assigned to another binding,
-                    # so we need to rename this anyway.
-                    return True
 
             return False
 
