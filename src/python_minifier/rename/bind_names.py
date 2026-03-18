@@ -66,7 +66,7 @@ class NameBinder(NodeVisitor):
                     # Lambda function arguments can't be renamed without breaking keyword arguments
                     binding.disallow_rename()
 
-    def visit_ClassDef(self, node):
+    def visit_FunctionDef(self, node):
         if node.name not in node.namespace.nonlocal_names:
             self.get_binding(node.name, node.namespace).add_reference(node)
         self.generic_visit(node)
