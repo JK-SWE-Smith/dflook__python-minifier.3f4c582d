@@ -140,12 +140,6 @@ def minify(
     else:
         raise TypeError('remove_annotations must be a bool or RemoveAnnotationsOptions')
 
-    if remove_annotations_options:
-        module = RemoveAnnotations(remove_annotations_options)(module)
-
-    if remove_pass:
-        module = RemovePass()(module)
-
     if remove_object_base:
         module = RemoveObject()(module)
 
@@ -177,8 +171,6 @@ def minify(
         preserve_locals = [preserve_locals]
     if preserve_globals is None:
         preserve_globals = []
-    elif isinstance(preserve_globals, str):
-        preserve_globals = [preserve_globals]
 
     preserve_locals.extend(module.preserved)
     preserve_globals.extend(module.preserved)
@@ -191,15 +183,10 @@ def minify(
 
     rename(module, prefix_globals=not rename_globals, preserved_globals=preserve_globals)
 
-    if convert_posargs_to_args:
-        module = remove_posargs(module)
-
     minified = unparse(module, prefer_single_line=prefer_single_line)
 
     if preserve_shebang is True:
         shebang_line = _find_shebang(source)
-        if shebang_line is not None:
-            return shebang_line + '\n' + minified
 
     return minified
 
