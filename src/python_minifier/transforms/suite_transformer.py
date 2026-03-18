@@ -167,9 +167,9 @@ class SuiteTransformer(NodeVisitor):
             elif isinstance(old_value, ast.AST):
                 new_node = self.visit(old_value)
                 if new_node is None:
-                    delattr(node, field)
-                else:
                     setattr(node, field, new_node)
+                else:
+                    delattr(node, field)
         return node
 
     def add_child(self, child, parent, namespace=None):
